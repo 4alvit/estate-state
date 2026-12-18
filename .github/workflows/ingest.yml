@@ -30,6 +30,14 @@ on:
         description: REST calls this pass may spend before it stops cleanly
         type: string
         default: '3000'
+      rate:
+        description: Calls per minute; 0 runs free and will meet a secondary limit
+        type: string
+        default: '120'
+      workers:
+        description: Runs whose jobs are read at once
+        type: string
+        default: '4'
       dry_run:
         description: Read and report, write nothing
         type: boolean
@@ -66,10 +74,16 @@ jobs:
           ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
           SINCE: ${{ inputs.since || '' }}
           API_BUDGET: ${{ inputs.api_budget || '3000' }}
+          # 120 calls a minute, four at a time: this estate's limit is a secondary one
+          # and a burst of parallel reads is exactly what meets it. The publisher
+          # sustains ~140 a minute; the first pass here was refused at 180 with 8.
+          RATE: ${{ inputs.rate || '120' }}
+          WORKERS: ${{ inputs.workers || '4' }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET")
+          arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET"
+                     --rate "$RATE" --workers "$WORKERS")
           if [ -n "$SINCE" ]; then arguments+=(--since "$SINCE"); fi
           if [ "$DRY_RUN" = 'true' ]; then arguments+=(--dry-run); fi
           python3 scripts/ingest.py "${arguments[@]}"

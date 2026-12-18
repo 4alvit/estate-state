@@ -283,6 +283,7 @@ def ingest(options):
     now = datetime.now(timezone.utc)
     accounts = [name.strip() for name in options.accounts.split(",") if name.strip()]
     read, skipped, refused, levers, inventory, unreadable = [], [], [], [], {}, []
+    rate_limited = None
     earliest = None
     stop = None
     hour = now.hour % 4
@@ -313,7 +314,16 @@ def ingest(options):
             earliest = since if earliest is None or since < earliest else earliest
             latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
             pending = []
-            for run in runs_since(client, repository, since, options.until):
+            try:
+                listed = runs_since(client, repository, since, options.until)
+            except RateLimited:
+                # A refused *window* is not an unreadable section: the pass stops where
+                # it is, publishes what it read, and the cursor keeps the place. The
+                # publisher's own rule — a 403 must never cost a pass's work.
+                rate_limited = repository
+                stop = "rate limit at %s" % repository
+                break
+            for run in listed:
                 created = _instant(run.get("created_at"))
                 if created and latest and (created, int(run["id"])) <= (latest, newest_id):
                     continue
@@ -428,6 +438,13 @@ def ingest(options):
         print("::warning title=Section unreadable::%s %s answered HTTP %s (%s); published as "
               "unreadable rather than empty" % (entry["scope"], entry["endpoint"],
                                                 entry["status"], entry["detail"]))
+    if rate_limited:
+        # Published, and still red: a pass that did not reach the end of the estate is a
+        # fact its reader should see in the run list, not only in a coverage field.
+        print("::error title=Stopped on a refused window::the API refused %s after %d run(s); "
+              "the snapshot was published and the cursor keeps the place"
+              % (rate_limited, len(read)))
+        return 1
     for line in skipped[:10]:
         print("::warning title=Run unread::%s" % line)
     return 0
