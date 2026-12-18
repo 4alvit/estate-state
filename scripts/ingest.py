@@ -74,11 +74,26 @@ class Client:
 
     TRANSIENT = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError)
 
-    def __init__(self, token, api=None, timeout=30):
+    def __init__(self, token, api=None, timeout=30, rate=0):
         self.token = token
         self.api = (api or API).rstrip("/")
         self.timeout = timeout
         self.calls = 0
+        # A ceiling on calls per minute, because the estate's own limit is not the
+        # hourly quota: a burst of parallel reads is a secondary limit, which refuses
+        # every call while `/rate_limit` still reports thousands remaining. Measured on
+        # 2026-12-18: the publisher sustains ~140 calls/min without a refusal, and a
+        # pool that ran free of it was stopped twice.
+        self.rate = rate
+        self.started = time.monotonic()
+
+    def _pace(self):
+        if not self.rate:
+            return
+        expected = self.calls / float(self.rate) * 60.0
+        spent = time.monotonic() - self.started
+        if expected > spent:
+            time.sleep(expected - spent)
 
     def request(self, method, path, payload=None):
         body = json.dumps(payload).encode() if payload is not None else None
@@ -88,6 +103,7 @@ class Client:
                      "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28",
                      "Content-Type": "application/json"})
+        self._pace()
         self.calls += 1
         for attempt in (1, 2, 3):
             try:
@@ -244,7 +260,7 @@ def ingest(options):
     token = os.environ.get("ESTATE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise Failure("ESTATE_TOKEN is unset: the ingest reads the estate with it")
-    client = Client(token)
+    client = Client(token, rate=options.rate)
     out = Path(options.out).resolve()
     cursor_path = out / "state" / "cursor.json"
     cursor = json.loads(cursor_path.read_text()) if cursor_path.is_file() else {}
@@ -414,6 +430,8 @@ def main(argv=None):
                         help="ISO instant; read only runs created up to it (a bounded backfill)")
     parser.add_argument("--workers", type=int, default=8,
                         help="runs whose jobs are read at once")
+    parser.add_argument("--rate", type=int, default=180,
+                        help="calls per minute; 0 runs free and will meet a secondary limit")
     parser.add_argument("--api-budget", type=int, default=900,
                         help="REST calls this pass may spend before it stops cleanly")
     parser.add_argument("--prune-days", type=int, default=state.RETAIN_DAYS,

@@ -102,6 +102,8 @@ def main(argv=None):
                         help="print the snapshot's answer without spending a call")
     parser.add_argument("--workers", type=int, default=8,
                         help="runs read at once from the API side")
+    parser.add_argument("--rate", type=int, default=180,
+                        help="calls per minute; 0 runs free and will meet a secondary limit")
     parser.add_argument("--api-budget", type=int, default=1200,
                         help="calls the API side may spend before it refuses")
     options = parser.parse_args(argv)
@@ -122,7 +124,7 @@ def main(argv=None):
     if not token:
         print("::error title=Refused::ESTATE_TOKEN is unset, so the API side cannot be read")
         return 1
-    client = ingest.Client(token)
+    client = ingest.Client(token, rate=options.rate)
     repositories = json.loads((out / "state" / "repositories.json").read_text())["accounts"]
     wanted = [entry for rows in repositories.values() for entry in rows]
     coverage = (json.loads((out / "state" / "manifest.json").read_text()).get("coverage") or {})
