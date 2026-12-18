@@ -79,7 +79,11 @@ FORBIDDEN = (
     ("a URL", re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://")),
     ("an address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
     ("a filesystem path", re.compile(r"(?<![\w.])/(?:Users|home|runner|tmp|private|var|opt|etc)/")),
-    ("an opaque key", re.compile(r"[A-Za-z0-9+/=_-]{40,}")),
+    # A token, never a name: the earlier form `[A-Za-z0-9+/=_-]{40,}` refused
+    # `victron-venus/venus-os-integration-patterns`, which is 43 characters of a
+    # repository that this repository is supposed to publish. A credential has no
+    # hyphen or slash in its body, so those separate it from every name here.
+    ("an opaque key", re.compile(r"[A-Za-z0-9+]{32,}={0,2}|\b[A-Za-z0-9]{8,}_[A-Za-z0-9_]{24,}\b")),
     ("a credential word", re.compile(r"(?i)\b(password|passwd|secret|private_key|api[_-]?key)\b\s*[:=]")),
 )
 

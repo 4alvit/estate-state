@@ -55,6 +55,20 @@ class FakeClient:
         raise AssertionError("unexpected path %s" % path)
 
 
+def _lever_pages(fake):
+    """The same estate, with one lever the publishing contract refuses."""
+    original = fake.pages
+
+    def pages(path, params=None):
+        if path.endswith("/actions/variables"):
+            return [{"name": "CI_RUNNER_UBICLOUD_BUDGET", "value": "available"},
+                    {"name": "CI_RUNNER_BLACKSMITH_BUDGET", "value": "exhausted"},
+                    {"name": "CI_RUNNER_SENGI_BUDGET", "value": "Bearer " + "A1b2C3d4" * 8}]
+        return original(path, params)
+
+    return pages
+
+
 class SplitTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()  # pylint: disable=consider-using-with
@@ -90,6 +104,31 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(list(partition), [str(RUN["id"])])
         manifest = json.loads((self.out / "state" / "manifest.json").read_text())
         self.assertTrue(manifest["coverage"]["complete"])
+
+    def test_a_lever_the_contract_will_not_publish_is_withheld_and_said_so(self):
+        """Measured on 2026-12-18: a lever whose *name* was longer than 40 characters
+        was refused by the scrub and threw away 34 minutes of run records. A lever is
+        supplementary; the hole in that one section is what a consumer needs to see."""
+        client = FakeClient(variables=None)
+        client.pages = _lever_pages(client)
+        real = state.lever_record
+
+        def lever_record(scope, name, value):
+            if name == "CI_RUNNER_SENGI_BUDGET":
+                raise state.Refusal("lever %s %s" % (scope, name), "value", "an opaque key")
+            return real(scope, name, value)
+
+        with mock.patch.object(state, "lever_record", lever_record):
+            self.assertEqual(self.run_ingest(client), 0)
+        document = self.levers()
+        self.assertEqual(sorted(row["name"] for row in document["levers"]),
+                         ["CI_RUNNER_BLACKSMITH_BUDGET", "CI_RUNNER_UBICLOUD_BUDGET"])
+        self.assertEqual(len(document["unreadable"]), 1)
+        entry = document["unreadable"][0]
+        self.assertEqual(entry["status"], 200)
+        self.assertIn("withheld", entry["detail"])
+        partition = state.load_partition(self.out / "observations" / "runs" / "2026-12-17.json.gz")
+        self.assertEqual(list(partition), [str(RUN["id"])])
 
     def test_an_unreadable_run_stops_the_pass_and_writes_nothing(self):
         client = FakeClient(runs='GET /repos/x/actions/runs: HTTP 403 '

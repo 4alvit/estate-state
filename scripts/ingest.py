@@ -293,19 +293,26 @@ def lever_values(client, scope, path, at):
         token = {"HTTP 403": "permission", "HTTP 404": "not-found"}.get(
             "HTTP %d" % status, "unreadable")
         try:
-            return [], state.unreadable_record(scope, path, status, "%s: %s" % (token,
-                                               detail.split(": ", 1)[-1][:120]), at)
+            return [], [state.unreadable_record(scope, path, status, "%s: %s" % (token,
+                                                    detail.split(": ", 1)[-1][:120]), at)]
         except state.Refusal:
             # The platform's sentence did not fit the published shape; the status and
             # the scope still do, and they are the facts a consumer reads.
-            return [], state.unreadable_record(scope, path, status, token, at)
-    records = []
+            return [], [state.unreadable_record(scope, path, status, token, at)]
+    records, withheld = [], []
     for row in rows:
         name = str(row.get("name") or "")
         if not state.LEVER.match(name):
             continue
-        records.append(state.lever_record(scope, name, str(row.get("value") or "")))
-    return records, None
+        try:
+            records.append(state.lever_record(scope, name, str(row.get("value") or "")))
+        except state.Refusal as refusal:
+            # Read, then withheld: the endpoint answered, and this repository's own
+            # contract refused to publish the value. A lever is supplementary, so that
+            # is a recorded hole in one section — never a pass that costs its runs.
+            withheld.append(state.unreadable_record(
+                scope, path, 200, "read, then withheld: %s" % refusal.why, at))
+    return records, withheld
 
 
 def tokens_for(accounts):
@@ -355,8 +362,7 @@ def ingest(options):
             found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
                                           _now())
             levers.extend(found)
-            if missing:
-                unreadable.append(missing)
+            unreadable.extend(missing or [])
         for index, entry in enumerate(inventory[account]):
             repository = entry["full_name"]
             if clients.calls - opened >= options.api_budget:
@@ -420,8 +426,7 @@ def ingest(options):
                 found, missing = lever_values(client, repository,
                                               "/repos/%s/actions/variables" % repository, _now())
                 levers.extend(found)
-                if missing:
-                    unreadable.append(missing)
+                unreadable.extend(missing or [])
 
     if refused:
         # Nothing is published when a record is refused: a snapshot is the whole of
