@@ -27,5 +27,10 @@ fi
 
 generated="$(python3 -c 'import json; print(json.load(open("state/manifest.json"))["generated_at"])')"
 git commit -q -m "state: the snapshot as read at ${generated}"
-git push -q origin HEAD:main
+# The checkout keeps no credentials, so the push carries its own grant for exactly
+# this one command. The token travels in a header, never in the remote URL, so it
+# cannot land in `.git/config`, in an error message or in a process listing.
+git -c credential.helper= \
+    -c "http.https://github.com/.extraheader=Authorization: Bearer ${SINK_TOKEN:?SINK_TOKEN is unset}" \
+    push -q origin HEAD:main
 echo "::notice title=Published::the snapshot as read at ${generated}"
