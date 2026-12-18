@@ -28,5 +28,17 @@ several times over. This workflow asks once.
   only a backstop, because this estate's schedules have delivered 3 events in 72 h
   against 21 expected.
 
-The token lives in this repository's own `ESTATE_TOKEN` secret and nowhere else. It is
-read-only over the four accounts and is never written to a file, a log or a snapshot.
+The credential lives in this repository's own secrets and nowhere else. It is read-only
+over the four accounts and is never written to a file, a log or a snapshot.
+
+Two shapes, one code path. `ESTATE_TOKENS` — a JSON object of `account: token` — is
+preferred and is what an App installation needs, because an installation token is
+scoped to one owner. `ESTATE_TOKEN`, one personal token, remains the fallback and is
+what a personal access token gives you; it also buys that account's shared secondary
+limit, which is why a paced pass still gets refused. `ingest.yml` mints the map from
+four `actions/create-github-app-token` steps gated on `vars.ESTATE_APP_ID`, so moving
+from one shape to the other is adding secrets, not editing the workflow.
+
+The App needs, in the owner's own settings: repository permissions **Actions: read**
+and **Metadata: read**, organization permission **Variables: read**, no webhook, and an
+installation on each of `victron-venus`, `ha-homelab`, `open-ott-play` and `4alvit`.

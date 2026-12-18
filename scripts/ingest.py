@@ -69,16 +69,49 @@ class RateLimited(Failure):
         self.wait = wait
 
 
+class Clients:
+    """One client per account, or one client for all of them.
+
+    `ESTATE_TOKEN` is a personal access token, and a personal token shares the
+    *user's* secondary rate-limit identity with every other call that account makes:
+    a pass paced to 120 a minute still dies when someone else spends the bucket at
+    the same second. `ESTATE_TOKENS` is the same pass with one token per account — a
+    JSON object of `{"victron-venus": "<token>", ...}` — which is what a GitHub App
+    installation token needs, because an installation is scoped to one owner.
+    Switching between them is an environment change, not a code change.
+    """
+
+    def __init__(self, tokens, api=None, timeout=30, rate=0):
+        self.meter = [0]
+        self.clients = {account: Client(token, api=api, timeout=timeout, rate=rate,
+                                        meter=self.meter)
+                        for account, token in tokens.items()}
+
+    def for_account(self, account):
+        try:
+            return self.clients[account]
+        except KeyError:
+            raise Failure("no token for %s: set ESTATE_TOKENS with an entry for it"
+                          % account)
+
+    @property
+    def calls(self):
+        return self.meter[0]
+
+
 class Client:
     """The smallest REST surface this needs; the token lives in one place."""
 
     TRANSIENT = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError)
 
-    def __init__(self, token, api=None, timeout=30, rate=0):
+    def __init__(self, token, api=None, timeout=30, rate=0, meter=None):
         self.token = token
         self.api = (api or API).rstrip("/")
         self.timeout = timeout
-        self.calls = 0
+        # One counter across every client in a pass: a GitHub App installation token
+        # is scoped to one owner, so four owners mean four tokens and four clients,
+        # and the budget is still the pass's, not a client's.
+        self.meter = meter if meter is not None else [0]
         # A ceiling on calls per minute, because the estate's own limit is not the
         # hourly quota: a burst of parallel reads is a secondary limit, which refuses
         # every call while `/rate_limit` still reports thousands remaining. Measured on
@@ -86,6 +119,10 @@ class Client:
         # pool that ran free of it was stopped twice.
         self.rate = rate
         self.started = time.monotonic()
+
+    @property
+    def calls(self):
+        return self.meter[0]
 
     def _pace(self):
         if not self.rate:
@@ -104,7 +141,7 @@ class Client:
                      "X-GitHub-Api-Version": "2022-11-28",
                      "Content-Type": "application/json"})
         self._pace()
-        self.calls += 1
+        self.meter[0] += 1
         for attempt in (1, 2, 3):
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
@@ -271,27 +308,47 @@ def lever_values(client, scope, path, at):
     return records, None
 
 
-def ingest(options):
+def tokens_for(accounts):
+    """A token per account, from `ESTATE_TOKENS`, or one token for all of them."""
+    raw = os.environ.get("ESTATE_TOKENS") or ""
+    if raw.strip():
+        try:
+            table = json.loads(raw)
+        except ValueError as error:
+            raise Failure("ESTATE_TOKENS is not a JSON object of account -> token: %s" % error)
+        if not isinstance(table, dict):
+            raise Failure("ESTATE_TOKENS must be a JSON object of account -> token")
+        tokens = {name: str(table[name]) for name in accounts if table.get(name)}
+        if len(tokens) != len(accounts):
+            missing = sorted(set(accounts) - set(tokens))
+            raise Failure("ESTATE_TOKENS has no token for %s" % ", ".join(missing))
+        return tokens
     token = os.environ.get("ESTATE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise Failure("ESTATE_TOKEN is unset: the ingest reads the estate with it")
-    client = Client(token, rate=options.rate)
+    return {name: token for name in accounts}
+
+
+def ingest(options):
+    accounts_in = [name.strip() for name in options.accounts.split(",") if name.strip()]
+    clients = Clients(tokens_for(accounts_in), rate=options.rate)
     out = Path(options.out).resolve()
     cursor_path = out / "state" / "cursor.json"
     cursor = json.loads(cursor_path.read_text()) if cursor_path.is_file() else {}
 
     now = datetime.now(timezone.utc)
-    accounts = [name.strip() for name in options.accounts.split(",") if name.strip()]
+    accounts = accounts_in
     read, skipped, refused, levers, inventory, unreadable = [], [], [], [], {}, []
     rate_limited = None
     earliest = None
     stop = None
     hour = now.hour % 4
-    opened = client.calls
+    opened = clients.calls
 
     for account in accounts:
         if stop:
             break
+        client = clients.for_account(account)
         repositories = repositories_of(client, account)
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
         if not options.no_levers:
@@ -302,7 +359,7 @@ def ingest(options):
                 unreadable.append(missing)
         for index, entry in enumerate(inventory[account]):
             repository = entry["full_name"]
-            if client.calls - opened >= options.api_budget:
+            if clients.calls - opened >= options.api_budget:
                 stop = "api budget"
                 break
             known = (cursor.get("repos") or {}).get(repository) or {}
@@ -332,7 +389,7 @@ def ingest(options):
             # repository's day is hundreds of runs, and one at a time is what turns a
             # pass into an hour.
             for offset in range(0, len(pending), options.workers):
-                if client.calls - opened >= options.api_budget:
+                if clients.calls - opened >= options.api_budget:
                     stop = "api budget"
                     break
                 chunk = pending[offset:offset + options.workers]
@@ -377,7 +434,7 @@ def ingest(options):
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     coverage = {"repositories": sum(len(value) for value in inventory.values()),
                 "runs_read": len(read), "runs_skipped": len(skipped),
-                "complete": stop is None, "stopped": stop, "api_calls": client.calls - opened}
+                "complete": stop is None, "stopped": stop, "api_calls": clients.calls - opened}
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
                           "levers": len(levers), "skipped": skipped[:5]}, indent=2))

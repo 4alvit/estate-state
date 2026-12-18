@@ -26,10 +26,25 @@ be given to read.
 ## The contract
 
 **The repository is public, so a consumer's read is anonymous.** The **ingest** is the
-one reader that spends a token: it reads four accounts through the token the estate
-already keeps, held as this repository's own `ESTATE_TOKEN` secret and never written to
-a file, a log or a snapshot. A reader who takes "public" to mean "no credentials
-anywhere in this design" will size it wrong: the reads are anonymous, the writer is not.
+one reader that spends a credential: it reads four accounts through `ESTATE_TOKENS` (a
+GitHub App installation per owner, preferred) or `ESTATE_TOKEN` (one personal token),
+both held as this repository's own secrets and never written to a file, a log or a
+snapshot. A reader who takes "public" to mean "no credentials anywhere in this design"
+will size it wrong: the reads are anonymous, the writer is not.
+
+### Why the credential is an App and not a personal token
+
+A personal access token is refused long before the hourly quota runs out. It shares the
+*user's* secondary rate-limit identity with every other call that account makes, so a
+pass paced to 120 calls a minute still dies partway through — measured three times on
+2026-12-18, each time as `HTTP 403` while `/rate_limit` reported thousands remaining.
+Pacing cannot fix contention for a bucket the pass does not own.
+
+A GitHub App installation has its own hourly quota and its own secondary bucket. The
+switch is four mints and one map: `ingest.yml` mints one installation token per owner
+into `ESTATE_TOKENS` when `vars.ESTATE_APP_ID` is set, and `scripts/ingest.py` uses one
+client per account with a single shared call budget. Nothing else changes — the same
+pass, the same partitions, the same publish rule.
 
 **Publishing private repository names is a decision, and it was alvit's.** The estate's
 owner was asked and said there is nothing to hide in this file — the numbers are the
