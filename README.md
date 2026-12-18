@@ -46,7 +46,7 @@ Names and numbers, and nothing else:
 | `state/manifest.json` | when the snapshot was generated, the window it covers, what it read, which partitions exist, and the freshness a consumer must honour |
 | `state/cursor.json` | the newest run read in each repository — the ingest's own resume point |
 | `state/repositories.json` | per account: repository name and whether it is private |
-| `state/levers.json` | every `CI_*_BUDGET` lever, at the scope it was read from, with when it was read |
+| `state/levers.json` | every `CI_*_BUDGET` lever at the scope it was read from, and an `unreadable` array for the scopes that were refused |
 | `observations/runs/<day>.json.gz` | one record per run: repository, run id, workflow **file name**, event, conclusion, three instants, duration, job count, runner class, the labels it was placed on, and minutes per label family |
 
 A run record looks like this, and every field is typed:
@@ -64,6 +64,29 @@ Minutes are per **label family**, which is what the scheduler records. The weigh
 turn a label into a provider's unit — a sengi credit, a Ubicloud 2-vCPU minute — stay in
 the publisher that already owns them, because a second copy here would be a second place
 they can disagree.
+
+## Two kinds of read, and only one may stop the snapshot
+
+- **Required** — repositories, workflow runs, jobs, minutes. If one of these cannot be
+  read the pass fails, writes nothing and names the section and the organisation. A
+  snapshot with a hole in its run record is not a snapshot.
+- **Supplementary** — the `CI_*_BUDGET` levers at organisation and repository scope. A
+  token without `Variables: read` must not make the whole thing unpublishable, so a
+  refused lever read publishes everything else and records the refusal:
+
+```json
+{"scope": "victron-venus", "endpoint": "/orgs/victron-venus/actions/variables",
+ "status": 403, "detail": "permission: You must be an org admin or have the actions variables fine-grained permission.",
+ "at": "2026-12-18T22:00:00Z"}
+```
+
+A consumer can therefore tell *"this estate has no levers"* from *"this token was not
+allowed to see them"* — an empty list and a refusal are the two things this repository
+exists to keep apart, and the `unreadable` array is how the second one is said.
+
+`detail` is the one string here that this project did not author: the platform's own
+refusal, cut to 200 characters and scrubbed like every other value. It is never a log
+line, because nothing on our side of the wire is ever copied into a snapshot.
 
 ## What it never publishes
 

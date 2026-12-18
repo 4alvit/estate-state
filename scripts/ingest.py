@@ -239,21 +239,36 @@ def runs_since(client, repository, since, until=""):
     return listed
 
 
-def lever_values(client, scope, path):
-    """The budget levers at one scope, as records."""
+def lever_values(client, scope, path, at):
+    """The budget levers at one scope, and the refusal that stands in for them.
+
+    Supplementary, by the ruling this was built under: the snapshot's purpose is the run
+    record, and a token without `Variables: read` must not make the whole thing
+    unpublishable. A refusal is returned as a typed `unreadable` record — never as an
+    empty list, because an empty list and a refused read are the two things this
+    repository exists to keep apart.
+    """
     try:
         rows = list(client.pages(path))
-    except Failure as error:
-        if "HTTP 404" in str(error):
-            return []
-        raise
+    except (Failure, RateLimited) as error:
+        detail = str(error).splitlines()[0]
+        status = int(detail.rsplit("HTTP ", 1)[-1][:3]) if "HTTP " in detail else 0
+        token = {"HTTP 403": "permission", "HTTP 404": "not-found"}.get(
+            "HTTP %d" % status, "unreadable")
+        try:
+            return [], state.unreadable_record(scope, path, status, "%s: %s" % (token,
+                                               detail.split(": ", 1)[-1][:120]), at)
+        except state.Refusal:
+            # The platform's sentence did not fit the published shape; the status and
+            # the scope still do, and they are the facts a consumer reads.
+            return [], state.unreadable_record(scope, path, status, token, at)
     records = []
     for row in rows:
         name = str(row.get("name") or "")
         if not state.LEVER.match(name):
             continue
         records.append(state.lever_record(scope, name, str(row.get("value") or "")))
-    return records
+    return records, None
 
 
 def ingest(options):
@@ -267,7 +282,7 @@ def ingest(options):
 
     now = datetime.now(timezone.utc)
     accounts = [name.strip() for name in options.accounts.split(",") if name.strip()]
-    read, skipped, refused, levers, inventory = [], [], [], [], {}
+    read, skipped, refused, levers, inventory, unreadable = [], [], [], [], {}, []
     earliest = None
     stop = None
     hour = now.hour % 4
@@ -279,7 +294,11 @@ def ingest(options):
         repositories = repositories_of(client, account)
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
         if not options.no_levers:
-            levers.extend(lever_values(client, account, "/orgs/%s/actions/variables" % account))
+            found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
+                                          _now())
+            levers.extend(found)
+            if missing:
+                unreadable.append(missing)
         for index, entry in enumerate(inventory[account]):
             repository = entry["full_name"]
             if client.calls - opened >= options.api_budget:
@@ -331,8 +350,11 @@ def ingest(options):
             if latest:
                 cursor.setdefault("repos", {})[repository] = {"after": latest, "id": newest_id}
             if not options.no_levers and index % 4 == hour:
-                levers.extend(lever_values(client, repository,
-                                           "/repos/%s/actions/variables" % repository))
+                found, missing = lever_values(client, repository,
+                                              "/repos/%s/actions/variables" % repository, _now())
+                levers.extend(found)
+                if missing:
+                    unreadable.append(missing)
 
     if refused:
         # Nothing is published when a record is refused: a snapshot is the whole of
@@ -382,7 +404,10 @@ def ingest(options):
     _write(out / "state" / "levers.json", {"schema": state.SCHEMA, "generated_at": generated_at,
                                            "levers": sorted(_dedupe(levers),
                                                             key=lambda row: (row["scope"],
-                                                                             row["name"]))})
+                                                                             row["name"])),
+                                           "unreadable": sorted(unreadable,
+                                                                key=lambda row: (row["scope"],
+                                                                                 row["endpoint"]))})
     _write(out / "state" / "manifest.json", {
         "schema": state.SCHEMA, "generated_at": generated_at,
         "source_window": {"since": earliest or generated_at, "until": generated_at},
@@ -392,11 +417,24 @@ def ingest(options):
         "partitions": [{"day": day, "runs": count} for day, count in sorted(written.items())],
         "pruned": pruned,
     })
+    # The push is the last act of a pass, so the tree is checked against its own
+    # contract before it can be committed: a snapshot that fails its schema never
+    # reaches a reader, and a half-written tree is not a smaller truth.
+    state.verify_tree(out)
     print(json.dumps({"generated_at": generated_at, "coverage": coverage,
-                      "partitions": written, "pruned": pruned}, indent=2))
+                      "partitions": written, "pruned": pruned,
+                      "unreadable": len(unreadable)}, indent=2))
+    for entry in unreadable[:10]:
+        print("::warning title=Section unreadable::%s %s answered HTTP %s (%s); published as "
+              "unreadable rather than empty" % (entry["scope"], entry["endpoint"],
+                                                entry["status"], entry["detail"]))
     for line in skipped[:10]:
         print("::warning title=Run unread::%s" % line)
     return 0
+
+
+def _now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _dedupe(levers):

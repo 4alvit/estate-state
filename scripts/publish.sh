@@ -16,6 +16,10 @@ if [[ ! -d state || ! -d observations ]]; then
   exit 1
 fi
 
+# Before anything is staged: a snapshot that fails its own schema is not published,
+# and the check reads every file the pass wrote rather than the one it remembers.
+python3 scripts/verify_snapshot.py .
+
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
