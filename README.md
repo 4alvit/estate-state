@@ -1,2 +1,135 @@
 # estate-state
-A typed, append-only snapshot of alvit's GitHub estate: run and job records, provider usage and budget levers, read anonymously so CI jobs never spend API quota on re-deriving them.
+
+A typed, append-only snapshot of alvit's GitHub estate: run and job records, provider
+usage and budget levers, published once an hour so that CI jobs read a file instead of
+spending API quota re-deriving it.
+
+## What this repository is
+
+Every workflow in the estate that wants to know what the estate has been doing — the
+budget publisher, the red audit, the behind-head updater — asks GitHub for the answer
+and pays the hourly REST quota for it, several times over. Measured on 2026-12-18: the
+publisher spends 1 092 listing calls and ~31 minutes per pass re-listing a month it
+already knows, the audit ~1 700 calls per pass, and one `actions/cache` eviction costs
+another 3 800 calls.
+
+This repository asks once and publishes the answer. A consumer reads
+
+```
+https://raw.githubusercontent.com/4alvit/estate-state/main/state/manifest.json
+https://raw.githubusercontent.com/4alvit/estate-state/main/observations/runs/<YYYY-MM-DD>.json.gz
+```
+
+anonymously: **no token, no quota, no runner**. There is nothing here a consumer has to
+be given to read.
+
+## The contract
+
+**The repository is public, so a consumer's read is anonymous.** The **ingest** is the
+one reader that spends a token: it reads four accounts through the token the estate
+already keeps, held as this repository's own `ESTATE_TOKEN` secret and never written to
+a file, a log or a snapshot. A reader who takes "public" to mean "no credentials
+anywhere in this design" will size it wrong: the reads are anonymous, the writer is not.
+
+**Publishing private repository names is a decision, and it was alvit's.** The estate's
+owner was asked and said there is nothing to hide in this file — the numbers are the
+estate's own operating figures, and a list of names is worth less than the API quota it
+saves. It is recorded here as a decision rather than left as an assumption, because a
+reader is entitled to know it was chosen.
+
+## What it publishes
+
+Names and numbers, and nothing else:
+
+| where | what it holds |
+| --- | --- |
+| `state/manifest.json` | when the snapshot was generated, the window it covers, what it read, which partitions exist, and the freshness a consumer must honour |
+| `state/cursor.json` | the newest run read in each repository — the ingest's own resume point |
+| `state/repositories.json` | per account: repository name and whether it is private |
+| `state/levers.json` | every `CI_*_BUDGET` lever, at the scope it was read from, with when it was read |
+| `observations/runs/<day>.json.gz` | one record per run: repository, run id, workflow **file name**, event, conclusion, three instants, duration, job count, runner class, the labels it was placed on, and minutes per label family |
+
+A run record looks like this, and every field is typed:
+
+```json
+{"repository": "victron-venus/dbus-pump", "id": 17345212345, "workflow": "ci.yml",
+ "event": "pull_request", "conclusion": "success", "created_at": "2026-12-18T09:12:00Z",
+ "started_at": "2026-12-18T09:12:30Z", "completed_at": "2026-12-18T09:20:00Z",
+ "duration_seconds": 450, "jobs": 3, "private": false,
+ "minutes": {"ubuntu-24.04": 7.5, "jit-ci-arm64": 2.0},
+ "runner_class": "hosted", "labels": ["ubuntu-24.04"]}
+```
+
+Minutes are per **label family**, which is what the scheduler records. The weights that
+turn a label into a provider's unit — a sengi credit, a Ubicloud 2-vCPU minute — stay in
+the publisher that already owns them, because a second copy here would be a second place
+they can disagree.
+
+## What it never publishes
+
+No captured message, no log line, no step output, no command line, no runner path, no
+environment value, no URL, no account identifier beyond the owner name inside a
+repository's `full_name`, no commit id, no login, no token and no part of one.
+
+This is enforced rather than promised:
+
+- **every field is typed and bounded** in `scripts/estate_state.py` — an int with a
+  range, an ISO instant, an enum, or a string that must match a stated charset and
+  length. There is no field that accepts arbitrary text.
+- **the scrub refuses rather than redacts.** Any string matching a credential-shaped
+  pattern — a token prefix, a bearer value, a URL, an address, a filesystem path, a long
+  opaque run, a `secret=` assignment — stops the whole publish and names the field and
+  the record it came from. A silent rewrite is worse than a refusal: the reader cannot
+  tell what changed and the writer cannot tell what leaked.
+- **a new field is a decision, not an addition.** If a number would help, it is a schema
+  change with its own review. The rule is: *anything recurring is a bug*, and the
+  schema is the list of what is allowed to recur.
+
+## Freshness
+
+`state/manifest.json` carries `generated_at` and `freshness.max_age_minutes` (120). A
+consumer with a decision to make reads that first:
+
+| consumer | its own tolerance | what it may read here | when the snapshot is older |
+| --- | --- | --- | --- |
+| budget publisher, red audit | 60 min | run and job state, lever values | read the API, as it does today |
+| behind-head updater | 15 min, and it must still re-read a head before moving it | the candidate list only | read the API |
+| anything that merges, approves or gates a commit | — | **nothing** | always the API |
+
+A snapshot older than a consumer's tolerance is a refusal, not a degraded answer. That
+is what keeps the failure mode at "today's behaviour" instead of "a lever written from
+Tuesday".
+
+## Asking for a fresher pass
+
+The cron is a backstop: this estate's schedules have delivered 3 events in 72 h against
+21 expected. A consumer that needs a fresher answer sends
+
+```bash
+gh api -X POST /repos/4alvit/estate-state/dispatches -f event_type=estate-state
+```
+
+which costs it one call and starts a pass.
+
+## Verifying it agrees with the API
+
+The acceptance test is the same question answered twice:
+
+```bash
+python3 scripts/compare.py --day 2026-12-18 --out .
+```
+
+It reads the day's partition and re-derives the same runs from the API, then requires
+the two answers to be identical — same runs, same figures — and fails naming the run and
+the field that differ. Nothing about the snapshot is worth reading until that passes.
+
+## Working on it
+
+```bash
+python3 -m unittest discover -s tests -p "test_*.py"     # the contract and the partitions
+python3 scripts/ingest.py --accounts open-ott-play --out . --dry-run
+```
+
+Python 3.12, standard library only: the ingest runs on a hosted runner with nothing
+installed, because a tool that needs a toolchain is a tool that fails on the day the
+toolchain moves.

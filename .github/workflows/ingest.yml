@@ -1,0 +1,78 @@
+# Read the estate once per hour, and publish what it read.
+#
+# Everything a job in this estate wants to know about the estate — which runs happened,
+# what they cost, what the budget levers say — it currently asks GitHub for, and pays
+# the hourly REST quota for. Measured on 2026-12-18: the budget publisher spends 1 092
+# listing calls and ~31 minutes re-listing a month it already knows, the red audit ~1 700
+# calls a pass, and one cache eviction costs another 3 800. This asks once and publishes
+# a file, which costs a consumer nothing to read.
+#
+# `.github/INGEST.md` states the rules; `scripts/estate_state.py` is the schema and the
+# scrub, and nothing here may publish a field it does not declare.
+name: Ingest
+
+on:
+  # A backstop, not a promise: this estate's schedules have delivered 3 events in 72 h
+  # against 21 expected. A consumer that needs a fresher answer asks for one below.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      accounts:
+        description: Comma-separated organisations and user accounts to read
+        type: string
+        default: victron-venus,ha-homelab,open-ott-play,4alvit
+      since:
+        description: Read from this instant instead of each repository's cursor
+        type: string
+        default: ''
+      api_budget:
+        description: REST calls this pass may spend before it stops cleanly
+        type: string
+        default: '3000'
+      dry_run:
+        description: Read and report, write nothing
+        type: boolean
+        default: false
+  # How a consumer asks for a pass: `gh api /repos/4alvit/estate-state/dispatches -f
+  # event_type=estate-state`. It costs the consumer one call and nothing else.
+  repository_dispatch:
+    types: [estate-state]
+
+# One pass at a time: two passes over the same repositories would both write a partition
+# and the second would record the first's work as its own.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    name: Read the estate and publish the snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Read the estate
+        env:
+          # The one reader in this design that spends a token. Consumers read the
+          # published files anonymously.
+          ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
+          ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
+          SINCE: ${{ inputs.since || '' }}
+          API_BUDGET: ${{ inputs.api_budget || '3000' }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET")
+          if [ -n "$SINCE" ]; then arguments+=(--since "$SINCE"); fi
+          if [ "$DRY_RUN" = 'true' ]; then arguments+=(--dry-run); fi
+          python3 scripts/ingest.py "${arguments[@]}"
+      - name: Publish the snapshot
+        if: ${{ !inputs.dry_run }}
+        run: bash scripts/publish.sh
