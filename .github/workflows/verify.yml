@@ -1,0 +1,44 @@
+# The acceptance test, run where the API's opinion can still be read.
+#
+# `scripts/compare.py` asks one day's question of the snapshot and of the API and
+# requires the same answer, field by field. It runs here rather than on a laptop for
+# two reasons: a hosted runner has no history of secondary-limit refusals, and the
+# result is an artefact of the repository rather than of somebody's terminal.
+#
+# It is never a schedule: the API side spends a call per run it re-derives, and a
+# gate that spends thousands of calls a day would be the problem this repository
+# exists to remove.
+name: Verify a day
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: The UTC day to compare, YYYY-MM-DD
+        type: string
+        required: true
+      workers:
+        description: Runs read at once from the API side
+        type: string
+        default: '8'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: The same question, twice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the snapshot with the API
+        env:
+          ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
+          DAY: ${{ inputs.day }}
+          WORKERS: ${{ inputs.workers || '8' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/compare.py --day "$DAY" --out . --workers "$WORKERS"
