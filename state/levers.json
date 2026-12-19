@@ -1,44 +1,104 @@
 {
-  "generated_at": "2026-12-19T18:50:11Z",
+  "generated_at": "2026-12-19T22:13:38Z",
   "levers": [
     {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/alvit-meet",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/amazon-echo-home-voice",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/alvit-meet",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/h3-openwrt-backup",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/terraform-oracle-oci",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/terraform-oracle-oci",
+      "scope": "4alvit/dbus-service-template",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/terraform-oracle-oci",
+      "scope": "4alvit/epg-voice-gateway",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/gh-traffic-archive",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/home-assistant-k3s",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/home-assistant-k3s",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "4alvit/terraform-oracle-oci",
+      "scope": "4alvit/home-assistant-k3s",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/robinhood",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/robinhood",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/speeddial",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/terraform-github-ha-homelab",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
       "value": "exhausted"
     },
     {
@@ -48,27 +108,37 @@
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/automations",
+      "scope": "ha-homelab/home-floorplan-3d",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
+      "scope": "ha-homelab/home-floorplan-3d",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "open-ott-play",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/ottplay-web-vitrine",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/ottplay-web-vitrine",
       "value": "exhausted"
     },
     {
@@ -119,6 +189,11 @@
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/venus-os-ci-toolkit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/victron-venus.github.io",
       "value": "exhausted"
     }
   ],
