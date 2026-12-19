@@ -1,9 +1,81 @@
 {
-  "generated_at": "2026-12-19T01:46:36Z",
+  "generated_at": "2026-12-19T02:35:30Z",
   "repos": {
     "open-ott-play/ottplay-swop": {
       "after": "2026-12-19T00:40:45Z",
       "id": 50419809582
+    },
+    "victron-venus/.github": {
+      "after": "2026-12-19T00:29:32Z",
+      "id": 50418411681
+    },
+    "victron-venus/SetupHelper": {
+      "after": "2026-12-19T00:53:58Z",
+      "id": 50421428366
+    },
+    "victron-venus/dbus-emporia-vue": {
+      "after": "2026-12-19T01:05:21Z",
+      "id": 50422773175
+    },
+    "victron-venus/dbus-esphome-grid-sensor": {
+      "after": "2026-12-19T00:39:14Z",
+      "id": 50419618708
+    },
+    "victron-venus/dbus-ev": {
+      "after": "2026-12-19T02:15:31Z",
+      "id": 50430454758
+    },
+    "victron-venus/dbus-event-log": {
+      "after": "2026-12-19T02:16:39Z",
+      "id": 50430575912
+    },
+    "victron-venus/dbus-mqtt-battery": {
+      "after": "2026-12-19T02:16:57Z",
+      "id": 50430608087
+    },
+    "victron-venus/dbus-pump": {
+      "after": "2026-12-19T02:20:20Z",
+      "id": 50430967223
+    },
+    "victron-venus/dbus-tasmota-pv": {
+      "after": "2026-12-19T02:18:27Z",
+      "id": 50430769582
+    },
+    "victron-venus/dbus-virtual-battery": {
+      "after": "2026-12-19T02:17:56Z",
+      "id": 50430713215
+    },
+    "victron-venus/docs-portal": {
+      "after": "2026-12-18T10:36:11Z",
+      "id": 50277520618
+    },
+    "victron-venus/esphome-emporia-vue2-ethernet": {
+      "after": "2026-12-19T02:24:58Z",
+      "id": 50431449119
+    },
+    "victron-venus/esphome-jbd-bms-mqtt": {
+      "after": "2026-12-19T02:19:03Z",
+      "id": 50430829619
+    },
+    "victron-venus/integration-tests": {
+      "after": "2026-12-19T02:21:07Z",
+      "id": 50431052844
+    },
+    "victron-venus/inverter-climate": {
+      "after": "2026-12-19T02:21:36Z",
+      "id": 50431103958
+    },
+    "victron-venus/inverter-control": {
+      "after": "2026-12-19T02:31:34Z",
+      "id": 50432130023
+    },
+    "victron-venus/inverter-dashboard": {
+      "after": "2026-12-19T02:23:36Z",
+      "id": 50431310599
+    },
+    "victron-venus/inverter-dashboard-go": {
+      "after": "2026-12-19T00:19:40Z",
+      "id": 50417179048
     },
     "victron-venus/inverter-gateway": {
       "after": "2026-12-18T03:08:29Z",

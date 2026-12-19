@@ -1,18 +1,128 @@
 {
   "accounts": {
-    "open-ott-play": [
-      {
-        "full_name": "open-ott-play/ottplay-swop",
-        "private": false
-      }
-    ],
     "victron-venus": [
       {
+        "full_name": "victron-venus/.github",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/SetupHelper",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-emporia-vue",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-esphome-grid-sensor",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-ev",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-evcharger",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-event-log",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-mqtt-battery",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-pump",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-tasmota-pv",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/dbus-virtual-battery",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/docs-portal",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/esphome-emporia-vue2-ethernet",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/esphome-jbd-bms-mqtt",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/integration-tests",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-climate",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-control",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-dashboard",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-dashboard-go",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-dashboard-vue",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-desktop",
+        "private": false
+      },
+      {
         "full_name": "victron-venus/inverter-gateway",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-monitoring",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/inverter-web-vitrine",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/terraform-cloudflare-inverter-gateway",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/venus-os-ci-toolkit",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/venus-os-governance",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/venus-os-integration-patterns",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/venus-os-observability",
+        "private": false
+      },
+      {
+        "full_name": "victron-venus/victron-venus.github.io",
         "private": false
       }
     ]
   },
-  "generated_at": "2026-12-19T01:46:36Z",
+  "generated_at": "2026-12-19T02:35:30Z",
   "schema": 1
 }

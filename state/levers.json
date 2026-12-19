@@ -1,17 +1,36 @@
 {
-  "generated_at": "2026-12-19T01:46:36Z",
-  "levers": [],
+  "generated_at": "2026-12-19T02:35:30Z",
+  "levers": [
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/dbus-emporia-vue",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/dbus-event-log",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/dbus-virtual-battery",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/integration-tests",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-go",
+      "value": "exhausted"
+    }
+  ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T01:41:50Z",
-      "detail": "permission",
-      "endpoint": "/orgs/open-ott-play/actions/variables",
-      "scope": "open-ott-play",
-      "status": 403
-    },
-    {
-      "at": "2026-12-19T01:46:14Z",
+      "at": "2026-12-19T02:10:27Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",
