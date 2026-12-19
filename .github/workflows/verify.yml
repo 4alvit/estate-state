@@ -74,10 +74,15 @@ jobs:
           ALVIT: ${{ steps.token-4alvit.outputs.token }}
         run: |
           set -euo pipefail
-          tokens=$(jq -n --arg victron-venus "$VICTRON" --arg ha-homelab "$HA" \
-                       --arg open-ott-play "$OTT" --arg 4alvit "$ALVIT" \
-                       '{"victron-venus":$victron-venus,"ha-homelab":$ha-homelab,
-                         "open-ott-play":$open-ott-play,"4alvit":$4alvit}')
+          # Hyphen-free `--arg` names, because a jq variable named `victron-venus` is
+          # unreferenceable (`$victron-venus` parses as `$victron` minus `venus`), and
+          # quoted keys, because an unquoted `victron-venus` key does the same. Measured
+          # on run 50441707417: the first pass that ever reached this step failed here,
+          # which is exactly what the `if:` that used to gate the mints was hiding.
+          tokens=$(jq -n --arg victron "$VICTRON" --arg ha "$HA" \
+                       --arg ott "$OTT" --arg alvit "$ALVIT" \
+                       '{"victron-venus": $victron, "ha-homelab": $ha,
+                         "open-ott-play": $ott, "4alvit": $alvit}')
           echo "::add-mask::$tokens"
           printf 'ESTATE_TOKENS=%s\n' "$tokens" >> "$GITHUB_ENV"
       - name: Say whose identity is comparing
