@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:36:07Z",
+  "generated_at": "2026-12-19T06:04:29Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
@@ -40,26 +40,31 @@
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/inverter-dashboard",
       "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-gateway",
+      "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T05:17:22Z",
+      "at": "2026-12-19T05:45:47Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T05:23:36Z",
+      "at": "2026-12-19T05:51:59Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T05:11:08Z",
+      "at": "2026-12-19T05:39:32Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

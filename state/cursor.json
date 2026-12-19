@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:36:07Z",
+  "generated_at": "2026-12-19T06:04:29Z",
   "repos": {
     "4alvit/4alvit": {
       "after": "2026-12-19T04:57:56Z",
@@ -18,8 +18,24 @@
       "id": 50447585431
     },
     "4alvit/claude-harness": {
-      "after": "2026-12-19T04:44:02Z",
-      "id": 50444880574
+      "after": "2026-12-19T05:23:33Z",
+      "id": 50448570050
+    },
+    "4alvit/dbus-service-template": {
+      "after": "2026-12-19T04:56:11Z",
+      "id": 50445991573
+    },
+    "4alvit/document-sanitizer-ios": {
+      "after": "2026-12-19T05:48:10Z",
+      "id": 50450794029
+    },
+    "4alvit/energy-data-rag-pipeline": {
+      "after": "2026-12-19T04:58:32Z",
+      "id": 50446193026
+    },
+    "4alvit/epg-voice-gateway": {
+      "after": "2026-12-19T02:15:24Z",
+      "id": 50430441809
     },
     "ha-homelab/.github": {
       "after": "2026-12-19T05:01:23Z",
@@ -34,8 +50,20 @@
       "id": 50447079673
     },
     "ha-homelab/automations": {
-      "after": "2026-12-18T13:23:23Z",
-      "id": 50304273182
+      "after": "2026-12-19T05:02:27Z",
+      "id": 50446574673
+    },
+    "ha-homelab/ha-access-session": {
+      "after": "2026-12-19T05:01:42Z",
+      "id": 50446501646
+    },
+    "ha-homelab/ha-desloc": {
+      "after": "2026-12-19T05:04:50Z",
+      "id": 50446801650
+    },
+    "ha-homelab/ha-desloc-card": {
+      "after": "2026-12-19T05:04:21Z",
+      "id": 50446756904
     },
     "open-ott-play/.github": {
       "after": "2026-12-19T04:55:10Z",
@@ -46,8 +74,20 @@
       "id": 50446265459
     },
     "open-ott-play/ottplay-control-server": {
-      "after": "2026-12-19T02:31:19Z",
-      "id": 50432105015
+      "after": "2026-12-19T05:18:10Z",
+      "id": 50448070361
+    },
+    "open-ott-play/ottplay-core": {
+      "after": "2026-12-19T05:08:48Z",
+      "id": 50447183295
+    },
+    "open-ott-play/ottplay-foss": {
+      "after": "2026-12-19T05:06:00Z",
+      "id": 50446917929
+    },
+    "open-ott-play/ottplay-lg": {
+      "after": "2026-12-19T04:05:39Z",
+      "id": 50441270350
     },
     "open-ott-play/ottplay-swop": {
       "after": "2026-12-19T00:40:45Z",
@@ -62,28 +102,28 @@
       "id": 50447083255
     },
     "victron-venus/dbus-emporia-vue": {
-      "after": "2026-12-19T04:54:01Z",
-      "id": 50445792658
+      "after": "2026-12-19T05:28:54Z",
+      "id": 50449046290
     },
     "victron-venus/dbus-esphome-grid-sensor": {
       "after": "2026-12-19T05:04:34Z",
       "id": 50446777622
     },
     "victron-venus/dbus-ev": {
-      "after": "2026-12-19T05:04:01Z",
-      "id": 50446724612
+      "after": "2026-12-19T05:17:32Z",
+      "id": 50448010679
     },
     "victron-venus/dbus-event-log": {
-      "after": "2026-12-19T05:04:41Z",
-      "id": 50446788251
+      "after": "2026-12-19T05:22:19Z",
+      "id": 50448459698
     },
     "victron-venus/dbus-mqtt-battery": {
       "after": "2026-12-19T05:03:32Z",
       "id": 50446678950
     },
     "victron-venus/dbus-pump": {
-      "after": "2026-12-19T05:08:57Z",
-      "id": 50447197556
+      "after": "2026-12-19T05:16:23Z",
+      "id": 50447905759
     },
     "victron-venus/dbus-tasmota-pv": {
       "after": "2026-12-19T05:02:45Z",
@@ -98,8 +138,8 @@
       "id": 50277520618
     },
     "victron-venus/esphome-emporia-vue2-ethernet": {
-      "after": "2026-12-19T05:14:13Z",
-      "id": 50447702287
+      "after": "2026-12-19T05:26:00Z",
+      "id": 50448793149
     },
     "victron-venus/esphome-jbd-bms-mqtt": {
       "after": "2026-12-19T05:03:45Z",
@@ -110,28 +150,36 @@
       "id": 50446872868
     },
     "victron-venus/inverter-climate": {
-      "after": "2026-12-19T05:03:42Z",
-      "id": 50446694615
+      "after": "2026-12-19T05:24:21Z",
+      "id": 50448643609
     },
     "victron-venus/inverter-control": {
       "after": "2026-12-19T05:05:23Z",
       "id": 50446860670
     },
     "victron-venus/inverter-dashboard": {
-      "after": "2026-12-19T05:03:51Z",
-      "id": 50446708925
+      "after": "2026-12-19T05:26:33Z",
+      "id": 50448842134
     },
     "victron-venus/inverter-dashboard-go": {
-      "after": "2026-12-19T05:04:54Z",
-      "id": 50446807851
+      "after": "2026-12-19T05:34:06Z",
+      "id": 50449534243
     },
     "victron-venus/inverter-dashboard-vue": {
-      "after": "2026-12-18T20:42:06Z",
-      "id": 50384272806
+      "after": "2026-12-19T05:03:25Z",
+      "id": 50446668406
+    },
+    "victron-venus/inverter-desktop": {
+      "after": "2026-12-19T05:05:13Z",
+      "id": 50446842412
     },
     "victron-venus/inverter-gateway": {
-      "after": "2026-12-18T03:08:29Z",
-      "id": 50214833172
+      "after": "2026-12-19T05:21:30Z",
+      "id": 50448383380
+    },
+    "victron-venus/inverter-monitoring": {
+      "after": "2026-12-19T00:20:11Z",
+      "id": 50417244446
     }
   },
   "schema": 1

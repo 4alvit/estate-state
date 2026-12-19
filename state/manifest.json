@@ -17,14 +17,25 @@
       "4alvit/artisan-bread",
       "4alvit/cisco-home-telephony",
       "4alvit/claude-harness",
+      "4alvit/dbus-service-template",
+      "4alvit/default",
+      "4alvit/document-sanitizer-ios",
+      "4alvit/energy-data-rag-pipeline",
+      "4alvit/epg-voice-gateway",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
       "ha-homelab/autel-ev-ocpp-proxy",
       "ha-homelab/automations",
+      "ha-homelab/ha-access-session",
+      "ha-homelab/ha-desloc",
+      "ha-homelab/ha-desloc-card",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
+      "open-ott-play/ottplay-core",
+      "open-ott-play/ottplay-foss",
+      "open-ott-play/ottplay-lg",
       "victron-venus/.github",
       "victron-venus/SetupHelper",
       "victron-venus/dbus-emporia-vue",
@@ -44,18 +55,16 @@
       "victron-venus/inverter-control",
       "victron-venus/inverter-dashboard",
       "victron-venus/inverter-dashboard-go",
-      "victron-venus/inverter-dashboard-vue"
+      "victron-venus/inverter-dashboard-vue",
+      "victron-venus/inverter-desktop",
+      "victron-venus/inverter-gateway",
+      "victron-venus/inverter-monitoring"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 2933,
+    "runs_read": 2911,
     "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
-      "4alvit/dbus-service-template",
-      "4alvit/default",
-      "4alvit/document-sanitizer-ios",
-      "4alvit/energy-data-rag-pipeline",
-      "4alvit/epg-voice-gateway",
       "4alvit/esphome-ble-sensor-patterns",
       "4alvit/estate-state",
       "4alvit/fastapi-mqtt-gateway",
@@ -87,9 +96,6 @@
       "4alvit/terraform-portainer-synology",
       "4alvit/terraform-synology-alvit",
       "4alvit/travel-documents-ios",
-      "ha-homelab/ha-access-session",
-      "ha-homelab/ha-desloc",
-      "ha-homelab/ha-desloc-card",
       "ha-homelab/ha-echo-dot",
       "ha-homelab/ha-echo-show-5",
       "ha-homelab/ha-echomuse",
@@ -117,16 +123,10 @@
       "ha-homelab/terraform-cloudflare-home-assistant",
       "ha-homelab/zac93-esp32",
       "ha-homelab/zigbee-direct-button",
-      "open-ott-play/ottplay-core",
-      "open-ott-play/ottplay-foss",
-      "open-ott-play/ottplay-lg",
       "open-ott-play/ottplay-roku",
       "open-ott-play/ottplay-swop",
       "open-ott-play/ottplay-web-vitrine",
       "open-ott-play/outpace-acestream",
-      "victron-venus/inverter-desktop",
-      "victron-venus/inverter-gateway",
-      "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
       "victron-venus/terraform-cloudflare-inverter-gateway",
       "victron-venus/venus-os-ci-toolkit",
@@ -137,29 +137,29 @@
     ],
     "unreadable": 3,
     "window": {
-      "since": "2026-12-18T05:11:06Z",
-      "until": "2026-12-19T05:36:07Z"
+      "since": "2026-12-18T02:53:29Z",
+      "until": "2026-12-19T06:04:29Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T05:36:07Z",
+  "generated_at": "2026-12-19T06:04:29Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 3644
+      "runs": 5316
     },
     {
       "day": "2026-12-19",
-      "runs": 2354
+      "runs": 3593
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T05:11:06Z",
-    "until": "2026-12-19T05:36:07Z"
+    "since": "2026-12-18T02:53:29Z",
+    "until": "2026-12-19T06:04:29Z"
   }
 }
