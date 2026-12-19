@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:30:12Z",
+  "generated_at": "2026-12-19T07:03:11Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
@@ -42,6 +42,11 @@
       "value": "exhausted"
     },
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/robinhood",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/dbus-emporia-vue",
       "value": "exhausted"
@@ -75,21 +80,21 @@
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T06:11:39Z",
+      "at": "2026-12-19T06:44:29Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T06:17:43Z",
+      "at": "2026-12-19T06:50:42Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T06:05:13Z",
+      "at": "2026-12-19T06:38:16Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

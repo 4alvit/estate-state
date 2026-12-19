@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3004,
+    "api_calls": 3000,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -34,6 +34,15 @@
       "4alvit/iot-project-builder-profile",
       "4alvit/k3s",
       "4alvit/k3s-self-healing",
+      "4alvit/localthings",
+      "4alvit/mcp-venus-os",
+      "4alvit/mqtt-observability-opentelemetry",
+      "4alvit/robinhood",
+      "4alvit/room-inventory-ios",
+      "4alvit/ruview-home-sensing",
+      "4alvit/solar-forecast-langgraph",
+      "4alvit/speeddial",
+      "4alvit/speeddial-private",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
@@ -45,6 +54,8 @@
       "ha-homelab/ha-echo-dot",
       "ha-homelab/ha-echo-show-5",
       "ha-homelab/ha-echomuse",
+      "ha-homelab/ha-entity-migrations",
+      "ha-homelab/ha-jbd-bms-card",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -83,19 +94,10 @@
       "victron-venus/venus-os-ci-toolkit"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 2886,
+    "runs_read": 2879,
     "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
-      "4alvit/localthings",
-      "4alvit/mcp-venus-os",
-      "4alvit/mqtt-observability-opentelemetry",
-      "4alvit/robinhood",
-      "4alvit/room-inventory-ios",
-      "4alvit/ruview-home-sensing",
-      "4alvit/solar-forecast-langgraph",
-      "4alvit/speeddial",
-      "4alvit/speeddial-private",
       "4alvit/terraform-cloudflare-alvit",
       "4alvit/terraform-github-4alvit",
       "4alvit/terraform-github-ha-homelab",
@@ -106,8 +108,6 @@
       "4alvit/terraform-portainer-synology",
       "4alvit/terraform-synology-alvit",
       "4alvit/travel-documents-ios",
-      "ha-homelab/ha-entity-migrations",
-      "ha-homelab/ha-jbd-bms-card",
       "ha-homelab/ha-lg-tv-capture",
       "ha-homelab/ha-meter-contracts",
       "ha-homelab/ha-onvif-room-direction",
@@ -137,29 +137,29 @@
     ],
     "unreadable": 3,
     "window": {
-      "since": "2026-12-18T06:05:10Z",
-      "until": "2026-12-19T06:30:12Z"
+      "since": "2026-12-18T06:38:13Z",
+      "until": "2026-12-19T07:03:11Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T06:30:12Z",
+  "generated_at": "2026-12-19T07:03:11Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 6836
+      "runs": 7633
     },
     {
       "day": "2026-12-19",
-      "runs": 4959
+      "runs": 7041
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T06:05:10Z",
-    "until": "2026-12-19T06:30:12Z"
+    "since": "2026-12-18T06:38:13Z",
+    "until": "2026-12-19T07:03:11Z"
   }
 }
