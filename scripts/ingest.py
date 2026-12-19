@@ -357,6 +357,12 @@ def ingest(options):
             break
         client = clients.for_account(account)
         repositories = repositories_of(client, account)
+        if options.repos:
+            wanted = {name.strip().lower() for name in options.repos.split(",") if name.strip()}
+            repositories = [entry for entry in repositories
+                            if entry["full_name"].lower() in wanted]
+            if not repositories:
+                continue
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
         if not options.no_levers:
             found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
@@ -555,6 +561,9 @@ def main(argv=None):
                         help="drop partitions older than this many days; 0 keeps everything")
     parser.add_argument("--first-pass-days", type=int, default=1,
                         help="how far back a first pass reads a repository it has no cursor for")
+    parser.add_argument("--repos", default="",
+                        help="comma-separated owner/name; read only these and skip the rest, "
+                             "which is how a defect is reproduced without spending a pass")
     parser.add_argument("--no-levers", action="store_true",
                         help="skip the budget levers and publish only run records")
     parser.add_argument("--dry-run", action="store_true", help="read and report, write nothing")

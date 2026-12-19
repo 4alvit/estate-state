@@ -22,6 +22,10 @@ on:
         description: Comma-separated organisations and user accounts to read
         type: string
         default: victron-venus,ha-homelab,open-ott-play,4alvit
+      repos:
+        description: 'Comma-separated owner/name; read only these (a scoped pass, for a defect or a proof)'
+        type: string
+        default: ''
       since:
         description: Read from this instant instead of each repository's cursor
         type: string
@@ -132,6 +136,7 @@ jobs:
           # former has its own rate-limit bucket, the latter shares alvit's.
           ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
           ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
+          REPOS: ${{ inputs.repos || '' }}
           SINCE: ${{ inputs.since || '' }}
           API_BUDGET: ${{ inputs.api_budget || '3000' }}
           # 120 calls a minute, four at a time: this estate's limit is a secondary one
@@ -144,6 +149,7 @@ jobs:
           set -euo pipefail
           arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET"
                      --rate "$RATE" --workers "$WORKERS")
+          if [ -n "$REPOS" ]; then arguments+=(--repos "$REPOS"); fi
           if [ -n "$SINCE" ]; then arguments+=(--since "$SINCE"); fi
           if [ "$DRY_RUN" = 'true' ]; then arguments+=(--dry-run); fi
           python3 scripts/ingest.py "${arguments[@]}"
