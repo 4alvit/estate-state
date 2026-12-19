@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-19T01:46:36Z",
+  "levers": [],
+  "schema": 1,
+  "unreadable": [
+    {
+      "at": "2026-12-19T01:41:50Z",
+      "detail": "permission",
+      "endpoint": "/orgs/open-ott-play/actions/variables",
+      "scope": "open-ott-play",
+      "status": 403
+    },
+    {
+      "at": "2026-12-19T01:46:14Z",
+      "detail": "permission",
+      "endpoint": "/orgs/victron-venus/actions/variables",
+      "scope": "victron-venus",
+      "status": 403
+    }
+  ]
+}

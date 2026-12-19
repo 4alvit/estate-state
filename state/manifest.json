@@ -1,0 +1,85 @@
+{
+  "coverage": {
+    "accounts": [
+      "open-ott-play",
+      "victron-venus"
+    ],
+    "api_calls": 121,
+    "complete": false,
+    "kind": "scoped",
+    "partitions": 2,
+    "repositories": [
+      "open-ott-play/ottplay-swop",
+      "victron-venus/inverter-gateway"
+    ],
+    "repositories_in_scope": 40,
+    "runs_read": 112,
+    "runs_skipped": 0,
+    "stopped": "api budget",
+    "unread": [
+      "open-ott-play/.github",
+      "open-ott-play/ottplay-android",
+      "open-ott-play/ottplay-control-server",
+      "open-ott-play/ottplay-core",
+      "open-ott-play/ottplay-foss",
+      "open-ott-play/ottplay-lg",
+      "open-ott-play/ottplay-roku",
+      "open-ott-play/ottplay-web-vitrine",
+      "open-ott-play/outpace-acestream",
+      "victron-venus/.github",
+      "victron-venus/SetupHelper",
+      "victron-venus/dbus-emporia-vue",
+      "victron-venus/dbus-esphome-grid-sensor",
+      "victron-venus/dbus-ev",
+      "victron-venus/dbus-evcharger",
+      "victron-venus/dbus-event-log",
+      "victron-venus/dbus-mqtt-battery",
+      "victron-venus/dbus-pump",
+      "victron-venus/dbus-tasmota-pv",
+      "victron-venus/dbus-virtual-battery",
+      "victron-venus/docs-portal",
+      "victron-venus/esphome-emporia-vue2-ethernet",
+      "victron-venus/esphome-jbd-bms-mqtt",
+      "victron-venus/integration-tests",
+      "victron-venus/inverter-climate",
+      "victron-venus/inverter-control",
+      "victron-venus/inverter-dashboard",
+      "victron-venus/inverter-dashboard-go",
+      "victron-venus/inverter-dashboard-vue",
+      "victron-venus/inverter-desktop",
+      "victron-venus/inverter-monitoring",
+      "victron-venus/inverter-web-vitrine",
+      "victron-venus/terraform-cloudflare-inverter-gateway",
+      "victron-venus/venus-os-ci-toolkit",
+      "victron-venus/venus-os-governance",
+      "victron-venus/venus-os-integration-patterns",
+      "victron-venus/venus-os-observability",
+      "victron-venus/victron-venus.github.io"
+    ],
+    "window": {
+      "since": "2026-12-18T01:41:50Z",
+      "until": "2026-12-19T01:46:36Z"
+    }
+  },
+  "freshness": {
+    "max_age_minutes": 120,
+    "refuse_stale": true
+  },
+  "generated_at": "2026-12-19T01:46:36Z",
+  "partitions": [
+    {
+      "day": "2026-12-18",
+      "runs": 93
+    },
+    {
+      "day": "2026-12-19",
+      "runs": 19
+    }
+  ],
+  "pruned": [],
+  "schema": 1,
+  "source_window": {
+    "since": "2026-12-18T01:41:50Z",
+    "until": "2026-12-19T01:46:36Z"
+  }
+}

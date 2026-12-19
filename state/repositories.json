@@ -1,0 +1,18 @@
+{
+  "accounts": {
+    "open-ott-play": [
+      {
+        "full_name": "open-ott-play/ottplay-swop",
+        "private": false
+      }
+    ],
+    "victron-venus": [
+      {
+        "full_name": "victron-venus/inverter-gateway",
+        "private": false
+      }
+    ]
+  },
+  "generated_at": "2026-12-19T01:46:36Z",
+  "schema": 1
+}
