@@ -41,18 +41,21 @@ def from_sink(out, day):
         "generated_at": generates, "runs": len(rows), "partition": path.name}
 
 
-def from_api(client, repositories, day, workers=8):
+def from_api(clients, repositories, day, workers=8):
     """The same answer, re-derived from the API for the same window.
 
     Read `workers` runs at a time, exactly as the ingest reads them: a day of this
     estate is thousands of runs, and a sequential re-read is both slow and the shape of
-    request that a secondary limit refuses. A refusal stops the comparison where it
-    reached and names the run — it is never retried into.
+    request that a secondary limit refuses. Each repository is read with the token
+    minted for the account that owns it, because that is how the snapshot was read and
+    a comparison against a different identity is not a comparison. A refusal stops the
+    comparison where it reached and names the run — it is never retried into.
     """
     since = "%sT00:00:00Z" % day
     until = "%sT23:59:59Z" % day
     wanted = []
     for entry in repositories:
+        client = clients.for_owner(ingest.owner_of(entry["full_name"]))
         for run in ingest.runs_since(client, entry["full_name"], since):
             created = str(run.get("created_at") or "")
             if since <= created <= until:
@@ -61,8 +64,9 @@ def from_api(client, repositories, day, workers=8):
     for offset in range(0, len(wanted), workers):
         chunk = wanted[offset:offset + workers]
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(chunk)) as pool:
-            futures = [(entry, run, pool.submit(ingest.run_record, client, entry["full_name"],
-                                                run, entry["private"]))
+            futures = [(entry, run, pool.submit(
+                ingest.run_record, clients.for_owner(ingest.owner_of(entry["full_name"])),
+                entry["full_name"], run, entry["private"]))
                        for entry, run in chunk]
             for entry, run, future in futures:
                 try:
@@ -120,17 +124,18 @@ def main(argv=None):
         print(json.dumps([sink[key] for key in sorted(sink)], indent=2, sort_keys=True))
         return 0
 
-    token = os.environ.get("ESTATE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
-        print("::error title=Refused::ESTATE_TOKEN is unset, so the API side cannot be read")
-        return 1
-    client = ingest.Client(token, rate=options.rate)
     repositories = json.loads((out / "state" / "repositories.json").read_text())["accounts"]
     wanted = [entry for rows in repositories.values() for entry in rows]
+    try:
+        clients = ingest.Clients(ingest.tokens_for(sorted(repositories)),
+                                 rate=options.rate)
+    except ingest.Failure as error:
+        print("::error title=Refused::%s" % error)
+        return 1
     coverage = (json.loads((out / "state" / "manifest.json").read_text()).get("coverage") or {})
-    answer = from_api(client, wanted, options.day, workers=options.workers)
+    answer = from_api(clients, wanted, options.day, workers=options.workers)
     print("api: %d run(s) on %s across %d repositories, %d call(s)"
-          % (len(answer), options.day, len(wanted), client.calls))
+          % (len(answer), options.day, len(wanted), clients.calls))
 
     differences = compare(sink, answer)
     if not coverage.get("complete", True):

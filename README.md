@@ -50,11 +50,13 @@ this, and they are not the same thing: one means "ask again", the other means "s
 ## The contract
 
 **The repository is public, so a consumer's read is anonymous.** The **ingest** is the
-one reader that spends a credential: it reads four accounts through `ESTATE_TOKENS` (a
-GitHub App installation per owner, preferred) or `ESTATE_TOKEN` (one personal token),
-both held as this repository's own secrets and never written to a file, a log or a
-snapshot. A reader who takes "public" to mean "no credentials anywhere in this design"
-will size it wrong: the reads are anonymous, the writer is not.
+one reader that spends a credential: it reads four accounts with `ESTATE_TOKENS`, one
+GitHub App installation token per owner, held as this repository's own secrets and
+never written to a file, a log or a snapshot. There is no second credential and no
+fallback — a pass that could quietly fall back to a personal token would put every read
+back on that person's quota, silently, on the one run where nobody was watching. A
+reader who takes "public" to mean "no credentials anywhere in this design" will size it
+wrong: the reads are anonymous, the writer is not.
 
 ### Why the credential is an App and not a personal token
 
@@ -65,10 +67,24 @@ pass paced to 120 calls a minute still dies partway through — measured three t
 Pacing cannot fix contention for a bucket the pass does not own.
 
 A GitHub App installation has its own hourly quota and its own secondary bucket. The
-switch is four mints and one map: `ingest.yml` mints one installation token per owner
-into `ESTATE_TOKENS` when `vars.ESTATE_APP_ID` is set, and `scripts/ingest.py` uses one
-client per account with a single shared call budget. Nothing else changes — the same
-pass, the same partitions, the same publish rule.
+shape is four mints and one map, unconditionally: `ingest.yml` mints one installation
+token per owner into `ESTATE_TOKENS`, and `scripts/ingest.py` builds one client per
+owner over a single shared call budget. The mints carry no `if:` — an earlier version
+gated them on `vars.ESTATE_APP_ID`, which is unreadable from a step `if:` when the id
+is a *secret*, so every mint was skipped and the pass silently read with the personal
+token instead. A gate there is the defect, not a safety.
+
+`scripts/identity.py` runs before every pass and answers, from the API, *who is
+reading*: `POST /graphql { viewer { login } }` and `GET /rate_limit` with each minted
+token. It prints one line per owner —
+
+```
+identity victron-venus: alvit-estate-sink[bot] | GET /rate_limit core 4987/5000 remaining
+```
+
+— and fails the run when any answer is not a bot user of that App. The identity is the
+claim that matters here: the sink used to arrive as a person and spend a person's
+bucket, and "the App exists" and "the App is what read" are different facts.
 
 **Publishing private repository names is a decision, and it was alvit's.** The estate's
 owner was asked and said there is nothing to hide in this file — the numbers are the

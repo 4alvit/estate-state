@@ -21,8 +21,14 @@ several times over. This workflow asks once.
   the newest and its `generated_at` says how old it is.
 - **A refused record publishes nothing.** Every record is typed and scrubbed by
   `scripts/estate_state.py`; one refusal stops the pass and names the field.
-- **It stops at its budget.** `--api-budget` bounds a pass; the cursor keeps the
-  place, so the next pass continues instead of starting again.
+- **It stops at its budget, per account.** `--api-budget` bounds a pass and each
+  account gets an equal share of what is left, because a ceiling denominated in the
+  pass's calls starves whoever is read last while the pass still reads like progress.
+  The cursor keeps the place, so the next pass continues instead of starting again.
+- **Its denominator covers every account it claims.** All four inventories are
+  enumerated before the first run is read, so an estate pass that stops early says
+  which repositories of which accounts it did not reach rather than publishing a
+  smaller denominator that reads as completeness.
 - **It is triggerable by its consumers.** A reader that finds the snapshot too old
   announces `repository_dispatch: estate-state` in its own repository; the cron is
   only a backstop, because this estate's schedules have delivered 3 events in 72 h
@@ -31,13 +37,22 @@ several times over. This workflow asks once.
 The credential lives in this repository's own secrets and nowhere else. It is read-only
 over the four accounts and is never written to a file, a log or a snapshot.
 
-Two shapes, one code path. `ESTATE_TOKENS` — a JSON object of `account: token` — is
-preferred and is what an App installation needs, because an installation token is
-scoped to one owner. `ESTATE_TOKEN`, one personal token, remains the fallback and is
-what a personal access token gives you; it also buys that account's shared secondary
-limit, which is why a paced pass still gets refused. `ingest.yml` mints the map from
-four `actions/create-github-app-token` steps gated on `vars.ESTATE_APP_ID`, so moving
-from one shape to the other is adding secrets, not editing the workflow.
+One shape, and no fallback. `ESTATE_TOKENS` — a JSON object of `account: token` — holds
+one GitHub App installation token per owner, minted in the same job that spends it by
+four unconditional `actions/create-github-app-token` steps and left to expire. A token
+belongs to exactly one installation, so a repository is read with the token minted for
+the account that owns it: the client refuses a `/repos/<other-owner>/` path outright,
+and an owner with no token is a required read that fails the pass by name rather than a
+repository that quietly never appears.
+
+There is deliberately no `ESTATE_TOKEN` fallback. The secret may sit in the repository,
+but nothing reads it: a pass that fell back to a personal token would spend its owner's
+quota and meet its owner's secondary limit again — silently, on the run nobody was
+watching — which is the whole defect the App removes.
+
+`scripts/identity.py` runs before the read and asks the API whose identity it is:
+`viewer { login }` and `/rate_limit` per owner. The expected answer is the App's bot
+user (`alvit-estate-sink[bot]`), never a person; anything else fails the run.
 
 The App needs, in the owner's own settings: repository permissions **Actions: read**
 and **Metadata: read**, organization permission **Variables: read**, no webhook, and an
