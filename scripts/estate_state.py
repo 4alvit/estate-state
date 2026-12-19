@@ -286,6 +286,80 @@ def verify_levers(document):
                           record.get("detail", ""), record["at"])
 
 
+COVERAGE_KINDS = frozenset({"estate", "scoped"})
+
+
+def coverage_document(*, kind, accounts, repositories, repositories_in_scope, unread,
+                      window, partitions, runs_read, runs_skipped, api_calls, stopped):
+    """What this snapshot read, in a shape a reader can ask questions of.
+
+    The rule this exists for: **a partial may never pass for a whole**. A scoped read
+    is published as `kind: "scoped"` and is never `complete`, because it is a part of
+    the estate by construction; `repositories_in_scope` gives the denominator and
+    `unread` names what the pass listed but did not reach, so a consumer can compute
+    both "how much of the estate is here" and "what is missing" from the file itself.
+
+    `complete` is derived, never asserted: it is true only for an estate pass that
+    named nothing it failed to read.
+    """
+    document = {
+        "kind": str(kind),
+        "accounts": sorted({str(name) for name in accounts}),
+        "repositories": sorted({str(name) for name in repositories}),
+        "repositories_in_scope": int(repositories_in_scope),
+        "unread": sorted({str(name) for name in unread}),
+        "window": {"since": str(window["since"]), "until": str(window["until"])},
+        "partitions": int(partitions),
+        "runs_read": int(runs_read),
+        "runs_skipped": int(runs_skipped),
+        "api_calls": int(api_calls),
+        "stopped": str(stopped) if stopped else None,
+        "complete": kind == "estate" and not unread,
+    }
+    verify_coverage(document)
+    return document
+
+
+def verify_coverage(document):
+    """A coverage a reader can act on, or no snapshot at all."""
+    where = "state/manifest.json"
+    if not isinstance(document, dict):
+        raise Refusal(where, "coverage", "a value that is not a coverage document")
+    if document.get("kind") not in COVERAGE_KINDS:
+        raise Refusal(where, "coverage.kind", "a value that is not a pass scope")
+    accounts = document.get("accounts")
+    if not isinstance(accounts, list) or not accounts:
+        raise Refusal(where, "coverage.accounts", "a value that is not a list of accounts")
+    for account in accounts:
+        if not SLUG.match(str(account)):
+            raise Refusal(where, "coverage.accounts", "a value that is not an account name")
+    repositories = document.get("repositories")
+    unread = document.get("unread")
+    if not isinstance(repositories, list) or not isinstance(unread, list):
+        raise Refusal(where, "coverage.repositories", "a value that is not a list")
+    for name in list(repositories) + list(unread):
+        if not FULL_NAME.match(str(name)):
+            raise Refusal(where, "coverage.repositories", "a value that is not a repository")
+    if len(set(repositories) & set(unread)) != 0:
+        raise Refusal(where, "coverage.unread", "a repository both read and unread")
+    _bounded(document, "repositories_in_scope", 0, 100000, where)
+    if document["repositories_in_scope"] < len(repositories):
+        raise Refusal(where, "coverage.repositories_in_scope",
+                      "a denominator smaller than what was read")
+    for field in ("partitions", "runs_read", "runs_skipped", "api_calls"):
+        _bounded(document, field, 0, 100000000, where)
+    window = document.get("window") or {}
+    for edge in ("since", "until"):
+        if not INSTANT.match(str(window.get(edge) or "")):
+            raise Refusal(where, "coverage.window", "a value that is not an instant")
+    if document.get("kind") == "scoped" and document.get("complete"):
+        raise Refusal(where, "coverage.complete",
+                      "a claim of completeness from a pass that read part of the estate")
+    if bool(document.get("complete")) != (document.get("kind") == "estate" and not unread):
+        raise Refusal(where, "coverage.complete",
+                      "a completeness that does not match what the pass named as unread")
+
+
 def verify_manifest(document):
     """A manifest: the two facts a consumer trusts, and nothing it has to guess."""
     if not isinstance(document, dict) or document.get("schema") != SCHEMA:
@@ -295,6 +369,7 @@ def verify_manifest(document):
     freshness = document.get("freshness") or {}
     if freshness.get("max_age_minutes") != MAX_AGE_MINUTES:
         raise Refusal("state/manifest.json", "freshness", "a value that is not the published age")
+    verify_coverage(document.get("coverage"))
     for index, partition in enumerate(document.get("partitions") or []):
         if not DAY.match(str(partition.get("day") or "")):
             raise Refusal("state/manifest.json", "partitions[%d].day" % index,

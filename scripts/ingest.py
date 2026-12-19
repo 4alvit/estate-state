@@ -346,6 +346,7 @@ def ingest(options):
     now = datetime.now(timezone.utc)
     accounts = accounts_in
     read, skipped, refused, levers, inventory, unreadable = [], [], [], [], {}, []
+    inventoried, reached = [], []
     rate_limited = None
     earliest = None
     stop = None
@@ -357,6 +358,7 @@ def ingest(options):
             break
         client = clients.for_account(account)
         repositories = repositories_of(client, account)
+        inventoried.extend(entry["full_name"] for entry in repositories)
         if options.repos:
             wanted = {name.strip().lower() for name in options.repos.split(",") if name.strip()}
             repositories = [entry for entry in repositories
@@ -392,6 +394,10 @@ def ingest(options):
                 rate_limited = repository
                 stop = "rate limit at %s" % repository
                 break
+            # This repository's listing was read: it is reached even if the budget cuts
+            # its job reads short, which `stopped` and `runs_skipped` carry. A repository
+            # whose listing is refused is not reached, and stays in `unread`.
+            reached.append(repository)
             for run in listed:
                 created = _instant(run.get("created_at"))
                 if created and latest and (created, int(run["id"])) <= (latest, newest_id):
@@ -443,17 +449,24 @@ def ingest(options):
                       % len(refused))
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    coverage = {"repositories": sum(len(value) for value in inventory.values()),
-                "runs_read": len(read), "runs_skipped": len(skipped),
-                "complete": stop is None, "stopped": stop, "api_calls": clients.calls - opened}
+    by_day = {}
+    for record in read:
+        by_day.setdefault(state.day_of(record["created_at"]), []).append(record)
+    # A partial may never pass for a whole: the manifest says which scope this was,
+    # what it read, what it listed and did not reach, and how much of the estate the
+    # denominator is. `complete` is derived from those, not asserted.
+    coverage = state.coverage_document(
+        kind="scoped" if options.repos else "estate",
+        accounts=accounts, repositories=reached, repositories_in_scope=len(inventoried),
+        unread=[name for name in inventoried if name not in reached],
+        window={"since": earliest or generated_at, "until": options.until or generated_at},
+        partitions=len(by_day), runs_read=len(read), runs_skipped=len(skipped),
+        api_calls=clients.calls - opened, stopped=stop)
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
                           "levers": len(levers), "skipped": skipped[:5]}, indent=2))
         return 0
 
-    by_day = {}
-    for record in read:
-        by_day.setdefault(state.day_of(record["created_at"]), []).append(record)
     written = {}
     for day, records in sorted(by_day.items()):
         path = out / "observations" / "runs" / ("%s.json.gz" % day)
