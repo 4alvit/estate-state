@@ -61,9 +61,18 @@ git commit -q -m "state: the snapshot as read at ${generated}"
 # The checkout keeps no credentials, so the push carries its own grant for exactly
 # this one command. The token travels in a header, never in the remote URL, so it
 # cannot land in `.git/config`, in an error message or in a process listing.
-if ! git -c credential.helper= \
-     -c "http.https://github.com/.extraheader=Authorization: Bearer ${SINK_TOKEN:?SINK_TOKEN is unset}" \
-     push -q origin HEAD:main; then
+# The token is handed to git as a credential, never as part of a URL, so it cannot land
+# in `.git/config`, in an error message or in a process listing. This form is used
+# instead of an `http.<url>.extraheader`: measured on run 50423586943, the header form
+# left git with no credential at all (`fatal: could not read Username for
+# 'https://github.com'`), and the failure said nothing about the token being fine.
+# The username is the repository's owner, not `x-access-token`: measured here on
+# 2026-12-19, a personal token pushes with its owner as the username and is rejected
+# with `Invalid username or token` under `x-access-token`. It is derived rather than
+# configured, so the same line serves a personal token and an App installation token.
+owner="${GITHUB_REPOSITORY%%/*}"
+askpass='!f() { echo "username=$owner"; echo "password=$SINK_TOKEN"; }; f'
+if ! owner="$owner" git -c credential.helper="$askpass" push -q origin HEAD:main; then
   echo "::error title=Push refused::main did not take the snapshot; a protected branch or a"
   echo "::error title=Push refused::token without contents: write is the usual reason"
   exit 1
