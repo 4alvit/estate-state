@@ -1,70 +1,95 @@
 {
-  "generated_at": "2026-12-19T06:04:29Z",
+  "generated_at": "2026-12-19T06:30:12Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/SetupHelper",
+      "scope": "4alvit/home-assistant-k3s",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-evcharger",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-tasmota-pv",
+      "scope": "victron-venus/dbus-emporia-vue",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/esphome-jbd-bms-mqtt",
+      "scope": "victron-venus/dbus-event-log",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard",
+      "scope": "victron-venus/dbus-virtual-battery",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-gateway",
+      "scope": "victron-venus/integration-tests",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-go",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-monitoring",
       "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T05:45:47Z",
+      "at": "2026-12-19T06:11:39Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T05:51:59Z",
+      "at": "2026-12-19T06:17:43Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T05:39:32Z",
+      "at": "2026-12-19T06:05:13Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",
