@@ -402,7 +402,7 @@ def ingest(options):
     rate_limited = None
     earliest = None
     stop = None
-    starved = False
+    starved_any = False
     hour = now.hour % 4
     opened = clients.calls
 
@@ -426,95 +426,123 @@ def ingest(options):
         inventoried.extend(entry["full_name"] for entry in repositories)
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
 
-    for position, account in enumerate(accounts):
-        if stop:
+    queues = {account: [entry for entry in inventory.get(account, [])
+                        if not wanted or entry["full_name"].lower() in wanted]
+              for account in accounts}
+    index = 0
+    while True:
+        holding = [account for account in accounts if queues[account]]
+        if stop or not holding:
             break
-        client = clients.for_owner(account)
-        selected = [entry for entry in inventory.get(account, [])
-                    if not wanted or entry["full_name"].lower() in wanted]
-        if wanted and not selected:
-            continue
-        # One account must not spend every later account's allowance: a ceiling
-        # denominated in the pass's calls starves whoever is read last, and the pass
-        # still reads like progress. Each account gets an equal share of what is left.
-        left = options.api_budget - (clients.calls - opened)
-        share = max(1, left // (len(accounts) - position))
-        account_open = clients.calls
-        if not options.no_levers and scopes.get(account) == "organisation":
-            found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
-                                          _now())
-            levers.extend(found)
-            unreadable.extend(missing or [])
-        # An account that spends its share is done for this pass, and the next account
-        # still gets its own: the ceiling is the pass's, the starvation is not.
-        for index, entry in enumerate(selected):
-            repository = entry["full_name"]
-            if clients.calls - account_open >= share:
-                starved = True
+        progressed = False
+        for position, account in enumerate(holding):
+            left = options.api_budget - (clients.calls - opened)
+            if left <= 0:
+                stop = "api budget"
                 break
-            known = (cursor.get("repos") or {}).get(repository) or {}
-            since = options.since or known.get("after")
-            if since:
-                since = (_parse(since) - timedelta(minutes=OVERLAP_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            else:
-                since = (now - timedelta(days=options.first_pass_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            earliest = since if earliest is None or since < earliest else earliest
-            latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
-            pending = []
-            try:
-                listed = runs_since(client, repository, since, options.until)
-            except RateLimited:
-                # A refused *window* is not an unreadable section: the pass stops where
-                # it is, publishes what it read, and the cursor keeps the place. The
-                # publisher's own rule — a 403 must never cost a pass's work.
-                rate_limited = repository
-                stop = "rate limit at %s" % repository
-                break
-            # This repository's listing was read: it is reached even if the budget cuts
-            # its job reads short, which `stopped` and `runs_skipped` carry. A repository
-            # whose listing is refused is not reached, and stays in `unread`.
-            reached.append(repository)
-            for run in listed:
-                created = _instant(run.get("created_at"))
-                if created and latest and (created, int(run["id"])) <= (latest, newest_id):
-                    continue
-                pending.append(run)
-            # Job reads are independent, so they are read `workers` at a time: one
-            # repository's day is hundreds of runs, and one at a time is what turns a
-            # pass into an hour.
-            for offset in range(0, len(pending), options.workers):
+            client = clients.for_owner(account)
+            # One account must not spend every later account's allowance: a ceiling
+            # denominated in the pass's calls starves whoever is read last, and the pass
+            # still reads like progress. So each account gets an equal share of what is
+            # left — and a starved account is served again in the next round, because an
+            # account that runs out while the ones after it finish early would otherwise
+            # leave the pass's own budget unspent (measured on 2026-12-19: three passes
+            # in a row stopped on `api budget` having spent 1 100–1 150 of their 3 000
+            # calls, with the same nine repositories still unread).
+            share = max(1, left // (len(holding) - position))
+            account_open = clients.calls
+            starved = False
+            if not options.no_levers and scopes.get(account) == "organisation":
+                found, missing = lever_values(client, account,
+                                              "/orgs/%s/actions/variables" % account, _now())
+                levers.extend(found)
+                unreadable.extend(missing or [])
+            while queues[account]:
+                entry = queues[account][0]
+                repository = entry["full_name"]
                 if clients.calls - account_open >= share:
                     starved = True
                     break
-                chunk = pending[offset:offset + options.workers]
-                with concurrent.futures.ThreadPoolExecutor(max_workers=len(chunk)) as pool:
-                    futures = [(run, pool.submit(run_record, client, repository, run,
-                                                 entry["private"])) for run in chunk]
-                    for run, future in futures:
-                        created = _instant(run.get("created_at"))
-                        try:
-                            read.append(future.result())
-                        except RateLimited as error:
-                            stop = "rate limit (%ds)" % error.wait
-                            break
-                        except state.Refusal as refusal:
-                            refused.append(str(refusal))
-                            continue
-                        except Failure as error:
-                            skipped.append("%s run %s: %s" % (repository, run.get("id"), error))
-                            continue
-                        if created > latest:
-                            latest = created
-                        newest_id = max(newest_id, int(run["id"]))
-                if stop:
+                queues[account].pop(0)
+                index += 1
+                known = (cursor.get("repos") or {}).get(repository) or {}
+                since = options.since or known.get("after")
+                if since:
+                    since = (_parse(since) - timedelta(minutes=OVERLAP_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                else:
+                    since = (now - timedelta(days=options.first_pass_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                earliest = since if earliest is None or since < earliest else earliest
+                latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
+                pending = []
+                try:
+                    listed = runs_since(client, repository, since, options.until)
+                except RateLimited:
+                    # A refused *window* is not an unreadable section: the pass stops where
+                    # it is, publishes what it read, and the cursor keeps the place. The
+                    # publisher's own rule — a 403 must never cost a pass's work.
+                    rate_limited = repository
+                    stop = "rate limit at %s" % repository
                     break
-            if latest:
-                cursor.setdefault("repos", {})[repository] = {"after": latest, "id": newest_id}
-            if not options.no_levers and index % 4 == hour:
-                found, missing = lever_values(client, repository,
-                                              "/repos/%s/actions/variables" % repository, _now())
-                levers.extend(found)
-                unreadable.extend(missing or [])
+                # This repository's listing was read: it is reached even if the budget cuts
+                # its job reads short, which `stopped` and `runs_skipped` carry. A repository
+                # whose listing is refused is not reached, and stays in `unread`.
+                reached.append(repository)
+                for run in listed:
+                    created = _instant(run.get("created_at"))
+                    if created and latest and (created, int(run["id"])) <= (latest, newest_id):
+                        continue
+                    pending.append(run)
+                # Job reads are independent, so they are read `workers` at a time: one
+                # repository's day is hundreds of runs, and one at a time is what turns a
+                # pass into an hour.
+                for offset in range(0, len(pending), options.workers):
+                    if clients.calls - account_open >= share:
+                        starved = True
+                        break
+                    chunk = pending[offset:offset + options.workers]
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=len(chunk)) as pool:
+                        futures = [(run, pool.submit(run_record, client, repository, run,
+                                                     entry["private"])) for run in chunk]
+                        for run, future in futures:
+                            created = _instant(run.get("created_at"))
+                            try:
+                                read.append(future.result())
+                            except RateLimited as error:
+                                stop = "rate limit (%ds)" % error.wait
+                                break
+                            except state.Refusal as refusal:
+                                refused.append(str(refusal))
+                                continue
+                            except Failure as error:
+                                skipped.append("%s run %s: %s" % (repository, run.get("id"), error))
+                                continue
+                            if created > latest:
+                                latest = created
+                            newest_id = max(newest_id, int(run["id"]))
+                    if stop:
+                        break
+                if latest:
+                    cursor.setdefault("repos", {})[repository] = {"after": latest,
+                                                                  "id": newest_id}
+                if not options.no_levers and index % 4 == hour:
+                    found, missing = lever_values(client, repository,
+                                                  "/repos/%s/actions/variables" % repository,
+                                                  _now())
+                    levers.extend(found)
+                    unreadable.extend(missing or [])
+            if starved:
+                starved_any = True
+            if clients.calls > account_open:
+                progressed = True
+            if stop:
+                break
+        if not progressed:
+            # A round that read nothing means every account left is out of share and
+            # there is nothing the ceiling can still give: the pass is done.
+            stop = stop or "api budget"
+            break
+        if stop:
+            break
 
     if refused:
         # Nothing is published when a record is refused: a snapshot is the whole of
@@ -542,7 +570,7 @@ def ingest(options):
         # A pass that left repositories unread because it spent its ceiling says so; a
         # scoped pass leaves the rest of the estate unread by construction, which is
         # its `kind` and not a stop.
-        stopped=stop or ("api budget" if starved else None),
+        stopped=stop or ("api budget" if starved_any else None),
         unreadable=len(unreadable))
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,

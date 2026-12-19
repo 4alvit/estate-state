@@ -112,6 +112,19 @@ class Accounting(unittest.TestCase):
                     self.assertEqual(path.split("/")[2], owner,
                                      "%s was read by the client for %s" % (path, owner))
 
+    def test_a_starved_account_is_served_again_when_the_others_finish_early(self):
+        """Measured on 2026-12-19: three passes in a row stopped on `api budget` having
+        spent 1 100-1 150 of their 3 000 calls, with the same nine repositories unread.
+        The account that still had work had used its share; the accounts after it had
+        nothing left to spend theirs on, and the pass closed with its budget unspent. A
+        starved account is served again in the next round."""
+        self.assertEqual(self.run_ingest(budget=10), 0)
+        reached = self.manifest()["coverage"]["repositories"]
+        # One round of this budget reaches one repository per account; the second round
+        # is what makes it two each.
+        self.assertEqual(len(reached), 4)
+        self.assertEqual(sorted({name.split("/")[0] for name in reached}), sorted(ACCOUNTS))
+
     def test_a_pass_that_reaches_everything_is_complete(self):
         self.assertEqual(self.run_ingest(budget=900), 0)
         coverage = self.manifest()["coverage"]
