@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-19T01:46:36Z",
+  "repos": {
+    "open-ott-play/ottplay-swop": {
+      "after": "2026-12-19T00:40:45Z",
+      "id": 50419809582
+    },
+    "victron-venus/inverter-gateway": {
+      "after": "2026-12-18T03:08:29Z",
+      "id": 50214833172
+    }
+  },
+  "schema": 1
+}
