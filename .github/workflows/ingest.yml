@@ -124,7 +124,9 @@ jobs:
           # quoted keys, because an unquoted `victron-venus` key does the same. Measured
           # on run 50441707417: the first pass that ever reached this step failed here,
           # which is exactly what the `if:` that used to gate the mints was hiding.
-          tokens=$(jq -n --arg victron "$VICTRON" --arg ha "$HA" \
+          # `-c`: a `GITHUB_ENV` entry is one `KEY=value` line, and jq's pretty
+          # output made this a multi-line value the runner refused (run 50441761062).
+          tokens=$(jq -cn --arg victron "$VICTRON" --arg ha "$HA" \
                        --arg ott "$OTT" --arg alvit "$ALVIT" \
                        '{"victron-venus": $victron, "ha-homelab": $ha,
                          "open-ott-play": $ott, "4alvit": $alvit}')
