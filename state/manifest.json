@@ -1,0 +1,27 @@
+{
+  "coverage": {
+    "api_calls": 61,
+    "complete": false,
+    "repositories": 1,
+    "runs_read": 56,
+    "runs_skipped": 0,
+    "stopped": "api budget"
+  },
+  "freshness": {
+    "max_age_minutes": 120,
+    "refuse_stale": true
+  },
+  "generated_at": "2026-12-19T01:11:58Z",
+  "partitions": [
+    {
+      "day": "2026-12-17",
+      "runs": 56
+    }
+  ],
+  "pruned": [],
+  "schema": 1,
+  "source_window": {
+    "since": "2026-12-17T01:09:36Z",
+    "until": "2026-12-19T01:11:58Z"
+  }
+}
