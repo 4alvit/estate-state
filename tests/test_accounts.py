@@ -130,6 +130,10 @@ class Accounting(unittest.TestCase):
         coverage = self.manifest()["coverage"]
         self.assertEqual(coverage["unread"], [])
         self.assertEqual(coverage["repositories_in_scope"], 6)
+        # Reached everything, so it is not a stopped pass: an account that starved
+        # midway and was served again is not a `stopped: api budget` beside an empty
+        # `unread` (measured on 2026-12-19, pass 10 read all 117 and said it stopped).
+        self.assertIsNone(coverage["stopped"])
         self.assertTrue(coverage["complete"])
 
     def test_an_account_whose_inventory_cannot_be_read_fails_the_pass(self):

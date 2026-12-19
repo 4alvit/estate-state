@@ -403,6 +403,9 @@ def ingest(options):
     earliest = None
     stop = None
     starved_any = False
+    # An organisation's lever section is read once, not once per round: the rounds exist
+    # to spend the budget, and a section that answers 403 twice is one finding, not two.
+    lever_scopes = set()
     hour = now.hour % 4
     opened = clients.calls
 
@@ -452,7 +455,9 @@ def ingest(options):
             share = max(1, left // (len(holding) - position))
             account_open = clients.calls
             starved = False
-            if not options.no_levers and scopes.get(account) == "organisation":
+            if (not options.no_levers and scopes.get(account) == "organisation"
+                    and account not in lever_scopes):
+                lever_scopes.add(account)
                 found, missing = lever_values(client, account,
                                               "/orgs/%s/actions/variables" % account, _now())
                 levers.extend(found)
@@ -570,7 +575,10 @@ def ingest(options):
         # A pass that left repositories unread because it spent its ceiling says so; a
         # scoped pass leaves the rest of the estate unread by construction, which is
         # its `kind` and not a stop.
-        stopped=stop or ("api budget" if starved_any else None),
+        # A pass that was cut short says so; a pass that starved an account midway and
+        # still reached everything it listed is not a stopped pass, and a `stopped` that
+        # reads "api budget" beside an empty `unread` would say it was.
+        stopped=stop or ("api budget" if starved_any and unread else None),
         unreadable=len(unreadable))
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
