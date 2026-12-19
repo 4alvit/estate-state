@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3000,
+    "api_calls": 2712,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -43,6 +43,16 @@
       "4alvit/solar-forecast-langgraph",
       "4alvit/speeddial",
       "4alvit/speeddial-private",
+      "4alvit/terraform-cloudflare-alvit",
+      "4alvit/terraform-github-4alvit",
+      "4alvit/terraform-github-ha-homelab",
+      "4alvit/terraform-github-open-ott-play",
+      "4alvit/terraform-github-victron",
+      "4alvit/terraform-oracle-oci",
+      "4alvit/terraform-oracle-oci-alvit",
+      "4alvit/terraform-portainer-synology",
+      "4alvit/terraform-synology-alvit",
+      "4alvit/travel-documents-ios",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
@@ -56,6 +66,9 @@
       "ha-homelab/ha-echomuse",
       "ha-homelab/ha-entity-migrations",
       "ha-homelab/ha-jbd-bms-card",
+      "ha-homelab/ha-lg-tv-capture",
+      "ha-homelab/ha-meter-contracts",
+      "ha-homelab/ha-onvif-room-direction",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -91,26 +104,17 @@
       "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
       "victron-venus/terraform-cloudflare-inverter-gateway",
-      "victron-venus/venus-os-ci-toolkit"
+      "victron-venus/venus-os-ci-toolkit",
+      "victron-venus/venus-os-governance",
+      "victron-venus/venus-os-integration-patterns",
+      "victron-venus/venus-os-observability",
+      "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 2879,
+    "runs_read": 2571,
     "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
-      "4alvit/terraform-cloudflare-alvit",
-      "4alvit/terraform-github-4alvit",
-      "4alvit/terraform-github-ha-homelab",
-      "4alvit/terraform-github-open-ott-play",
-      "4alvit/terraform-github-victron",
-      "4alvit/terraform-oracle-oci",
-      "4alvit/terraform-oracle-oci-alvit",
-      "4alvit/terraform-portainer-synology",
-      "4alvit/terraform-synology-alvit",
-      "4alvit/travel-documents-ios",
-      "ha-homelab/ha-lg-tv-capture",
-      "ha-homelab/ha-meter-contracts",
-      "ha-homelab/ha-onvif-room-direction",
       "ha-homelab/ha-ottplay",
       "ha-homelab/ha-radio-hub",
       "ha-homelab/ha-scenario-tests",
@@ -129,37 +133,33 @@
       "ha-homelab/slzb-06-recovery",
       "ha-homelab/terraform-cloudflare-home-assistant",
       "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button",
-      "victron-venus/venus-os-governance",
-      "victron-venus/venus-os-integration-patterns",
-      "victron-venus/venus-os-observability",
-      "victron-venus/victron-venus.github.io"
+      "ha-homelab/zigbee-direct-button"
     ],
     "unreadable": 3,
     "window": {
-      "since": "2026-12-18T06:38:13Z",
-      "until": "2026-12-19T07:03:11Z"
+      "since": "2026-12-18T07:08:40Z",
+      "until": "2026-12-19T07:31:15Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T07:03:11Z",
+  "generated_at": "2026-12-19T07:31:15Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 7633
+      "runs": 8587
     },
     {
       "day": "2026-12-19",
-      "runs": 7041
+      "runs": 8658
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T06:38:13Z",
-    "until": "2026-12-19T07:03:11Z"
+    "since": "2026-12-18T07:08:40Z",
+    "until": "2026-12-19T07:31:15Z"
   }
 }
