@@ -14,10 +14,22 @@
 #    and the next pass continues from it. A pass that wrote nothing publishes nothing
 #    and says so, and the job is already red from the read step.
 #
-#   publish.sh
+# `SINK_REF` is the branch the snapshot is pushed to, `main` unless a test says
+# otherwise. A test of this script must never target the default branch: set it to a
+# scratch branch and delete that branch afterwards.
+#
+#   publish.sh            (SINK_REF defaults to main)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# Every git command here runs without the machine's own configuration. Two measured
+# reasons: a `url.<base>.insteadOf` turns this repository's HTTPS URL into an SSH one
+# and authenticates it with whoever's key is on the box, which makes the credential
+# path untested and (on 2026-12-19) published to `main` during a test of a
+# deliberately wrong token; and a personal credential helper would answer for a token
+# that should have been refused.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 if [[ ! -f state/manifest.json ]]; then
   echo "::notice title=Nothing to publish::this pass wrote no snapshot, so the branch is unchanged"
@@ -59,10 +71,13 @@ fi
 
 git commit -q -m "state: the snapshot as read at ${generated}"
 # The checkout keeps no credentials, so the push carries its own grant for exactly
-# this one command. The token travels in a header, never in the remote URL, so it
-# cannot land in `.git/config`, in an error message or in a process listing.
+# this one command. The transport is forced: a machine with `url.https://github.com/.insteadOf` in
+# its own config turns this push into an SSH one and authenticates it with the human's
+# key, which makes a test of the credential path prove nothing — measured here on
+# 2026-12-19, by publishing to `main` while testing a deliberately wrong token.
+#
 # The token is handed to git as a credential, never as part of a URL, so it cannot land
-# in `.git/config`, in an error message or in a process listing. This form is used
+# in `.git/config`, in an error message or in a process listing. This helper is used
 # instead of an `http.<url>.extraheader`: measured on run 50423586943, the header form
 # left git with no credential at all (`fatal: could not read Username for
 # 'https://github.com'`), and the failure said nothing about the token being fine.
@@ -72,7 +87,12 @@ git commit -q -m "state: the snapshot as read at ${generated}"
 # configured, so the same line serves a personal token and an App installation token.
 owner="${GITHUB_REPOSITORY%%/*}"
 askpass='!f() { echo "username=$owner"; echo "password=$SINK_TOKEN"; }; f'
-if ! owner="$owner" git -c credential.helper="$askpass" push -q origin HEAD:main; then
+# `GIT_CONFIG_GLOBAL=/dev/null` is part of the command, not a convenience: it is the
+# only way to drop a `url.<base>.insteadOf` the machine may carry. An empty
+# `insteadOf` does not mean "no rewrite" — it rewrites every URL with an empty prefix
+# and produces `https://github.com/https://github.com/...`.
+target="${SINK_REF:-refs/heads/main}"
+if ! owner="$owner" git -c credential.helper="$askpass" push -q origin "HEAD:$target"; then
   echo "::error title=Push refused::main did not take the snapshot; a protected branch or a"
   echo "::error title=Push refused::token without contents: write is the usual reason"
   exit 1
