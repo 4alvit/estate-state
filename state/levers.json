@@ -1,36 +1,21 @@
 {
-  "generated_at": "2026-12-19T02:35:30Z",
+  "generated_at": "2026-12-19T04:11:48Z",
   "levers": [
     {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-emporia-vue",
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/h3-openwrt-backup",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-event-log",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-virtual-battery",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/integration-tests",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-go",
+      "scope": "victron-venus/dbus-pump",
       "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T02:10:27Z",
+      "at": "2026-12-19T04:11:40Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

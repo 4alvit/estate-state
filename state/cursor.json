@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:35:30Z",
+  "generated_at": "2026-12-19T04:11:48Z",
   "repos": {
     "open-ott-play/ottplay-swop": {
       "after": "2026-12-19T00:40:45Z",
@@ -34,8 +34,8 @@
       "id": 50430608087
     },
     "victron-venus/dbus-pump": {
-      "after": "2026-12-19T02:20:20Z",
-      "id": 50430967223
+      "after": "2026-12-19T02:56:15Z",
+      "id": 50434571086
     },
     "victron-venus/dbus-tasmota-pv": {
       "after": "2026-12-19T02:18:27Z",

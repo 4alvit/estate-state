@@ -1,5 +1,175 @@
 {
   "accounts": {
+    "4alvit": [
+      {
+        "full_name": "4alvit/4alvit",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/alvit-meet",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/amazon-echo-home-voice",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/artisan-bread",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/cisco-home-telephony",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/claude-harness",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/dbus-service-template",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/default",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/document-sanitizer-ios",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/energy-data-rag-pipeline",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/epg-voice-gateway",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/esphome-ble-sensor-patterns",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/estate-state",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/fastapi-mqtt-gateway",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/gh-traffic-archive",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/github-deploy-webhook",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/google-home-voice-stats",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/h3-openwrt-backup",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/home-assistant-k3s",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/house-fiber-atlas",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/iot-project-builder-profile",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/k3s",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/k3s-self-healing",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/localthings",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/mcp-venus-os",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/mqtt-observability-opentelemetry",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/robinhood",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/room-inventory-ios",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/ruview-home-sensing",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/solar-forecast-langgraph",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/speeddial",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/speeddial-private",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/terraform-cloudflare-alvit",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/terraform-github-4alvit",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/terraform-github-ha-homelab",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/terraform-github-open-ott-play",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/terraform-github-victron",
+        "private": false
+      },
+      {
+        "full_name": "4alvit/terraform-oracle-oci",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/terraform-oracle-oci-alvit",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/terraform-portainer-synology",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/terraform-synology-alvit",
+        "private": true
+      },
+      {
+        "full_name": "4alvit/travel-documents-ios",
+        "private": false
+      }
+    ],
     "victron-venus": [
       {
         "full_name": "victron-venus/.github",
@@ -123,6 +293,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-19T02:35:30Z",
+  "generated_at": "2026-12-19T04:11:48Z",
   "schema": 1
 }
