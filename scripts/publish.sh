@@ -30,11 +30,15 @@ python3 scripts/verify_snapshot.py .
 
 generated="$(python3 -c 'import json; print(json.load(open("state/manifest.json"))["generated_at"])')"
 read_tree="$PWD"
-scratch="$(mktemp -d)"
-trap 'git worktree remove --force "$scratch" >/dev/null 2>&1 || true; rm -rf "$scratch"' EXIT
+base="$(git remote get-url origin)"
+scratch="$(mktemp -d)/state"
+trap 'rm -rf "$(dirname "$scratch")"' EXIT
 
-git fetch -q origin main
-git worktree add -q --detach "$scratch" origin/main
+# A fresh shallow clone of `main`, not a worktree of this checkout: a
+# `workflow_dispatch` checks out one branch with `fetch-depth: 1`, where an
+# `origin/main` reference may not exist at all (measured: exit 128 on run
+# 50416739360), and the point of this step is that main is the only thing here.
+git clone -q --depth 1 --branch main "$base" "$scratch"
 
 mkdir -p "$scratch/state" "$scratch/observations/runs"
 cp -a "$read_tree/state/." "$scratch/state/"
@@ -57,7 +61,11 @@ git commit -q -m "state: the snapshot as read at ${generated}"
 # The checkout keeps no credentials, so the push carries its own grant for exactly
 # this one command. The token travels in a header, never in the remote URL, so it
 # cannot land in `.git/config`, in an error message or in a process listing.
-git -c credential.helper= \
-    -c "http.https://github.com/.extraheader=Authorization: Bearer ${SINK_TOKEN:?SINK_TOKEN is unset}" \
-    push -q origin HEAD:main
+if ! git -c credential.helper= \
+     -c "http.https://github.com/.extraheader=Authorization: Bearer ${SINK_TOKEN:?SINK_TOKEN is unset}" \
+     push -q origin HEAD:main; then
+  echo "::error title=Push refused::main did not take the snapshot; a protected branch or a"
+  echo "::error title=Push refused::token without contents: write is the usual reason"
+  exit 1
+fi
 echo "::notice title=Published::the snapshot as read at ${generated}"
