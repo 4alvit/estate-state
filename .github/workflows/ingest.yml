@@ -140,6 +140,20 @@ jobs:
         env:
           ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
         run: python3 scripts/identity.py --accounts "$ACCOUNTS"
+      - name: Start from the state of record
+        # `publish.sh` publishes to `main`, so `main` holds the cursor and the
+        # partitions — and a `workflow_dispatch` checks out the branch it was
+        # dispatched from, whose `state/` and `observations/` can be days old. Merging
+        # this pass's records into a stale partition and pushing the result is not a
+        # smaller truth, it is a smaller *snapshot*: measured on 2026-12-19, a pass
+        # dispatched from a feature branch republished 2026-12-18 with 3 644 records
+        # over the 4 128 the pass before it had published, and the runs it dropped were
+        # runs this repository had already read. So the state is taken from `main`
+        # before anything is read, and a pass that cannot see it does not publish.
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin main
+          git checkout FETCH_HEAD -- state observations
       - name: Read the estate
         env:
           # The one reader in this design that spends a credential. Consumers read the
