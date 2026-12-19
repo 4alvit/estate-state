@@ -170,6 +170,190 @@
         "private": false
       }
     ],
+    "ha-homelab": [
+      {
+        "full_name": "ha-homelab/.github",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/assist-scenario-lab",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/asterisk-telephony",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/autel-ev-ocpp-proxy",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/automations",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-access-session",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-desloc",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-desloc-card",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-echo-dot",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-echo-show-5",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-echomuse",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-entity-migrations",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-jbd-bms-card",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-lg-tv-capture",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-meter-contracts",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-onvif-room-direction",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-ottplay",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-radio-hub",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-scenario-tests",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-techo5-dot",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ha-tuya-esphome",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/home-assistant",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/home-assistant-private",
+        "private": true
+      },
+      {
+        "full_name": "ha-homelab/home-floorplan-3d",
+        "private": true
+      },
+      {
+        "full_name": "ha-homelab/home-studio",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/k3s-self-healing",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/rf-airbridge",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ruview-home-assistant",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/ruview-home-sensing",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/scripts",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/sensing-evidence-kit",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/slzb-06-recovery",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/terraform-cloudflare-home-assistant",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/zac93-esp32",
+        "private": false
+      },
+      {
+        "full_name": "ha-homelab/zigbee-direct-button",
+        "private": false
+      }
+    ],
+    "open-ott-play": [
+      {
+        "full_name": "open-ott-play/.github",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-android",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-control-server",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-core",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-foss",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-lg",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-roku",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-swop",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/ottplay-web-vitrine",
+        "private": false
+      },
+      {
+        "full_name": "open-ott-play/outpace-acestream",
+        "private": false
+      }
+    ],
     "victron-venus": [
       {
         "full_name": "victron-venus/.github",
@@ -293,6 +477,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-19T04:11:48Z",
+  "generated_at": "2026-12-19T04:37:39Z",
   "schema": 1
 }

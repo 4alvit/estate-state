@@ -1,21 +1,85 @@
 {
-  "generated_at": "2026-12-19T04:11:48Z",
+  "generated_at": "2026-12-19T04:37:39Z",
   "levers": [
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/h3-openwrt-backup",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/dbus-ev",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/dbus-pump",
       "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/esphome-emporia-vue2-ethernet",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-control",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-desktop",
+      "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T04:11:40Z",
+      "at": "2026-12-19T04:18:56Z",
+      "detail": "permission",
+      "endpoint": "/orgs/ha-homelab/actions/variables",
+      "scope": "ha-homelab",
+      "status": 403
+    },
+    {
+      "at": "2026-12-19T04:25:11Z",
+      "detail": "permission",
+      "endpoint": "/orgs/open-ott-play/actions/variables",
+      "scope": "open-ott-play",
+      "status": 403
+    },
+    {
+      "at": "2026-12-19T04:12:43Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",
