@@ -290,7 +290,8 @@ COVERAGE_KINDS = frozenset({"estate", "scoped"})
 
 
 def coverage_document(*, kind, accounts, repositories, repositories_in_scope, unread,
-                      window, partitions, runs_read, runs_skipped, api_calls, stopped):
+                      window, partitions, runs_read, runs_skipped, api_calls, stopped,
+                      unreadable=0):
     """What this snapshot read, in a shape a reader can ask questions of.
 
     The rule this exists for: **a partial may never pass for a whole**. A scoped read
@@ -300,7 +301,10 @@ def coverage_document(*, kind, accounts, repositories, repositories_in_scope, un
     both "how much of the estate is here" and "what is missing" from the file itself.
 
     `complete` is derived, never asserted: it is true only for an estate pass that
-    named nothing it failed to read.
+    named nothing it failed to read — no repository it did not reach, and no section
+    that answered a refusal. A pass whose levers answered 403 has not read the estate's
+    levers, whatever it managed with the runs, and saying so in one field is the
+    difference between a partial and a whole.
     """
     document = {
         "kind": str(kind),
@@ -314,7 +318,8 @@ def coverage_document(*, kind, accounts, repositories, repositories_in_scope, un
         "runs_skipped": int(runs_skipped),
         "api_calls": int(api_calls),
         "stopped": str(stopped) if stopped else None,
-        "complete": kind == "estate" and not unread,
+        "unreadable": int(unreadable),
+        "complete": kind == "estate" and not unread and not unreadable,
     }
     verify_coverage(document)
     return document
@@ -346,7 +351,13 @@ def verify_coverage(document):
     if document["repositories_in_scope"] < len(repositories):
         raise Refusal(where, "coverage.repositories_in_scope",
                       "a denominator smaller than what was read")
-    for field in ("partitions", "runs_read", "runs_skipped", "api_calls"):
+    if "unreadable" not in document:
+        # Refused rather than defaulted: a coverage written before this field existed
+        # cannot say whether it had a refused section, and reading its absence as "none"
+        # is the missing-field-as-false-verdict defect this repository exists to avoid.
+        raise Refusal(where, "coverage.unreadable",
+                      "a coverage that does not say how many sections were unreadable")
+    for field in ("partitions", "runs_read", "runs_skipped", "api_calls", "unreadable"):
         _bounded(document, field, 0, 100000000, where)
     window = document.get("window") or {}
     for edge in ("since", "until"):
@@ -355,9 +366,11 @@ def verify_coverage(document):
     if document.get("kind") == "scoped" and document.get("complete"):
         raise Refusal(where, "coverage.complete",
                       "a claim of completeness from a pass that read part of the estate")
-    if bool(document.get("complete")) != (document.get("kind") == "estate" and not unread):
+    if bool(document.get("complete")) != (document.get("kind") == "estate" and not unread
+                                          and not document["unreadable"]):
         raise Refusal(where, "coverage.complete",
-                      "a completeness that does not match what the pass named as unread")
+                      "a completeness that does not match what the pass named as unread "
+                      "or unreadable")
 
 
 def verify_manifest(document):

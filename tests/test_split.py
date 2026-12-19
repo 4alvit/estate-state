@@ -107,7 +107,11 @@ class SplitTests(unittest.TestCase):
         partition = state.load_partition(self.out / "observations" / "runs" / "2026-12-17.json.gz")
         self.assertEqual(list(partition), [str(RUN["id"])])
         manifest = json.loads((self.out / "state" / "manifest.json").read_text())
-        self.assertTrue(manifest["coverage"]["complete"])
+        # Every repository was reached, and a lever section was refused: the runs are
+        # published and the snapshot does not claim to be whole.
+        self.assertEqual(manifest["coverage"]["unread"], [])
+        self.assertGreaterEqual(manifest["coverage"]["unreadable"], 1)
+        self.assertFalse(manifest["coverage"]["complete"])
 
     def test_a_lever_the_contract_will_not_publish_is_withheld_and_said_so(self):
         """Measured on 2026-12-18: a lever whose *name* was longer than 40 characters

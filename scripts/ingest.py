@@ -116,8 +116,8 @@ class Client:
 
     def __init__(self, token, owner="", api=None, timeout=30, rate=0, meter=None):
         self.token = token
-        # The account this token was minted for. Empty only for a caller that reads
-        # one repository it named itself (`compare.py --sink-only` reads none).
+        # The account this token was minted for. Empty means a client built by hand for
+        # one repository whose owner the caller already named; a pass always names it.
         self.owner = owner
         self.api = (api or API).rstrip("/")
         self.timeout = timeout
@@ -542,7 +542,8 @@ def ingest(options):
         # A pass that left repositories unread because it spent its ceiling says so; a
         # scoped pass leaves the rest of the estate unread by construction, which is
         # its `kind` and not a stop.
-        stopped=stop or ("api budget" if starved else None))
+        stopped=stop or ("api budget" if starved else None),
+        unreadable=len(unreadable))
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
                           "levers": len(levers), "skipped": skipped[:5]}, indent=2))

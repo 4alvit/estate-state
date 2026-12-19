@@ -21,6 +21,10 @@ several times over. This workflow asks once.
   the newest and its `generated_at` says how old it is.
 - **A refused record publishes nothing.** Every record is typed and scrubbed by
   `scripts/estate_state.py`; one refusal stops the pass and names the field.
+- **A refused section is not a complete snapshot.** `coverage.complete` is derived:
+  true only for an estate pass that names no unreached repository and no refused
+  section. An organisation lever read that answers `403` publishes `complete: false`
+  with the endpoint and the account that answered it.
 - **It stops at its budget, per account.** `--api-budget` bounds a pass and each
   account gets an equal share of what is left, because a ceiling denominated in the
   pass's calls starves whoever is read last while the pass still reads like progress.

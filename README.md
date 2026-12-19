@@ -98,7 +98,7 @@ Names and numbers, and nothing else:
 
 | where | what it holds |
 | --- | --- |
-| `state/manifest.json` | when the snapshot was generated, the window it covers, what it read, which partitions exist, and the freshness a consumer must honour |
+| `state/manifest.json` | when the snapshot was generated, the window it covers, what it read (including `unread` repositories and `unreadable` sections), which partitions exist, whether it is `complete`, and the freshness a consumer must honour |
 | `state/cursor.json` | the newest run read in each repository — the ingest's own resume point |
 | `state/repositories.json` | per account: repository name and whether it is private |
 | `state/levers.json` | every `CI_*_BUDGET` lever at the scope it was read from, and an `unreadable` array for the scopes that were refused |
@@ -138,6 +138,12 @@ they can disagree.
 A consumer can therefore tell *"this estate has no levers"* from *"this token was not
 allowed to see them"* — an empty list and a refusal are the two things this repository
 exists to keep apart, and the `unreadable` array is how the second one is said.
+
+`coverage.complete` is derived from both lists and asserted by nobody: it is true only
+for an `estate` pass that named **no** repository it did not reach and **no** section
+that refused it. An estate pass whose runs are whole and whose three organisation lever
+reads answered `403` is a snapshot that is not whole, and one field has to be able to
+say so.
 
 `detail` is the one string here that this project did not author: the platform's own
 refusal, cut to 200 characters and scrubbed like every other value. It is never a log
