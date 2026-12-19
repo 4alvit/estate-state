@@ -148,7 +148,12 @@ jobs:
           if [ "$DRY_RUN" = 'true' ]; then arguments+=(--dry-run); fi
           python3 scripts/ingest.py "${arguments[@]}"
       - name: Publish the snapshot
-        if: ${{ !inputs.dry_run }}
+        # Reached after a failed read on purpose: a refused window stops the walk and
+        # keeps its place, and the partial it read is worth publishing. `publish.sh`
+        # refuses an incomplete *record* and publishes nothing when the pass wrote
+        # nothing, so the only thing this condition adds is the case that matters —
+        # a partial that would otherwise be thrown away with the job.
+        if: ${{ !inputs.dry_run && !cancelled() }}
         env:
           # The sink's own write grant, one command long. The estate token above reads
           # the estate; this one writes this repository, and neither is printed.

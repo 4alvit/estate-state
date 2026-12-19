@@ -1,35 +1,58 @@
 #!/usr/bin/env bash
 # Commit what this pass read, and nothing else.
 #
-# The snapshot is written by one workflow and read by everyone, so the commit is the
-# publish step: a pass that changes nothing makes no commit, and a pass that failed
-# never reaches here. Only `state/` and `observations/` are staged — a file that
-# appears anywhere else in this repository was put there by a person.
+# Two rules this script exists to keep:
+#
+# 1. **Only `state/` and `observations/` are ever published.** The read step may have
+#    run from any branch — a `workflow_dispatch` names one — and a push of `HEAD:main`
+#    from that checkout would carry the branch's *code* into the default branch. So the
+#    commit is built in a scratch worktree of `origin/main` and only those two
+#    directories are copied into it. The code on `main` changes only by pull request.
+#
+# 2. **A pass that failed may still publish.** A refused window stops the walk, keeps
+#    the cursor's place and leaves a partial snapshot; that partial is the pass's work
+#    and the next pass continues from it. A pass that wrote nothing publishes nothing
+#    and says so, and the job is already red from the read step.
 #
 #   publish.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-if [[ ! -d state || ! -d observations ]]; then
-  echo "::error title=Nothing to publish::this pass wrote neither state/ nor observations/"
-  exit 1
+if [[ ! -f state/manifest.json ]]; then
+  echo "::notice title=Nothing to publish::this pass wrote no snapshot, so the branch is unchanged"
+  exit 0
 fi
 
 # Before anything is staged: a snapshot that fails its own schema is not published,
 # and the check reads every file the pass wrote rather than the one it remembers.
 python3 scripts/verify_snapshot.py .
 
+generated="$(python3 -c 'import json; print(json.load(open("state/manifest.json"))["generated_at"])')"
+read_tree="$PWD"
+scratch="$(mktemp -d)"
+trap 'git worktree remove --force "$scratch" >/dev/null 2>&1 || true; rm -rf "$scratch"' EXIT
+
+git fetch -q origin main
+git worktree add -q --detach "$scratch" origin/main
+
+mkdir -p "$scratch/state" "$scratch/observations/runs"
+cp -a "$read_tree/state/." "$scratch/state/"
+cp -a "$read_tree/observations/." "$scratch/observations/"
+# A pruned partition is deleted here as well: the snapshot is the whole of what this
+# repository says, and a day past its retention that survives on disk is a day a reader
+# will find and believe.
+rsync -a --delete "$read_tree/observations/runs/" "$scratch/observations/runs/"
+
+cd "$scratch"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-git add state observations
+git add -A state observations
 if git diff --cached --quiet; then
   echo "::notice title=Unchanged::this pass read nothing the snapshot did not already carry"
   exit 0
 fi
 
-generated="$(python3 -c 'import json; print(json.load(open("state/manifest.json"))["generated_at"])')"
 git commit -q -m "state: the snapshot as read at ${generated}"
 # The checkout keeps no credentials, so the push carries its own grant for exactly
 # this one command. The token travels in a header, never in the remote URL, so it
