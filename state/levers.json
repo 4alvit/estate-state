@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:59:59Z",
+  "generated_at": "2026-12-19T14:13:03Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
@@ -73,32 +73,12 @@
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/home-assistant-private",
+      "scope": "ha-homelab/home-floorplan-3d",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/home-assistant-private",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/scripts",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/scripts",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "ha-homelab/scripts",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "ha-homelab/scripts",
+      "scope": "ha-homelab/home-floorplan-3d",
       "value": "exhausted"
     },
     {
@@ -143,37 +123,37 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "scope": "victron-venus/SetupHelper",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-mqtt-battery",
+      "scope": "victron-venus/dbus-evcharger",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/docs-portal",
+      "scope": "victron-venus/dbus-tasmota-pv",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-climate",
+      "scope": "victron-venus/esphome-jbd-bms-mqtt",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-vue",
+      "scope": "victron-venus/inverter-dashboard",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-web-vitrine",
+      "scope": "victron-venus/inverter-gateway",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/venus-os-integration-patterns",
+      "scope": "victron-venus/venus-os-ci-toolkit",
       "value": "exhausted"
     },
     {
