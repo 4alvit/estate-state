@@ -23,6 +23,30 @@ https://raw.githubusercontent.com/4alvit/estate-state/main/observations/runs/<YY
 anonymously: **no token, no quota, no runner**. There is nothing here a consumer has to
 be given to read.
 
+### A 404 is not evidence of absence
+
+The address above is a CDN, and a CDN caches its misses. Measured on 2026-12-19:
+`raw.githubusercontent.com` answered `404` for a `state/manifest.json` that was on
+`main` **for over an hour**, while `https://github.com/4alvit/estate-state/contents/state/manifest.json`
+answered `200` for the same commit and `https://raw.githack.com/4alvit/estate-state/main/state/manifest.json`
+served the file. A consumer that treats the first `404` as "the sink has no snapshot"
+and falls back to re-deriving the month has paid the cost this repository exists to
+remove, and would have paid it for a file that was there all along.
+
+A consumer should therefore:
+
+1. **Compare `generated_at` against its own tolerance** — that is the only fact that
+   says whether the snapshot is fresh. Read it from the manifest, never from a commit
+   date or a `Last-Modified`.
+2. **Retry a `404` with backoff** before concluding anything: twice, at a minute and
+   then five, which outlasts a CDN miss.
+3. **Fall back to the contents API** (`/repos/4alvit/estate-state/contents/<path>`,
+   which answers anonymously at 60 requests an hour) or to a shallow clone — and only
+   after all three, run its own direct pass.
+
+A `404` from the CDN and an empty snapshot are indistinguishable unless the reader does
+this, and they are not the same thing: one means "ask again", the other means "stop".
+
 ## The contract
 
 **The repository is public, so a consumer's read is anonymous.** The **ingest** is the
