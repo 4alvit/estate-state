@@ -74,7 +74,8 @@ class SplitTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()  # pylint: disable=consider-using-with
         self.addCleanup(self.temporary.cleanup)
         self.out = Path(self.temporary.name)
-        self.environment = mock.patch.dict(os.environ, {"ESTATE_TOKEN": "not-a-real-token"})
+        self.environment = mock.patch.dict(os.environ, {"ESTATE_TOKENS": json.dumps(
+            {"open-ott-play": "not-a-real-token"})})
         self.environment.start()
         self.addCleanup(self.environment.stop)
 
@@ -91,8 +92,11 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(self.run_ingest(FakeClient()), 0)
         document = self.levers()
         self.assertEqual(document["levers"], [])
-        self.assertEqual(len(document["unreadable"]), 1)
-        entry = document["unreadable"][0]
+        # Which sections are asked depends on the pass's rotating per-repository lever
+        # read (`index % 4 == hour`), so the claim here is about the section this test
+        # is about rather than about how many were asked.
+        entry = next(row for row in document["unreadable"]
+                     if row["endpoint"] == "/orgs/open-ott-play/actions/variables")
         self.assertEqual(entry["scope"], "open-ott-play")
         self.assertEqual(entry["status"], 403)
         self.assertIn("permission", entry["detail"])
@@ -103,7 +107,11 @@ class SplitTests(unittest.TestCase):
         partition = state.load_partition(self.out / "observations" / "runs" / "2026-12-17.json.gz")
         self.assertEqual(list(partition), [str(RUN["id"])])
         manifest = json.loads((self.out / "state" / "manifest.json").read_text())
-        self.assertTrue(manifest["coverage"]["complete"])
+        # Every repository was reached, and a lever section was refused: the runs are
+        # published and the snapshot does not claim to be whole.
+        self.assertEqual(manifest["coverage"]["unread"], [])
+        self.assertGreaterEqual(manifest["coverage"]["unreadable"], 1)
+        self.assertFalse(manifest["coverage"]["complete"])
 
     def test_a_lever_the_contract_will_not_publish_is_withheld_and_said_so(self):
         """Measured on 2026-12-18: a lever whose *name* was longer than 40 characters
@@ -121,12 +129,15 @@ class SplitTests(unittest.TestCase):
         with mock.patch.object(state, "lever_record", lever_record):
             self.assertEqual(self.run_ingest(client), 0)
         document = self.levers()
-        self.assertEqual(sorted(row["name"] for row in document["levers"]),
+        # A set of names, not a list: the same lever is read at the organisation scope
+        # and again at the repository scope the pass rotates through.
+        self.assertEqual(sorted({row["name"] for row in document["levers"]}),
                          ["CI_RUNNER_BLACKSMITH_BUDGET", "CI_RUNNER_UBICLOUD_BUDGET"])
-        self.assertEqual(len(document["unreadable"]), 1)
-        entry = document["unreadable"][0]
-        self.assertEqual(entry["status"], 200)
-        self.assertIn("withheld", entry["detail"])
+        withheld = [row for row in document["unreadable"] if row["status"] == 200]
+        self.assertTrue(withheld, "the refused lever was not recorded anywhere")
+        for entry in withheld:
+            self.assertEqual(entry["status"], 200)
+            self.assertIn("withheld", entry["detail"])
         partition = state.load_partition(self.out / "observations" / "runs" / "2026-12-17.json.gz")
         self.assertEqual(list(partition), [str(RUN["id"])])
 

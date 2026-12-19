@@ -17,6 +17,12 @@ So this reads it once, publishes it here, and every consumer reads a file for fr
 
 The rules it holds itself to:
 
+* **It reads with the estate's own identity.** Every repository is read with a GitHub
+  App installation token minted for the account that *owns* it, from `ESTATE_TOKENS`:
+  the App has its own quota and its own secondary bucket, where a personal access token
+  spends its owner's and is refused mid-pass. There is no other credential and no
+  fallback — a pass that quietly reverted to a personal token would put every read back
+  on a human's bucket, which is the defect the App exists to remove.
 * **It resumes from its own cursor.** Each repository's newest read run is in
   `state/cursor.json`, and a pass lists `created:>=that instant - overlapped`, never a
   month. A first pass takes `--since` or one day.
@@ -70,29 +76,33 @@ class RateLimited(Failure):
 
 
 class Clients:
-    """One client per account, or one client for all of them.
+    """One client per owner, because a token belongs to an installation.
 
-    `ESTATE_TOKEN` is a personal access token, and a personal token shares the
-    *user's* secondary rate-limit identity with every other call that account makes:
-    a pass paced to 120 a minute still dies when someone else spends the bucket at
-    the same second. `ESTATE_TOKENS` is the same pass with one token per account — a
-    JSON object of `{"victron-venus": "<token>", ...}` — which is what a GitHub App
-    installation token needs, because an installation is scoped to one owner.
-    Switching between them is an environment change, not a code change.
+    `ESTATE_TOKENS` is a JSON object of `{"victron-venus": "<token>", ...}`: one GitHub
+    App installation token per account, each scoped to the one owner it was minted for.
+    That scoping is the whole point — an installation has its own hourly quota and its
+    own secondary bucket, where a personal token spends its user's and is refused
+    mid-pass — so it is enforced here rather than trusted: a client refuses a path that
+    names a repository belonging to any other account.
     """
 
     def __init__(self, tokens, api=None, timeout=30, rate=0):
+        # One counter across every client: an installation token is scoped to one
+        # owner, so four owners mean four tokens and four clients, and the budget is
+        # still the pass's, not a client's.
         self.meter = [0]
-        self.clients = {account: Client(token, api=api, timeout=timeout, rate=rate,
-                                        meter=self.meter)
+        self.clients = {account: Client(token, owner=account, api=api, timeout=timeout,
+                                        rate=rate, meter=self.meter)
                         for account, token in tokens.items()}
 
-    def for_account(self, account):
+    def for_owner(self, owner):
+        """The token minted for this account, or a failure that names it."""
         try:
-            return self.clients[account]
+            return self.clients[owner]
         except KeyError:
-            raise Failure("no token for %s: set ESTATE_TOKENS with an entry for it"
-                          % account)
+            raise Failure("no token for %s: ESTATE_TOKENS has no entry for it, and this pass "
+                          "reads a repository only with the token minted for the account "
+                          "that owns it" % owner)
 
     @property
     def calls(self):
@@ -104,8 +114,11 @@ class Client:
 
     TRANSIENT = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError)
 
-    def __init__(self, token, api=None, timeout=30, rate=0, meter=None):
+    def __init__(self, token, owner="", api=None, timeout=30, rate=0, meter=None):
         self.token = token
+        # The account this token was minted for. Empty means a client built by hand for
+        # one repository whose owner the caller already named; a pass always names it.
+        self.owner = owner
         self.api = (api or API).rstrip("/")
         self.timeout = timeout
         # One counter across every client in a pass: a GitHub App installation token
@@ -132,7 +145,24 @@ class Client:
         if expected > spent:
             time.sleep(expected - spent)
 
+    def _owns(self, path):
+        """A token reads only the account it was minted for.
+
+        Checked on the path rather than trusted at every call site: an installation
+        token for one owner answering for another's repository is a 403 at best and a
+        silent wrong-account read at worst, and neither should be reachable from a pass
+        that assembled its map wrongly.
+        """
+        if not self.owner:
+            return
+        match = re.match(r"^/repos/([^/]+)/", path)
+        if match and match.group(1).lower() != self.owner.lower():
+            raise Failure("%s would read %s with the token minted for %s: a repository is read "
+                          "only with the token minted for the account that owns it"
+                          % (path, match.group(1), self.owner))
+
     def request(self, method, path, payload=None):
+        self._owns(path)
         body = json.dumps(payload).encode() if payload is not None else None
         request = urllib.request.Request(
             self.api + path, data=body, method=method,
@@ -251,17 +281,29 @@ def run_record(client, repository, run, private):
 
 
 def repositories_of(client, account):
-    """Every repository of an account, with the visibility this records."""
+    """Every repository this account's installation can read, and which scope it is.
+
+    A user account has no organisation listing, so its inventory comes from the
+    installation itself — `GET /installation/repositories` is the App's own answer to
+    "what may I read", and it needs no user behind the token (where `/user/repos`
+    answers 403 to an installation token). The second return value says whether the
+    account has an organisation scope at all, which decides whether an
+    `/orgs/<account>/actions/variables` read is a section or a scope that does not
+    exist.
+    """
     try:
         rows = list(client.pages("/orgs/%s/repos" % account, {"type": "all"}))
+        scope = "organisation"
     except Failure as error:
         if "HTTP 404" not in str(error):
             raise
-        rows = list(client.pages("/user/repos", {"affiliation": "owner"}))
-        rows = [row for row in rows
-                if str(row.get("full_name") or "").split("/")[0].lower() == account.lower()]
+        rows = list(client.pages("/installation/repositories"))
+        scope = "user"
+    expected = account.lower()
+    rows = [row for row in rows
+            if str(row.get("full_name") or "").split("/")[0].lower() == expected]
     return [{"full_name": row["full_name"], "private": bool(row.get("private"))}
-            for row in rows if row.get("full_name")]
+            for row in rows if row.get("full_name")], scope
 
 
 def runs_since(client, repository, since, until=""):
@@ -316,24 +358,34 @@ def lever_values(client, scope, path, at):
 
 
 def tokens_for(accounts):
-    """A token per account, from `ESTATE_TOKENS`, or one token for all of them."""
+    """One installation token per owner, from `ESTATE_TOKENS`, and nothing else.
+
+    There is deliberately no fallback. A pass that fell back to `ESTATE_TOKEN` — a
+    personal access token — would spend its owner's quota and meet its owner's
+    secondary limit, which is the defect a GitHub App installation removes; and it
+    would do it silently, on the one run where nobody was looking. An absent or
+    incomplete map fails the pass and names what is missing instead.
+    """
     raw = os.environ.get("ESTATE_TOKENS") or ""
-    if raw.strip():
-        try:
-            table = json.loads(raw)
-        except ValueError as error:
-            raise Failure("ESTATE_TOKENS is not a JSON object of account -> token: %s" % error)
-        if not isinstance(table, dict):
-            raise Failure("ESTATE_TOKENS must be a JSON object of account -> token")
-        tokens = {name: str(table[name]) for name in accounts if table.get(name)}
-        if len(tokens) != len(accounts):
-            missing = sorted(set(accounts) - set(tokens))
-            raise Failure("ESTATE_TOKENS has no token for %s" % ", ".join(missing))
-        return tokens
-    token = os.environ.get("ESTATE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
-        raise Failure("ESTATE_TOKEN is unset: the ingest reads the estate with it")
-    return {name: token for name in accounts}
+    if not raw.strip():
+        raise Failure("ESTATE_TOKENS is unset: this pass reads the estate with one App "
+                      "installation token per owner and carries no other credential")
+    try:
+        table = json.loads(raw)
+    except ValueError as error:
+        raise Failure("ESTATE_TOKENS is not a JSON object of account -> token: %s" % error)
+    if not isinstance(table, dict):
+        raise Failure("ESTATE_TOKENS must be a JSON object of account -> token")
+    tokens = {name: str(table[name]).strip() for name in accounts if str(table.get(name) or "").strip()}
+    if len(tokens) != len(accounts):
+        missing = sorted(set(accounts) - set(tokens))
+        raise Failure("ESTATE_TOKENS has no token for %s" % ", ".join(missing))
+    return tokens
+
+
+def owner_of(repository):
+    """The account that owns a repository, which is whose token may read it."""
+    return str(repository).split("/", 1)[0]
 
 
 def ingest(options):
@@ -350,95 +402,152 @@ def ingest(options):
     rate_limited = None
     earliest = None
     stop = None
+    starved_any = False
+    # An organisation's lever section is read once, not once per round: the rounds exist
+    # to spend the budget, and a section that answers 403 twice is one finding, not two.
+    lever_scopes = set()
     hour = now.hour % 4
     opened = clients.calls
 
+    wanted = {name.strip().lower() for name in options.repos.split(",") if name.strip()}
+    for name in sorted(wanted):
+        # A scoped pass names its repositories itself, so an owner with no token is a
+        # required read that fails here, by name, rather than a repository that
+        # quietly never appears.
+        clients.for_owner(owner_of(name))
+
+    # The whole inventory first, every account, before a single run is read. Measured
+    # on 2026-12-19: a 3000-call pass spent its entire budget inside the first account
+    # and published four accounts in `coverage.accounts` with one account's
+    # repositories — a denominator that could not tell a pass that finished from one
+    # that never looked. Enumerating costs four calls and makes `unread` the truth of
+    # what was not reached, across every account the pass claims.
+    scopes = {}
     for account in accounts:
-        if stop:
-            break
-        client = clients.for_account(account)
-        repositories = repositories_of(client, account)
+        repositories, scope = repositories_of(clients.for_owner(account), account)
+        scopes[account] = scope
         inventoried.extend(entry["full_name"] for entry in repositories)
-        if options.repos:
-            wanted = {name.strip().lower() for name in options.repos.split(",") if name.strip()}
-            repositories = [entry for entry in repositories
-                            if entry["full_name"].lower() in wanted]
-            if not repositories:
-                continue
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
-        if not options.no_levers:
-            found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
-                                          _now())
-            levers.extend(found)
-            unreadable.extend(missing or [])
-        for index, entry in enumerate(inventory[account]):
-            repository = entry["full_name"]
-            if clients.calls - opened >= options.api_budget:
+
+    queues = {account: [entry for entry in inventory.get(account, [])
+                        if not wanted or entry["full_name"].lower() in wanted]
+              for account in accounts}
+    index = 0
+    while True:
+        holding = [account for account in accounts if queues[account]]
+        if stop or not holding:
+            break
+        progressed = False
+        for position, account in enumerate(holding):
+            left = options.api_budget - (clients.calls - opened)
+            if left <= 0:
                 stop = "api budget"
                 break
-            known = (cursor.get("repos") or {}).get(repository) or {}
-            since = options.since or known.get("after")
-            if since:
-                since = (_parse(since) - timedelta(minutes=OVERLAP_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            else:
-                since = (now - timedelta(days=options.first_pass_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            earliest = since if earliest is None or since < earliest else earliest
-            latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
-            pending = []
-            try:
-                listed = runs_since(client, repository, since, options.until)
-            except RateLimited:
-                # A refused *window* is not an unreadable section: the pass stops where
-                # it is, publishes what it read, and the cursor keeps the place. The
-                # publisher's own rule — a 403 must never cost a pass's work.
-                rate_limited = repository
-                stop = "rate limit at %s" % repository
-                break
-            # This repository's listing was read: it is reached even if the budget cuts
-            # its job reads short, which `stopped` and `runs_skipped` carry. A repository
-            # whose listing is refused is not reached, and stays in `unread`.
-            reached.append(repository)
-            for run in listed:
-                created = _instant(run.get("created_at"))
-                if created and latest and (created, int(run["id"])) <= (latest, newest_id):
-                    continue
-                pending.append(run)
-            # Job reads are independent, so they are read `workers` at a time: one
-            # repository's day is hundreds of runs, and one at a time is what turns a
-            # pass into an hour.
-            for offset in range(0, len(pending), options.workers):
-                if clients.calls - opened >= options.api_budget:
-                    stop = "api budget"
-                    break
-                chunk = pending[offset:offset + options.workers]
-                with concurrent.futures.ThreadPoolExecutor(max_workers=len(chunk)) as pool:
-                    futures = [(run, pool.submit(run_record, client, repository, run,
-                                                 entry["private"])) for run in chunk]
-                    for run, future in futures:
-                        created = _instant(run.get("created_at"))
-                        try:
-                            read.append(future.result())
-                        except RateLimited as error:
-                            stop = "rate limit (%ds)" % error.wait
-                            break
-                        except state.Refusal as refusal:
-                            refused.append(str(refusal))
-                            continue
-                        except Failure as error:
-                            skipped.append("%s run %s: %s" % (repository, run.get("id"), error))
-                            continue
-                        if created > latest:
-                            latest = created
-                        newest_id = max(newest_id, int(run["id"]))
-                if stop:
-                    break
-            if latest:
-                cursor.setdefault("repos", {})[repository] = {"after": latest, "id": newest_id}
-            if not options.no_levers and index % 4 == hour:
-                found, missing = lever_values(client, repository,
-                                              "/repos/%s/actions/variables" % repository, _now())
+            client = clients.for_owner(account)
+            # One account must not spend every later account's allowance: a ceiling
+            # denominated in the pass's calls starves whoever is read last, and the pass
+            # still reads like progress. So each account gets an equal share of what is
+            # left — and a starved account is served again in the next round, because an
+            # account that runs out while the ones after it finish early would otherwise
+            # leave the pass's own budget unspent (measured on 2026-12-19: three passes
+            # in a row stopped on `api budget` having spent 1 100–1 150 of their 3 000
+            # calls, with the same nine repositories still unread).
+            share = max(1, left // (len(holding) - position))
+            account_open = clients.calls
+            starved = False
+            if (not options.no_levers and scopes.get(account) == "organisation"
+                    and account not in lever_scopes):
+                lever_scopes.add(account)
+                found, missing = lever_values(client, account,
+                                              "/orgs/%s/actions/variables" % account, _now())
                 levers.extend(found)
                 unreadable.extend(missing or [])
+            while queues[account]:
+                entry = queues[account][0]
+                repository = entry["full_name"]
+                if clients.calls - account_open >= share:
+                    starved = True
+                    break
+                queues[account].pop(0)
+                index += 1
+                known = (cursor.get("repos") or {}).get(repository) or {}
+                since = options.since or known.get("after")
+                if since:
+                    since = (_parse(since) - timedelta(minutes=OVERLAP_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                else:
+                    since = (now - timedelta(days=options.first_pass_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                earliest = since if earliest is None or since < earliest else earliest
+                latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
+                pending = []
+                try:
+                    listed = runs_since(client, repository, since, options.until)
+                except RateLimited:
+                    # A refused *window* is not an unreadable section: the pass stops where
+                    # it is, publishes what it read, and the cursor keeps the place. The
+                    # publisher's own rule — a 403 must never cost a pass's work.
+                    rate_limited = repository
+                    stop = "rate limit at %s" % repository
+                    break
+                # This repository's listing was read: it is reached even if the budget cuts
+                # its job reads short, which `stopped` and `runs_skipped` carry. A repository
+                # whose listing is refused is not reached, and stays in `unread`.
+                reached.append(repository)
+                for run in listed:
+                    created = _instant(run.get("created_at"))
+                    if created and latest and (created, int(run["id"])) <= (latest, newest_id):
+                        continue
+                    pending.append(run)
+                # Job reads are independent, so they are read `workers` at a time: one
+                # repository's day is hundreds of runs, and one at a time is what turns a
+                # pass into an hour.
+                for offset in range(0, len(pending), options.workers):
+                    if clients.calls - account_open >= share:
+                        starved = True
+                        break
+                    chunk = pending[offset:offset + options.workers]
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=len(chunk)) as pool:
+                        futures = [(run, pool.submit(run_record, client, repository, run,
+                                                     entry["private"])) for run in chunk]
+                        for run, future in futures:
+                            created = _instant(run.get("created_at"))
+                            try:
+                                read.append(future.result())
+                            except RateLimited as error:
+                                stop = "rate limit (%ds)" % error.wait
+                                break
+                            except state.Refusal as refusal:
+                                refused.append(str(refusal))
+                                continue
+                            except Failure as error:
+                                skipped.append("%s run %s: %s" % (repository, run.get("id"), error))
+                                continue
+                            if created > latest:
+                                latest = created
+                            newest_id = max(newest_id, int(run["id"]))
+                    if stop:
+                        break
+                if latest:
+                    cursor.setdefault("repos", {})[repository] = {"after": latest,
+                                                                  "id": newest_id}
+                if not options.no_levers and index % 4 == hour:
+                    found, missing = lever_values(client, repository,
+                                                  "/repos/%s/actions/variables" % repository,
+                                                  _now())
+                    levers.extend(found)
+                    unreadable.extend(missing or [])
+            if starved:
+                starved_any = True
+            if clients.calls > account_open:
+                progressed = True
+            if stop:
+                break
+        if not progressed:
+            # A round that read nothing means every account left is out of share and
+            # there is nothing the ceiling can still give: the pass is done.
+            stop = stop or "api budget"
+            break
+        if stop:
+            break
 
     if refused:
         # Nothing is published when a record is refused: a snapshot is the whole of
@@ -455,13 +564,22 @@ def ingest(options):
     # A partial may never pass for a whole: the manifest says which scope this was,
     # what it read, what it listed and did not reach, and how much of the estate the
     # denominator is. `complete` is derived from those, not asserted.
+    unread = [name for name in inventoried if name not in reached]
     coverage = state.coverage_document(
         kind="scoped" if options.repos else "estate",
         accounts=accounts, repositories=reached, repositories_in_scope=len(inventoried),
-        unread=[name for name in inventoried if name not in reached],
+        unread=unread,
         window={"since": earliest or generated_at, "until": options.until or generated_at},
         partitions=len(by_day), runs_read=len(read), runs_skipped=len(skipped),
-        api_calls=clients.calls - opened, stopped=stop)
+        api_calls=clients.calls - opened,
+        # A pass that left repositories unread because it spent its ceiling says so; a
+        # scoped pass leaves the rest of the estate unread by construction, which is
+        # its `kind` and not a stop.
+        # A pass that was cut short says so; a pass that starved an account midway and
+        # still reached everything it listed is not a stopped pass, and a `stopped` that
+        # reads "api budget" beside an empty `unread` would say it was.
+        stopped=stop or ("api budget" if starved_any and unread else None),
+        unreadable=len(unreadable))
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
                           "levers": len(levers), "skipped": skipped[:5]}, indent=2))
@@ -499,13 +617,23 @@ def ingest(options):
                                            "unreadable": sorted(unreadable,
                                                                 key=lambda row: (row["scope"],
                                                                                  row["endpoint"]))})
+    # Every partition in the tree, not only the ones this pass wrote. Measured on
+    # 2026-12-19: a warm pass that read four runs published a manifest listing one
+    # partition while the tree held two days, so the index a consumer reads said the
+    # snapshot was a day smaller than it is. The manifest describes the snapshot; what
+    # this pass wrote is `written`, and that is what the log says.
+    present = {}
+    for path in sorted((out / "observations" / "runs").glob("*.json.gz")):
+        day = path.name.split(".")[0]
+        if state.DAY.match(day):
+            present[day] = len(state.load_partition(path))
     _write(out / "state" / "manifest.json", {
         "schema": state.SCHEMA, "generated_at": generated_at,
         "source_window": {"since": earliest or generated_at, "until": generated_at},
         "coverage": coverage,
         "freshness": {"max_age_minutes": state.MAX_AGE_MINUTES,
                       "refuse_stale": True},
-        "partitions": [{"day": day, "runs": count} for day, count in sorted(written.items())],
+        "partitions": [{"day": day, "runs": count} for day, count in sorted(present.items())],
         "pruned": pruned,
     })
     # The push is the last act of a pass, so the tree is checked against its own

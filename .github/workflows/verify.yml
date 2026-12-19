@@ -34,9 +34,63 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The same identity the ingest reads with, minted the same way: the API side of
+      # the comparison must be read by the credential whose snapshot it is comparing,
+      # or a difference could be a difference of who was asking. One installation token
+      # per owner, because an installation token is scoped to one owner.
+      - name: Mint an installation token for victron-venus
+        id: token-victron
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ secrets.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: victron-venus
+      - name: Mint an installation token for ha-homelab
+        id: token-ha
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ secrets.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: ha-homelab
+      - name: Mint an installation token for open-ott-play
+        id: token-ott
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ secrets.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: open-ott-play
+      - name: Mint an installation token for 4alvit
+        id: token-4alvit
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ secrets.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: 4alvit
+      - name: Assemble one token map for the pass
+        env:
+          VICTRON: ${{ steps.token-victron.outputs.token }}
+          HA: ${{ steps.token-ha.outputs.token }}
+          OTT: ${{ steps.token-ott.outputs.token }}
+          ALVIT: ${{ steps.token-4alvit.outputs.token }}
+        run: |
+          set -euo pipefail
+          # Hyphen-free `--arg` names, because a jq variable named `victron-venus` is
+          # unreferenceable (`$victron-venus` parses as `$victron` minus `venus`), and
+          # quoted keys, because an unquoted `victron-venus` key does the same. Measured
+          # on run 50441707417: the first pass that ever reached this step failed here,
+          # which is exactly what the `if:` that used to gate the mints was hiding.
+          # `-c`: a `GITHUB_ENV` entry is one `KEY=value` line, and jq's pretty
+          # output made this a multi-line value the runner refused (run 50441761062).
+          tokens=$(jq -cn --arg victron "$VICTRON" --arg ha "$HA" \
+                       --arg ott "$OTT" --arg alvit "$ALVIT" \
+                       '{"victron-venus": $victron, "ha-homelab": $ha,
+                         "open-ott-play": $ott, "4alvit": $alvit}')
+          echo "::add-mask::$tokens"
+          printf 'ESTATE_TOKENS=%s\n' "$tokens" >> "$GITHUB_ENV"
+      - name: Say whose identity is comparing
+        run: python3 scripts/identity.py
       - name: Compare the snapshot with the API
         env:
-          ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
           DAY: ${{ inputs.day }}
           WORKERS: ${{ inputs.workers || '8' }}
         run: |

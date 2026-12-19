@@ -48,6 +48,17 @@ class EstatePasses(unittest.TestCase):
     def test_a_complete_estate_pass_says_so(self):
         self.assertTrue(coverage()["complete"])
 
+    def test_an_estate_pass_with_a_refused_section_is_not_complete(self):
+        """Measured on 2026-12-19: the three organisation lever reads answered 403
+        while every repository was reached. The runs are whole and the levers are not,
+        and one field has to say which of the two this snapshot is."""
+        document = coverage(unreadable=3)
+        self.assertFalse(document["complete"])
+        self.assertEqual(document["unreadable"], 3)
+        document["complete"] = True
+        with self.assertRaises(state.Refusal):
+            state.verify_coverage(document)
+
     def test_an_estate_pass_that_left_something_unread_is_not_complete(self):
         document = coverage(kind="estate", repositories_in_scope=103,
                             unread=["ha-homelab/scripts"], stopped="rate limit")
