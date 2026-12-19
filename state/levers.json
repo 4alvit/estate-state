@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:41:34Z",
+  "generated_at": "2026-12-19T07:51:18Z",
   "levers": [
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
@@ -72,6 +72,16 @@
       "value": "exhausted"
     },
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-floorplan-3d",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/home-floorplan-3d",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/dbus-esphome-grid-sensor",
       "value": "exhausted"
@@ -110,21 +120,21 @@
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T07:32:41Z",
+      "at": "2026-12-19T07:42:31Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T07:40:47Z",
+      "at": "2026-12-19T07:50:44Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T07:32:04Z",
+      "at": "2026-12-19T07:42:11Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

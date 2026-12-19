@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 1146,
+    "api_calls": 1100,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -74,6 +74,11 @@
       "ha-homelab/ha-scenario-tests",
       "ha-homelab/ha-techo5-dot",
       "ha-homelab/ha-tuya-esphome",
+      "ha-homelab/home-assistant",
+      "ha-homelab/home-assistant-private",
+      "ha-homelab/home-floorplan-3d",
+      "ha-homelab/home-studio",
+      "ha-homelab/k3s-self-healing",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -116,15 +121,10 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 1003,
-    "runs_skipped": 0,
+    "runs_read": 950,
+    "runs_skipped": 1,
     "stopped": "api budget",
     "unread": [
-      "ha-homelab/home-assistant",
-      "ha-homelab/home-assistant-private",
-      "ha-homelab/home-floorplan-3d",
-      "ha-homelab/home-studio",
-      "ha-homelab/k3s-self-healing",
       "ha-homelab/rf-airbridge",
       "ha-homelab/ruview-home-assistant",
       "ha-homelab/ruview-home-sensing",
@@ -137,29 +137,29 @@
     ],
     "unreadable": 3,
     "window": {
-      "since": "2026-12-18T07:32:01Z",
-      "until": "2026-12-19T07:41:34Z"
+      "since": "2026-12-18T07:42:09Z",
+      "until": "2026-12-19T07:51:18Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T07:41:34Z",
+  "generated_at": "2026-12-19T07:51:18Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 9034
+      "runs": 9420
     },
     {
       "day": "2026-12-19",
-      "runs": 9214
+      "runs": 9778
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T07:32:01Z",
-    "until": "2026-12-19T07:41:34Z"
+    "since": "2026-12-18T07:42:09Z",
+    "until": "2026-12-19T07:51:18Z"
   }
 }

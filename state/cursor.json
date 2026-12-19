@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:41:34Z",
+  "generated_at": "2026-12-19T07:51:18Z",
   "repos": {
     "4alvit/4alvit": {
       "after": "2026-12-19T06:36:00Z",
@@ -26,8 +26,8 @@
       "id": 50455053669
     },
     "4alvit/document-sanitizer-ios": {
-      "after": "2026-12-19T07:39:59Z",
-      "id": 50460966209
+      "after": "2026-12-19T07:41:26Z",
+      "id": 50461101762
     },
     "4alvit/energy-data-rag-pipeline": {
       "after": "2026-12-19T07:12:52Z",
@@ -42,8 +42,8 @@
       "id": 50455251934
     },
     "4alvit/estate-state": {
-      "after": "2026-12-19T07:31:50Z",
-      "id": 50460247257
+      "after": "2026-12-19T07:41:58Z",
+      "id": 50461148718
     },
     "4alvit/fastapi-mqtt-gateway": {
       "after": "2026-12-19T06:37:19Z",
@@ -102,8 +102,8 @@
       "id": 50455080093
     },
     "4alvit/speeddial": {
-      "after": "2026-12-19T07:27:25Z",
-      "id": 50459846719
+      "after": "2026-12-19T07:42:39Z",
+      "id": 50461208148
     },
     "4alvit/speeddial-private": {
       "after": "2026-12-19T07:24:31Z",
@@ -226,8 +226,28 @@
       "id": 50455218294
     },
     "ha-homelab/ha-tuya-esphome": {
-      "after": "2026-12-18T20:42:30Z",
-      "id": 50384345005
+      "after": "2026-12-19T06:54:54Z",
+      "id": 50456888147
+    },
+    "ha-homelab/home-assistant": {
+      "after": "2026-12-19T06:46:35Z",
+      "id": 50456161219
+    },
+    "ha-homelab/home-assistant-private": {
+      "after": "2026-12-19T07:21:06Z",
+      "id": 50459282508
+    },
+    "ha-homelab/home-floorplan-3d": {
+      "after": "2026-12-19T06:40:39Z",
+      "id": 50455627902
+    },
+    "ha-homelab/home-studio": {
+      "after": "2026-12-19T06:42:53Z",
+      "id": 50455830120
+    },
+    "ha-homelab/k3s-self-healing": {
+      "after": "2026-12-19T04:46:12Z",
+      "id": 50445086379
     },
     "open-ott-play/.github": {
       "after": "2026-12-19T06:56:22Z",
@@ -358,8 +378,8 @@
       "id": 50455682599
     },
     "victron-venus/inverter-web-vitrine": {
-      "after": "2026-12-19T07:06:26Z",
-      "id": 50457932286
+      "after": "2026-12-19T07:37:55Z",
+      "id": 50460793648
     },
     "victron-venus/terraform-cloudflare-inverter-gateway": {
       "after": "2026-12-19T06:57:45Z",
