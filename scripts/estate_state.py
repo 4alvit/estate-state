@@ -26,6 +26,7 @@ from __future__ import annotations
 import gzip
 import json
 import re
+from pathlib import Path
 
 SCHEMA = 1
 # A snapshot older than this is not a snapshot a consumer may decide on: the
@@ -60,6 +61,11 @@ LEVER_VALUES = frozenset({"available", "exhausted", ""})
 # provider -> nothing provider-specific; the names are the ones the budget publisher
 # uses, and a name that is not one of these is not a lever this repository stores.
 LEVER = re.compile(r"^CI_(?:RUNNER_[A-Z]+|HOSTED)_BUDGET$")
+# The one non-authored string this repository publishes: the platform's own refusal,
+# bounded to a sentence and scrubbed like everything else. It is not a log excerpt and
+# it is never taken from our side of the wire.
+REASON = re.compile(r"^[\w .,'()/:;-]{1,200}$")
+ENDPOINT = re.compile(r"^/[A-Za-z0-9_./{}-]{1,200}$")
 PROVIDERS = frozenset({"github-hosted", "blacksmith", "sengi", "ubicloud", "runcloud"})
 
 # What no field may contain, whatever its type declares. Each pattern is a thing the
@@ -73,7 +79,11 @@ FORBIDDEN = (
     ("a URL", re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://")),
     ("an address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
     ("a filesystem path", re.compile(r"(?<![\w.])/(?:Users|home|runner|tmp|private|var|opt|etc)/")),
-    ("an opaque key", re.compile(r"[A-Za-z0-9+/=_-]{40,}")),
+    # A token, never a name: the earlier form `[A-Za-z0-9+/=_-]{40,}` refused
+    # `victron-venus/venus-os-integration-patterns`, which is 43 characters of a
+    # repository that this repository is supposed to publish. A credential has no
+    # hyphen or slash in its body, so those separate it from every name here.
+    ("an opaque key", re.compile(r"[A-Za-z0-9+]{32,}={0,2}|\b[A-Za-z0-9]{8,}_[A-Za-z0-9_]{24,}\b")),
     ("a credential word", re.compile(r"(?i)\b(password|passwd|secret|private_key|api[_-]?key)\b\s*[:=]")),
 )
 
@@ -201,6 +211,30 @@ def lever_record(scope, name, value):
     return record
 
 
+def unreadable_record(scope, endpoint, status, detail, at):
+    """A section that was refused, as a fact rather than as an absence.
+
+    The distinction this repository exists to keep: an empty answer and a refused read
+    look identical in a list, and only one of them is true. This is the record that
+    makes the difference readable — what was asked, what answered, when.
+    """
+    record = {"scope": str(scope), "endpoint": str(endpoint), "status": int(status),
+              "detail": str(detail)[:200], "at": str(at)}
+    where = "unreadable %s %s" % (scope, endpoint)
+    if not FULL_NAME.match(record["scope"]) and not SLUG.match(record["scope"]):
+        raise Refusal(where, "scope", "a value that is not an account or a repository")
+    if not ENDPOINT.match(record["endpoint"]):
+        raise Refusal(where, "endpoint", "a value that is not an endpoint path")
+    if not 100 <= record["status"] <= 599:
+        raise Refusal(where, "status", "a value that is not an HTTP status")
+    if record["detail"] and not REASON.match(record["detail"]):
+        raise Refusal(where, "detail", "a value that is not a bounded sentence")
+    if not INSTANT.match(record["at"]):
+        raise Refusal(where, "at", "a value that is not an instant")
+    scrub(record, where)
+    return record
+
+
 def snapshot(*, generated_at, since, until, cursor, coverage, records):
     """The document a consumer reads, with the two facts it must be able to trust."""
     document = {
@@ -237,3 +271,54 @@ def write_partition(path, records):
     with gzip.open(temporary, "wb") as handle:
         handle.write(payload)
     temporary.replace(path)
+
+
+def verify_levers(document):
+    """A levers document: typed records, and the refusals that explain an empty one."""
+    if not isinstance(document, dict) or document.get("schema") != SCHEMA:
+        raise Refusal("state/levers.json", "schema", "a value that is not this schema")
+    for index, record in enumerate(document.get("levers") or []):
+        lever_record(record["scope"], record["name"], record["value"])
+        if record != lever_record(record["scope"], record["name"], record["value"]):
+            raise Refusal("state/levers.json", "levers[%d]" % index, "a record this schema did not write")
+    for index, record in enumerate(document.get("unreadable") or []):
+        unreadable_record(record["scope"], record["endpoint"], record["status"],
+                          record.get("detail", ""), record["at"])
+
+
+def verify_manifest(document):
+    """A manifest: the two facts a consumer trusts, and nothing it has to guess."""
+    if not isinstance(document, dict) or document.get("schema") != SCHEMA:
+        raise Refusal("state/manifest.json", "schema", "a value that is not this schema")
+    if not INSTANT.match(str(document.get("generated_at") or "")):
+        raise Refusal("state/manifest.json", "generated_at", "a value that is not an instant")
+    freshness = document.get("freshness") or {}
+    if freshness.get("max_age_minutes") != MAX_AGE_MINUTES:
+        raise Refusal("state/manifest.json", "freshness", "a value that is not the published age")
+    for index, partition in enumerate(document.get("partitions") or []):
+        if not DAY.match(str(partition.get("day") or "")):
+            raise Refusal("state/manifest.json", "partitions[%d].day" % index,
+                          "a value that is not a UTC day")
+
+
+def verify_tree(root):
+    """Every file this repository publishes, against the contract, before it is pushed.
+
+    The push is the last act of a pass: a snapshot that fails its own schema is never
+    committed, so a reader never sees a half-written tree.
+    """
+    root = Path(root)
+    manifest = json.loads((root / "state" / "manifest.json").read_text())
+    verify_manifest(manifest)
+    verify_levers(json.loads((root / "state" / "levers.json").read_text()))
+    days = {partition["day"] for partition in manifest.get("partitions") or []}
+    for day in sorted(days):
+        path = root / "observations" / "runs" / ("%s.json.gz" % day)
+        if not path.exists():
+            raise Refusal("state/manifest.json", "partitions", "a day with no partition: " + day)
+        for record in load_partition(path).values():
+            validate_run(record)
+    for path in sorted((root / "observations" / "runs").glob("*.json.gz")):
+        for record in load_partition(path).values():
+            validate_run(record)
+    return {"partitions": len(days)}

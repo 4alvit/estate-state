@@ -69,16 +69,49 @@ class RateLimited(Failure):
         self.wait = wait
 
 
+class Clients:
+    """One client per account, or one client for all of them.
+
+    `ESTATE_TOKEN` is a personal access token, and a personal token shares the
+    *user's* secondary rate-limit identity with every other call that account makes:
+    a pass paced to 120 a minute still dies when someone else spends the bucket at
+    the same second. `ESTATE_TOKENS` is the same pass with one token per account — a
+    JSON object of `{"victron-venus": "<token>", ...}` — which is what a GitHub App
+    installation token needs, because an installation is scoped to one owner.
+    Switching between them is an environment change, not a code change.
+    """
+
+    def __init__(self, tokens, api=None, timeout=30, rate=0):
+        self.meter = [0]
+        self.clients = {account: Client(token, api=api, timeout=timeout, rate=rate,
+                                        meter=self.meter)
+                        for account, token in tokens.items()}
+
+    def for_account(self, account):
+        try:
+            return self.clients[account]
+        except KeyError:
+            raise Failure("no token for %s: set ESTATE_TOKENS with an entry for it"
+                          % account)
+
+    @property
+    def calls(self):
+        return self.meter[0]
+
+
 class Client:
     """The smallest REST surface this needs; the token lives in one place."""
 
     TRANSIENT = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError)
 
-    def __init__(self, token, api=None, timeout=30, rate=0):
+    def __init__(self, token, api=None, timeout=30, rate=0, meter=None):
         self.token = token
         self.api = (api or API).rstrip("/")
         self.timeout = timeout
-        self.calls = 0
+        # One counter across every client in a pass: a GitHub App installation token
+        # is scoped to one owner, so four owners mean four tokens and four clients,
+        # and the budget is still the pass's, not a client's.
+        self.meter = meter if meter is not None else [0]
         # A ceiling on calls per minute, because the estate's own limit is not the
         # hourly quota: a burst of parallel reads is a secondary limit, which refuses
         # every call while `/rate_limit` still reports thousands remaining. Measured on
@@ -86,6 +119,10 @@ class Client:
         # pool that ran free of it was stopped twice.
         self.rate = rate
         self.started = time.monotonic()
+
+    @property
+    def calls(self):
+        return self.meter[0]
 
     def _pace(self):
         if not self.rate:
@@ -104,7 +141,7 @@ class Client:
                      "X-GitHub-Api-Version": "2022-11-28",
                      "Content-Type": "application/json"})
         self._pace()
-        self.calls += 1
+        self.meter[0] += 1
         for attempt in (1, 2, 3):
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
@@ -239,50 +276,102 @@ def runs_since(client, repository, since, until=""):
     return listed
 
 
-def lever_values(client, scope, path):
-    """The budget levers at one scope, as records."""
+def lever_values(client, scope, path, at):
+    """The budget levers at one scope, and the refusal that stands in for them.
+
+    Supplementary, by the ruling this was built under: the snapshot's purpose is the run
+    record, and a token without `Variables: read` must not make the whole thing
+    unpublishable. A refusal is returned as a typed `unreadable` record — never as an
+    empty list, because an empty list and a refused read are the two things this
+    repository exists to keep apart.
+    """
     try:
         rows = list(client.pages(path))
-    except Failure as error:
-        if "HTTP 404" in str(error):
-            return []
-        raise
-    records = []
+    except (Failure, RateLimited) as error:
+        detail = str(error).splitlines()[0]
+        status = int(detail.rsplit("HTTP ", 1)[-1][:3]) if "HTTP " in detail else 0
+        token = {"HTTP 403": "permission", "HTTP 404": "not-found"}.get(
+            "HTTP %d" % status, "unreadable")
+        try:
+            return [], [state.unreadable_record(scope, path, status, "%s: %s" % (token,
+                                                    detail.split(": ", 1)[-1][:120]), at)]
+        except state.Refusal:
+            # The platform's sentence did not fit the published shape; the status and
+            # the scope still do, and they are the facts a consumer reads.
+            return [], [state.unreadable_record(scope, path, status, token, at)]
+    records, withheld = [], []
     for row in rows:
         name = str(row.get("name") or "")
         if not state.LEVER.match(name):
             continue
-        records.append(state.lever_record(scope, name, str(row.get("value") or "")))
-    return records
+        try:
+            records.append(state.lever_record(scope, name, str(row.get("value") or "")))
+        except state.Refusal as refusal:
+            # Read, then withheld: the endpoint answered, and this repository's own
+            # contract refused to publish the value. A lever is supplementary, so that
+            # is a recorded hole in one section — never a pass that costs its runs.
+            withheld.append(state.unreadable_record(
+                scope, path, 200, "read, then withheld: %s" % refusal.why, at))
+    return records, withheld
 
 
-def ingest(options):
+def tokens_for(accounts):
+    """A token per account, from `ESTATE_TOKENS`, or one token for all of them."""
+    raw = os.environ.get("ESTATE_TOKENS") or ""
+    if raw.strip():
+        try:
+            table = json.loads(raw)
+        except ValueError as error:
+            raise Failure("ESTATE_TOKENS is not a JSON object of account -> token: %s" % error)
+        if not isinstance(table, dict):
+            raise Failure("ESTATE_TOKENS must be a JSON object of account -> token")
+        tokens = {name: str(table[name]) for name in accounts if table.get(name)}
+        if len(tokens) != len(accounts):
+            missing = sorted(set(accounts) - set(tokens))
+            raise Failure("ESTATE_TOKENS has no token for %s" % ", ".join(missing))
+        return tokens
     token = os.environ.get("ESTATE_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise Failure("ESTATE_TOKEN is unset: the ingest reads the estate with it")
-    client = Client(token, rate=options.rate)
+    return {name: token for name in accounts}
+
+
+def ingest(options):
+    accounts_in = [name.strip() for name in options.accounts.split(",") if name.strip()]
+    clients = Clients(tokens_for(accounts_in), rate=options.rate)
     out = Path(options.out).resolve()
     cursor_path = out / "state" / "cursor.json"
     cursor = json.loads(cursor_path.read_text()) if cursor_path.is_file() else {}
 
     now = datetime.now(timezone.utc)
-    accounts = [name.strip() for name in options.accounts.split(",") if name.strip()]
-    read, skipped, refused, levers, inventory = [], [], [], [], {}
+    accounts = accounts_in
+    read, skipped, refused, levers, inventory, unreadable = [], [], [], [], {}, []
+    rate_limited = None
     earliest = None
     stop = None
     hour = now.hour % 4
-    opened = client.calls
+    opened = clients.calls
 
     for account in accounts:
         if stop:
             break
+        client = clients.for_account(account)
         repositories = repositories_of(client, account)
+        if options.repos:
+            wanted = {name.strip().lower() for name in options.repos.split(",") if name.strip()}
+            repositories = [entry for entry in repositories
+                            if entry["full_name"].lower() in wanted]
+            if not repositories:
+                continue
         inventory[account] = sorted(repositories, key=lambda entry: entry["full_name"])
         if not options.no_levers:
-            levers.extend(lever_values(client, account, "/orgs/%s/actions/variables" % account))
+            found, missing = lever_values(client, account, "/orgs/%s/actions/variables" % account,
+                                          _now())
+            levers.extend(found)
+            unreadable.extend(missing or [])
         for index, entry in enumerate(inventory[account]):
             repository = entry["full_name"]
-            if client.calls - opened >= options.api_budget:
+            if clients.calls - opened >= options.api_budget:
                 stop = "api budget"
                 break
             known = (cursor.get("repos") or {}).get(repository) or {}
@@ -294,7 +383,16 @@ def ingest(options):
             earliest = since if earliest is None or since < earliest else earliest
             latest, newest_id = known.get("after") or "", int(known.get("id") or 0)
             pending = []
-            for run in runs_since(client, repository, since, options.until):
+            try:
+                listed = runs_since(client, repository, since, options.until)
+            except RateLimited:
+                # A refused *window* is not an unreadable section: the pass stops where
+                # it is, publishes what it read, and the cursor keeps the place. The
+                # publisher's own rule — a 403 must never cost a pass's work.
+                rate_limited = repository
+                stop = "rate limit at %s" % repository
+                break
+            for run in listed:
                 created = _instant(run.get("created_at"))
                 if created and latest and (created, int(run["id"])) <= (latest, newest_id):
                     continue
@@ -303,7 +401,7 @@ def ingest(options):
             # repository's day is hundreds of runs, and one at a time is what turns a
             # pass into an hour.
             for offset in range(0, len(pending), options.workers):
-                if client.calls - opened >= options.api_budget:
+                if clients.calls - opened >= options.api_budget:
                     stop = "api budget"
                     break
                 chunk = pending[offset:offset + options.workers]
@@ -331,8 +429,10 @@ def ingest(options):
             if latest:
                 cursor.setdefault("repos", {})[repository] = {"after": latest, "id": newest_id}
             if not options.no_levers and index % 4 == hour:
-                levers.extend(lever_values(client, repository,
-                                           "/repos/%s/actions/variables" % repository))
+                found, missing = lever_values(client, repository,
+                                              "/repos/%s/actions/variables" % repository, _now())
+                levers.extend(found)
+                unreadable.extend(missing or [])
 
     if refused:
         # Nothing is published when a record is refused: a snapshot is the whole of
@@ -345,7 +445,7 @@ def ingest(options):
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     coverage = {"repositories": sum(len(value) for value in inventory.values()),
                 "runs_read": len(read), "runs_skipped": len(skipped),
-                "complete": stop is None, "stopped": stop, "api_calls": client.calls - opened}
+                "complete": stop is None, "stopped": stop, "api_calls": clients.calls - opened}
     if options.dry_run:
         print(json.dumps({"generated_at": generated_at, "coverage": coverage,
                           "levers": len(levers), "skipped": skipped[:5]}, indent=2))
@@ -382,7 +482,10 @@ def ingest(options):
     _write(out / "state" / "levers.json", {"schema": state.SCHEMA, "generated_at": generated_at,
                                            "levers": sorted(_dedupe(levers),
                                                             key=lambda row: (row["scope"],
-                                                                             row["name"]))})
+                                                                             row["name"])),
+                                           "unreadable": sorted(unreadable,
+                                                                key=lambda row: (row["scope"],
+                                                                                 row["endpoint"]))})
     _write(out / "state" / "manifest.json", {
         "schema": state.SCHEMA, "generated_at": generated_at,
         "source_window": {"since": earliest or generated_at, "until": generated_at},
@@ -392,11 +495,31 @@ def ingest(options):
         "partitions": [{"day": day, "runs": count} for day, count in sorted(written.items())],
         "pruned": pruned,
     })
+    # The push is the last act of a pass, so the tree is checked against its own
+    # contract before it can be committed: a snapshot that fails its schema never
+    # reaches a reader, and a half-written tree is not a smaller truth.
+    state.verify_tree(out)
     print(json.dumps({"generated_at": generated_at, "coverage": coverage,
-                      "partitions": written, "pruned": pruned}, indent=2))
+                      "partitions": written, "pruned": pruned,
+                      "unreadable": len(unreadable)}, indent=2))
+    for entry in unreadable[:10]:
+        print("::warning title=Section unreadable::%s %s answered HTTP %s (%s); published as "
+              "unreadable rather than empty" % (entry["scope"], entry["endpoint"],
+                                                entry["status"], entry["detail"]))
+    if rate_limited:
+        # Published, and still red: a pass that did not reach the end of the estate is a
+        # fact its reader should see in the run list, not only in a coverage field.
+        print("::error title=Stopped on a refused window::the API refused %s after %d run(s); "
+              "the snapshot was published and the cursor keeps the place"
+              % (rate_limited, len(read)))
+        return 1
     for line in skipped[:10]:
         print("::warning title=Run unread::%s" % line)
     return 0
+
+
+def _now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _dedupe(levers):
@@ -438,6 +561,9 @@ def main(argv=None):
                         help="drop partitions older than this many days; 0 keeps everything")
     parser.add_argument("--first-pass-days", type=int, default=1,
                         help="how far back a first pass reads a repository it has no cursor for")
+    parser.add_argument("--repos", default="",
+                        help="comma-separated owner/name; read only these and skip the rest, "
+                             "which is how a defect is reproduced without spending a pass")
     parser.add_argument("--no-levers", action="store_true",
                         help="skip the budget levers and publish only run records")
     parser.add_argument("--dry-run", action="store_true", help="read and report, write nothing")

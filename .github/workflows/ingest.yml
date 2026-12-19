@@ -22,6 +22,10 @@ on:
         description: Comma-separated organisations and user accounts to read
         type: string
         default: victron-venus,ha-homelab,open-ott-play,4alvit
+      repos:
+        description: 'Comma-separated owner/name; read only these (a scoped pass, for a defect or a proof)'
+        type: string
+        default: ''
       since:
         description: Read from this instant instead of each repository's cursor
         type: string
@@ -30,6 +34,14 @@ on:
         description: REST calls this pass may spend before it stops cleanly
         type: string
         default: '3000'
+      rate:
+        description: Calls per minute; 0 runs free and will meet a secondary limit
+        type: string
+        default: '120'
+      workers:
+        description: Runs whose jobs are read at once
+        type: string
+        default: '4'
       dry_run:
         description: Read and report, write nothing
         type: boolean
@@ -58,23 +70,96 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+      # The estate's reads are refused long before the hourly quota runs out: a
+      # personal access token shares the *user's* secondary limit with every other call
+      # that account makes, so a pass paced to 120 a minute still dies at minute 12
+      # while /rate_limit reports thousands remaining (measured three times on
+      # 2026-12-18). A GitHub App installation has its own quota and its own bucket.
+      #
+      # Both steps below are inert until `vars.ESTATE_APP_ID` exists: minting needs the
+      # App installed on all four owners with Actions: read, Metadata: read and
+      # organization Variables: read, its private key in `secrets.ESTATE_APP_PRIVATE_KEY`,
+      # and its id in `vars.ESTATE_APP_ID`. An installation token is scoped to one
+      # owner, so there is one mint per owner and one map for the pass to read.
+      - name: Mint an installation token for victron-venus
+        id: token-victron
+        if: ${{ vars.ESTATE_APP_ID != '' }}
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: victron-venus
+      - name: Mint an installation token for ha-homelab
+        id: token-ha
+        if: ${{ vars.ESTATE_APP_ID != '' }}
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: ha-homelab
+      - name: Mint an installation token for open-ott-play
+        id: token-ott
+        if: ${{ vars.ESTATE_APP_ID != '' }}
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: open-ott-play
+      - name: Mint an installation token for 4alvit
+        id: token-4alvit
+        if: ${{ vars.ESTATE_APP_ID != '' }}
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.ESTATE_APP_ID }}
+          private-key: ${{ secrets.ESTATE_APP_PRIVATE_KEY }}
+          owner: 4alvit
+      - name: Assemble one token map for the pass
+        if: ${{ vars.ESTATE_APP_ID != '' }}
+        env:
+          VICTRON: ${{ steps.token-victron.outputs.token }}
+          HA: ${{ steps.token-ha.outputs.token }}
+          OTT: ${{ steps.token-ott.outputs.token }}
+          ALVIT: ${{ steps.token-4alvit.outputs.token }}
+        run: |
+          set -euo pipefail
+          tokens=$(jq -n --arg victron-venus "$VICTRON" --arg ha-homelab "$HA" \
+                       --arg open-ott-play "$OTT" --arg 4alvit "$ALVIT" \
+                       '{"victron-venus":$victron-venus,"ha-homelab":$ha-homelab,
+                         "open-ott-play":$open-ott-play,"4alvit":$4alvit}')
+          echo "::add-mask::$tokens"
+          printf 'ESTATE_TOKENS=%s\n' "$tokens" >> "$GITHUB_ENV"
       - name: Read the estate
         env:
-          # The one reader in this design that spends a token. Consumers read the
-          # published files anonymously.
+          # The one reader in this design that spends a credential. Consumers read the
+          # published files anonymously. `ESTATE_TOKENS` (a GitHub App installation per
+          # owner) wins over `ESTATE_TOKEN` (one personal token) when it is set; the
+          # former has its own rate-limit bucket, the latter shares alvit's.
           ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
           ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
+          REPOS: ${{ inputs.repos || '' }}
           SINCE: ${{ inputs.since || '' }}
           API_BUDGET: ${{ inputs.api_budget || '3000' }}
+          # 120 calls a minute, four at a time: this estate's limit is a secondary one
+          # and a burst of parallel reads is exactly what meets it. The publisher
+          # sustains ~140 a minute; the first pass here was refused at 180 with 8.
+          RATE: ${{ inputs.rate || '120' }}
+          WORKERS: ${{ inputs.workers || '4' }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
           set -euo pipefail
-          arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET")
+          arguments=(--accounts "$ACCOUNTS" --out . --api-budget "$API_BUDGET"
+                     --rate "$RATE" --workers "$WORKERS")
+          if [ -n "$REPOS" ]; then arguments+=(--repos "$REPOS"); fi
           if [ -n "$SINCE" ]; then arguments+=(--since "$SINCE"); fi
           if [ "$DRY_RUN" = 'true' ]; then arguments+=(--dry-run); fi
           python3 scripts/ingest.py "${arguments[@]}"
       - name: Publish the snapshot
-        if: ${{ !inputs.dry_run }}
+        # Reached after a failed read on purpose: a refused window stops the walk and
+        # keeps its place, and the partial it read is worth publishing. `publish.sh`
+        # refuses an incomplete *record* and publishes nothing when the pass wrote
+        # nothing, so the only thing this condition adds is the case that matters —
+        # a partial that would otherwise be thrown away with the job.
+        if: ${{ !inputs.dry_run && !cancelled() }}
         env:
           # The sink's own write grant, one command long. The estate token above reads
           # the estate; this one writes this repository, and neither is printed.
