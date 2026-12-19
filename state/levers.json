@@ -1,85 +1,65 @@
 {
-  "generated_at": "2026-12-19T05:03:42Z",
+  "generated_at": "2026-12-19T05:36:07Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/automations",
+      "scope": "4alvit/alvit-meet",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
+      "scope": "4alvit/alvit-meet",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "ha-homelab/automations",
+      "scope": "4alvit/alvit-meet",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "open-ott-play/.github",
+      "scope": "victron-venus/SetupHelper",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "open-ott-play/.github",
+      "scope": "victron-venus/dbus-evcharger",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/.github",
+      "scope": "victron-venus/dbus-tasmota-pv",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-ev",
+      "scope": "victron-venus/esphome-jbd-bms-mqtt",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-pump",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/esphome-emporia-vue2-ethernet",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-control",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-desktop",
+      "scope": "victron-venus/inverter-dashboard",
       "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T04:44:58Z",
+      "at": "2026-12-19T05:17:22Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T04:51:14Z",
+      "at": "2026-12-19T05:23:36Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T04:38:45Z",
+      "at": "2026-12-19T05:11:08Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

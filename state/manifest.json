@@ -44,12 +44,10 @@
       "victron-venus/inverter-control",
       "victron-venus/inverter-dashboard",
       "victron-venus/inverter-dashboard-go",
-      "victron-venus/inverter-dashboard-vue",
-      "victron-venus/inverter-desktop",
-      "victron-venus/inverter-gateway"
+      "victron-venus/inverter-dashboard-vue"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 2927,
+    "runs_read": 2933,
     "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
@@ -126,6 +124,8 @@
       "open-ott-play/ottplay-swop",
       "open-ott-play/ottplay-web-vitrine",
       "open-ott-play/outpace-acestream",
+      "victron-venus/inverter-desktop",
+      "victron-venus/inverter-gateway",
       "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
       "victron-venus/terraform-cloudflare-inverter-gateway",
@@ -135,30 +135,31 @@
       "victron-venus/venus-os-observability",
       "victron-venus/victron-venus.github.io"
     ],
+    "unreadable": 3,
     "window": {
-      "since": "2026-12-18T02:53:29Z",
-      "until": "2026-12-19T05:03:42Z"
+      "since": "2026-12-18T05:11:06Z",
+      "until": "2026-12-19T05:36:07Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T05:03:42Z",
+  "generated_at": "2026-12-19T05:36:07Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 3956
+      "runs": 3644
     },
     {
       "day": "2026-12-19",
-      "runs": 2036
+      "runs": 2354
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T02:53:29Z",
-    "until": "2026-12-19T05:03:42Z"
+    "since": "2026-12-18T05:11:06Z",
+    "until": "2026-12-19T05:36:07Z"
   }
 }
