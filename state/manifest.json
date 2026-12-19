@@ -6,8 +6,8 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 1804,
-    "complete": false,
+    "api_calls": 2001,
+    "complete": true,
     "kind": "estate",
     "partitions": 2,
     "repositories": [
@@ -130,35 +130,34 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 1634,
-    "runs_skipped": 1,
-    "stopped": "api budget",
+    "runs_read": 1830,
+    "runs_skipped": 0,
+    "stopped": null,
     "unread": [],
-    "unreadable": 4,
     "window": {
-      "since": "2026-12-18T07:52:38Z",
-      "until": "2026-12-19T08:07:39Z"
+      "since": "2026-12-18T08:07:54Z",
+      "until": "2026-12-19T08:24:33Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T08:07:39Z",
+  "generated_at": "2026-12-19T08:24:33Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 10176
+      "runs": 10235
     },
     {
       "day": "2026-12-19",
-      "runs": 10656
+      "runs": 10793
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T07:52:38Z",
-    "until": "2026-12-19T08:07:39Z"
+    "since": "2026-12-18T08:07:54Z",
+    "until": "2026-12-19T08:24:33Z"
   }
 }
