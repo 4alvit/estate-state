@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T08:24:33Z",
+  "generated_at": "2026-12-19T08:26:07Z",
   "repos": {
     "4alvit/4alvit": {
       "after": "2026-12-19T06:36:00Z",
@@ -198,8 +198,8 @@
       "id": 50456674756
     },
     "ha-homelab/ha-lg-tv-capture": {
-      "after": "2026-12-19T06:43:10Z",
-      "id": 50455854352
+      "after": "2026-12-19T08:10:29Z",
+      "id": 50463707015
     },
     "ha-homelab/ha-meter-contracts": {
       "after": "2026-12-19T06:54:42Z",
@@ -334,8 +334,8 @@
       "id": 50455817235
     },
     "victron-venus/dbus-emporia-vue": {
-      "after": "2026-12-19T07:06:17Z",
-      "id": 50457918271
+      "after": "2026-12-19T08:10:12Z",
+      "id": 50463677824
     },
     "victron-venus/dbus-esphome-grid-sensor": {
       "after": "2026-12-19T06:42:24Z",
@@ -402,8 +402,8 @@
       "id": 50455701431
     },
     "victron-venus/inverter-desktop": {
-      "after": "2026-12-19T06:57:05Z",
-      "id": 50457074970
+      "after": "2026-12-19T08:21:52Z",
+      "id": 50464779004
     },
     "victron-venus/inverter-gateway": {
       "after": "2026-12-19T06:57:16Z",
@@ -418,8 +418,8 @@
       "id": 50463271036
     },
     "victron-venus/terraform-cloudflare-inverter-gateway": {
-      "after": "2026-12-19T06:57:45Z",
-      "id": 50457130089
+      "after": "2026-12-19T08:24:58Z",
+      "id": 50465051559
     },
     "victron-venus/venus-os-ci-toolkit": {
       "after": "2026-12-19T06:41:33Z",
