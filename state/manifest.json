@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3000,
+    "api_calls": 3002,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -17,7 +17,6 @@
       "4alvit/artisan-bread",
       "4alvit/cisco-home-telephony",
       "4alvit/claude-harness",
-      "4alvit/dbus-service-template",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
@@ -50,10 +49,11 @@
       "victron-venus/inverter-gateway"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 2925,
+    "runs_read": 2927,
     "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
+      "4alvit/dbus-service-template",
       "4alvit/default",
       "4alvit/document-sanitizer-ios",
       "4alvit/energy-data-rag-pipeline",
@@ -137,28 +137,28 @@
     ],
     "window": {
       "since": "2026-12-18T02:53:29Z",
-      "until": "2026-12-19T04:37:39Z"
+      "until": "2026-12-19T05:03:42Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T04:37:39Z",
+  "generated_at": "2026-12-19T05:03:42Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 4128
+      "runs": 3956
     },
     {
       "day": "2026-12-19",
-      "runs": 1862
+      "runs": 2036
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
     "since": "2026-12-18T02:53:29Z",
-    "until": "2026-12-19T04:37:39Z"
+    "until": "2026-12-19T05:03:42Z"
   }
 }
