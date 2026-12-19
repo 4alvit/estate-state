@@ -136,6 +136,24 @@ class Accounting(unittest.TestCase):
         self.assertIsNone(coverage["stopped"])
         self.assertTrue(coverage["complete"])
 
+    def test_the_manifest_lists_every_partition_the_tree_holds(self):
+        """Measured on 2026-12-19: a warm pass read four runs, published a manifest with
+        one partition, and left the previous day's partition in the tree unlisted. The
+        manifest is the index a consumer reads, so it describes the snapshot — not the
+        part of it this pass happened to touch."""
+        state = __import__("estate_state")
+        earlier = self.out / "observations" / "runs" / "2026-12-16.json.gz"
+        state.write_partition(earlier, [state.run_record(
+            repository="victron-venus/a", run_id=1, workflow="ci.yml", event="push",
+            conclusion="success", created_at="2026-12-16T10:00:00Z",
+            started_at="2026-12-16T10:00:00Z", completed_at="2026-12-16T10:01:00Z",
+            duration_seconds=60, jobs=1, private=False, minutes={"ubuntu-24.04": 1.0},
+            runner_class="hosted", labels=["ubuntu-24.04"])])
+        self.assertEqual(self.run_ingest(budget=900), 0)
+        listed = [entry["day"] for entry in self.manifest()["partitions"]]
+        self.assertEqual(listed, ["2026-12-16", "2026-12-17"])
+        self.assertTrue(state.verify_tree(self.out))
+
     def test_an_account_whose_inventory_cannot_be_read_fails_the_pass(self):
         refused = {(name, "/orgs/%s/repos" % name): ingest.Failure("no") for name in ()}
         del refused

@@ -617,13 +617,23 @@ def ingest(options):
                                            "unreadable": sorted(unreadable,
                                                                 key=lambda row: (row["scope"],
                                                                                  row["endpoint"]))})
+    # Every partition in the tree, not only the ones this pass wrote. Measured on
+    # 2026-12-19: a warm pass that read four runs published a manifest listing one
+    # partition while the tree held two days, so the index a consumer reads said the
+    # snapshot was a day smaller than it is. The manifest describes the snapshot; what
+    # this pass wrote is `written`, and that is what the log says.
+    present = {}
+    for path in sorted((out / "observations" / "runs").glob("*.json.gz")):
+        day = path.name.split(".")[0]
+        if state.DAY.match(day):
+            present[day] = len(state.load_partition(path))
     _write(out / "state" / "manifest.json", {
         "schema": state.SCHEMA, "generated_at": generated_at,
         "source_window": {"since": earliest or generated_at, "until": generated_at},
         "coverage": coverage,
         "freshness": {"max_age_minutes": state.MAX_AGE_MINUTES,
                       "refuse_stale": True},
-        "partitions": [{"day": day, "runs": count} for day, count in sorted(written.items())],
+        "partitions": [{"day": day, "runs": count} for day, count in sorted(present.items())],
         "pruned": pruned,
     })
     # The push is the last act of a pass, so the tree is checked against its own

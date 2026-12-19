@@ -406,6 +406,15 @@ def verify_tree(root):
             raise Refusal("state/manifest.json", "partitions", "a day with no partition: " + day)
         for record in load_partition(path).values():
             validate_run(record)
+    on_disk = {path.name.split(".")[0]
+               for path in (root / "observations" / "runs").glob("*.json.gz")
+               if DAY.match(path.name.split(".")[0])}
+    if on_disk - days:
+        # A manifest that does not list a partition it publishes is an index that
+        # disagrees with the thing it indexes, and a consumer reading it would believe
+        # the snapshot is smaller than it is.
+        raise Refusal("state/manifest.json", "partitions",
+                      "a partition the manifest does not list: " + ", ".join(sorted(on_disk - days)))
     for path in sorted((root / "observations" / "runs").glob("*.json.gz")):
         for record in load_partition(path).values():
             validate_run(record)
