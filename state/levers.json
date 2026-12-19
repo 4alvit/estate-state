@@ -1,140 +1,172 @@
 {
-  "generated_at": "2026-12-19T07:51:18Z",
+  "generated_at": "2026-12-19T08:07:39Z",
   "levers": [
     {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/artisan-bread",
-      "value": "exhausted"
-    },
-    {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/github-deploy-webhook",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/github-deploy-webhook",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/github-deploy-webhook",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "4alvit/github-deploy-webhook",
+      "scope": "4alvit/home-assistant-k3s",
       "value": "exhausted"
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/house-fiber-atlas",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/house-fiber-atlas",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/house-fiber-atlas",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "4alvit/house-fiber-atlas",
+      "scope": "4alvit/k3s-self-healing",
       "value": "exhausted"
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/speeddial-private",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/speeddial-private",
+      "scope": "4alvit/robinhood",
       "value": "exhausted"
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/terraform-oracle-oci-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/home-floorplan-3d",
+      "scope": "ha-homelab/automations",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/home-floorplan-3d",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/automations",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "scope": "ha-homelab/automations",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/.github",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-mqtt-battery",
+      "scope": "open-ott-play/.github",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/ottplay-web-vitrine",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/docs-portal",
+      "scope": "open-ott-play/ottplay-web-vitrine",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-climate",
+      "scope": "victron-venus/dbus-emporia-vue",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-vue",
+      "scope": "victron-venus/dbus-event-log",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-web-vitrine",
+      "scope": "victron-venus/dbus-virtual-battery",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/venus-os-integration-patterns",
+      "scope": "victron-venus/integration-tests",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-go",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-monitoring",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
       "value": "exhausted"
     }
   ],
   "schema": 1,
   "unreadable": [
     {
-      "at": "2026-12-19T07:42:31Z",
+      "at": "2026-12-19T07:53:00Z",
       "detail": "permission",
       "endpoint": "/orgs/ha-homelab/actions/variables",
       "scope": "ha-homelab",
       "status": 403
     },
     {
-      "at": "2026-12-19T07:50:44Z",
+      "at": "2026-12-19T08:01:51Z",
+      "detail": "permission",
+      "endpoint": "/orgs/ha-homelab/actions/variables",
+      "scope": "ha-homelab",
+      "status": 403
+    },
+    {
+      "at": "2026-12-19T08:01:14Z",
       "detail": "permission",
       "endpoint": "/orgs/open-ott-play/actions/variables",
       "scope": "open-ott-play",
       "status": 403
     },
     {
-      "at": "2026-12-19T07:42:11Z",
+      "at": "2026-12-19T07:52:41Z",
       "detail": "permission",
       "endpoint": "/orgs/victron-venus/actions/variables",
       "scope": "victron-venus",

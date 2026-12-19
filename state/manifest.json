@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 1100,
+    "api_calls": 1804,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -79,6 +79,15 @@
       "ha-homelab/home-floorplan-3d",
       "ha-homelab/home-studio",
       "ha-homelab/k3s-self-healing",
+      "ha-homelab/rf-airbridge",
+      "ha-homelab/ruview-home-assistant",
+      "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -121,45 +130,35 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 950,
+    "runs_read": 1634,
     "runs_skipped": 1,
     "stopped": "api budget",
-    "unread": [
-      "ha-homelab/rf-airbridge",
-      "ha-homelab/ruview-home-assistant",
-      "ha-homelab/ruview-home-sensing",
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button"
-    ],
-    "unreadable": 3,
+    "unread": [],
+    "unreadable": 4,
     "window": {
-      "since": "2026-12-18T07:42:09Z",
-      "until": "2026-12-19T07:51:18Z"
+      "since": "2026-12-18T07:52:38Z",
+      "until": "2026-12-19T08:07:39Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-19T07:51:18Z",
+  "generated_at": "2026-12-19T08:07:39Z",
   "partitions": [
     {
       "day": "2026-12-18",
-      "runs": 9420
+      "runs": 10176
     },
     {
       "day": "2026-12-19",
-      "runs": 9778
+      "runs": 10656
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-18T07:42:09Z",
-    "until": "2026-12-19T07:51:18Z"
+    "since": "2026-12-18T07:52:38Z",
+    "until": "2026-12-19T08:07:39Z"
   }
 }

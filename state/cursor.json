@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:51:18Z",
+  "generated_at": "2026-12-19T08:07:39Z",
   "repos": {
     "4alvit/4alvit": {
       "after": "2026-12-19T06:36:00Z",
@@ -18,8 +18,8 @@
       "id": 50457835889
     },
     "4alvit/claude-harness": {
-      "after": "2026-12-19T06:37:19Z",
-      "id": 50455323015
+      "after": "2026-12-19T07:59:39Z",
+      "id": 50462685870
     },
     "4alvit/dbus-service-template": {
       "after": "2026-12-19T06:34:25Z",
@@ -42,8 +42,8 @@
       "id": 50455251934
     },
     "4alvit/estate-state": {
-      "after": "2026-12-19T07:41:58Z",
-      "id": 50461148718
+      "after": "2026-12-19T07:54:35Z",
+      "id": 50462256154
     },
     "4alvit/fastapi-mqtt-gateway": {
       "after": "2026-12-19T06:37:19Z",
@@ -74,8 +74,8 @@
       "id": 50455303299
     },
     "4alvit/k3s-self-healing": {
-      "after": "2026-12-19T07:24:05Z",
-      "id": 50459554110
+      "after": "2026-12-19T07:52:19Z",
+      "id": 50462059019
     },
     "4alvit/mcp-venus-os": {
       "after": "2026-12-19T07:17:27Z",
@@ -86,8 +86,8 @@
       "id": 50455271724
     },
     "4alvit/robinhood": {
-      "after": "2026-12-19T07:22:30Z",
-      "id": 50459410804
+      "after": "2026-12-19T07:53:03Z",
+      "id": 50462123902
     },
     "4alvit/room-inventory-ios": {
       "after": "2026-12-19T06:44:57Z",
@@ -102,8 +102,8 @@
       "id": 50455080093
     },
     "4alvit/speeddial": {
-      "after": "2026-12-19T07:42:39Z",
-      "id": 50461208148
+      "after": "2026-12-19T07:57:56Z",
+      "id": 50462543381
     },
     "4alvit/speeddial-private": {
       "after": "2026-12-19T07:24:31Z",
@@ -146,8 +146,8 @@
       "id": 50459935248
     },
     "4alvit/travel-documents-ios": {
-      "after": "2026-12-19T07:25:50Z",
-      "id": 50459707691
+      "after": "2026-12-19T07:55:41Z",
+      "id": 50462353300
     },
     "ha-homelab/.github": {
       "after": "2026-12-19T06:56:53Z",
@@ -166,12 +166,12 @@
       "id": 50455626625
     },
     "ha-homelab/ha-access-session": {
-      "after": "2026-12-19T06:57:02Z",
-      "id": 50457069126
+      "after": "2026-12-19T07:51:45Z",
+      "id": 50462008309
     },
     "ha-homelab/ha-desloc": {
-      "after": "2026-12-19T06:55:05Z",
-      "id": 50456903460
+      "after": "2026-12-19T07:46:55Z",
+      "id": 50461583844
     },
     "ha-homelab/ha-desloc-card": {
       "after": "2026-12-19T06:55:33Z",
@@ -246,8 +246,44 @@
       "id": 50455830120
     },
     "ha-homelab/k3s-self-healing": {
-      "after": "2026-12-19T04:46:12Z",
-      "id": 50445086379
+      "after": "2026-12-19T06:44:36Z",
+      "id": 50455978502
+    },
+    "ha-homelab/rf-airbridge": {
+      "after": "2026-12-19T06:58:20Z",
+      "id": 50457177606
+    },
+    "ha-homelab/ruview-home-assistant": {
+      "after": "2026-12-19T06:48:08Z",
+      "id": 50456298597
+    },
+    "ha-homelab/ruview-home-sensing": {
+      "after": "2026-12-19T06:54:36Z",
+      "id": 50456863008
+    },
+    "ha-homelab/scripts": {
+      "after": "2026-12-19T06:45:22Z",
+      "id": 50456049943
+    },
+    "ha-homelab/sensing-evidence-kit": {
+      "after": "2026-12-19T06:56:58Z",
+      "id": 50457064421
+    },
+    "ha-homelab/slzb-06-recovery": {
+      "after": "2026-12-18T17:30:18Z",
+      "id": 50350047819
+    },
+    "ha-homelab/terraform-cloudflare-home-assistant": {
+      "after": "2026-12-19T06:50:01Z",
+      "id": 50456460705
+    },
+    "ha-homelab/zac93-esp32": {
+      "after": "2026-12-19T06:56:05Z",
+      "id": 50456990371
+    },
+    "ha-homelab/zigbee-direct-button": {
+      "after": "2026-12-19T06:38:36Z",
+      "id": 50455438110
     },
     "open-ott-play/.github": {
       "after": "2026-12-19T06:56:22Z",
@@ -314,8 +350,8 @@
       "id": 50456775277
     },
     "victron-venus/dbus-mqtt-battery": {
-      "after": "2026-12-19T06:41:20Z",
-      "id": 50455692716
+      "after": "2026-12-19T07:44:54Z",
+      "id": 50461402451
     },
     "victron-venus/dbus-pump": {
       "after": "2026-12-19T06:55:51Z",
@@ -350,8 +386,8 @@
       "id": 50459306790
     },
     "victron-venus/inverter-control": {
-      "after": "2026-12-19T06:43:09Z",
-      "id": 50455853063
+      "after": "2026-12-19T07:50:35Z",
+      "id": 50461905960
     },
     "victron-venus/inverter-dashboard": {
       "after": "2026-12-19T07:28:49Z",
