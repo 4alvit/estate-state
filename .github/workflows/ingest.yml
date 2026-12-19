@@ -141,6 +141,7 @@ jobs:
           ACCOUNTS: ${{ inputs.accounts || 'victron-venus,ha-homelab,open-ott-play,4alvit' }}
         run: python3 scripts/identity.py --accounts "$ACCOUNTS"
       - name: Start from the state of record
+        id: state
         # `publish.sh` publishes to `main`, so `main` holds the cursor and the
         # partitions — and a `workflow_dispatch` checks out the branch it was
         # dispatched from, whose `state/` and `observations/` can be days old. Merging
@@ -183,7 +184,12 @@ jobs:
         # refuses an incomplete *record* and publishes nothing when the pass wrote
         # nothing, so the only thing this condition adds is the case that matters —
         # a partial that would otherwise be thrown away with the job.
-        if: ${{ !inputs.dry_run && !cancelled() }}
+        #
+        # `steps.state` is in the condition for that one case: publish runs after a
+        # *failure*, so without it a pass whose state restore was refused would push the
+        # branch's own stale `state/` and `observations/` over `main` — the loss the
+        # restore step exists to prevent, arriving by the door marked "still publish".
+        if: ${{ !inputs.dry_run && !cancelled() && steps.state.outcome == 'success' }}
         env:
           # The sink's own write grant, one command long. The estate token above reads
           # the estate; this one writes this repository, and neither is printed.
