@@ -6,8 +6,8 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3002,
-    "complete": false,
+    "api_calls": 2338,
+    "complete": true,
     "kind": "estate",
     "partitions": 1,
     "repositories": [
@@ -78,6 +78,16 @@
       "ha-homelab/home-assistant-private",
       "ha-homelab/home-floorplan-3d",
       "ha-homelab/home-studio",
+      "ha-homelab/k3s-self-healing",
+      "ha-homelab/rf-airbridge",
+      "ha-homelab/ruview-home-assistant",
+      "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -106,23 +116,7 @@
       "victron-venus/inverter-climate",
       "victron-venus/inverter-control",
       "victron-venus/inverter-dashboard",
-      "victron-venus/inverter-dashboard-go"
-    ],
-    "repositories_in_scope": 117,
-    "runs_read": 2869,
-    "runs_skipped": 0,
-    "stopped": "api budget",
-    "unread": [
-      "ha-homelab/k3s-self-healing",
-      "ha-homelab/rf-airbridge",
-      "ha-homelab/ruview-home-assistant",
-      "ha-homelab/ruview-home-sensing",
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button",
+      "victron-venus/inverter-dashboard-go",
       "victron-venus/inverter-dashboard-vue",
       "victron-venus/inverter-desktop",
       "victron-venus/inverter-gateway",
@@ -135,17 +129,22 @@
       "victron-venus/venus-os-observability",
       "victron-venus/victron-venus.github.io"
     ],
+    "repositories_in_scope": 117,
+    "runs_read": 2176,
+    "runs_skipped": 0,
+    "stopped": null,
+    "unread": [],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-19T18:22:27Z",
-      "until": "2026-12-20T18:47:27Z"
+      "since": "2026-12-19T22:23:48Z",
+      "until": "2026-12-20T22:43:17Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-20T18:47:27Z",
+  "generated_at": "2026-12-20T22:43:17Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -157,13 +156,13 @@
     },
     {
       "day": "2026-12-20",
-      "runs": 5085
+      "runs": 7261
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-19T18:22:27Z",
-    "until": "2026-12-20T18:47:27Z"
+    "since": "2026-12-19T22:23:48Z",
+    "until": "2026-12-20T22:43:17Z"
   }
 }

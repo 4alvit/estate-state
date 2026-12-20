@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:47:27Z",
+  "generated_at": "2026-12-20T22:43:17Z",
   "levers": [
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
@@ -112,6 +112,16 @@
       "value": "exhausted"
     },
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-floorplan-3d",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/home-floorplan-3d",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "open-ott-play",
       "value": "exhausted"
@@ -183,7 +193,17 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-go",
+      "scope": "victron-venus/inverter-gateway",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-ci-toolkit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
       "value": "exhausted"
     }
   ],
