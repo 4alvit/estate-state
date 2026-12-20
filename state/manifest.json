@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 2131,
+    "api_calls": 517,
     "complete": true,
     "kind": "estate",
-    "partitions": 2,
+    "partitions": 1,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -130,21 +130,21 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 117,
-    "runs_read": 1976,
+    "runs_read": 363,
     "runs_skipped": 0,
     "stopped": null,
     "unread": [],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-19T00:58:23Z",
-      "until": "2026-12-20T01:16:07Z"
+      "since": "2026-12-19T06:19:40Z",
+      "until": "2026-12-20T06:23:57Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-20T01:16:07Z",
+  "generated_at": "2026-12-20T06:23:57Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -156,13 +156,13 @@
     },
     {
       "day": "2026-12-20",
-      "runs": 1559
+      "runs": 1922
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-19T00:58:23Z",
-    "until": "2026-12-20T01:16:07Z"
+    "since": "2026-12-19T06:19:40Z",
+    "until": "2026-12-20T06:23:57Z"
   }
 }
