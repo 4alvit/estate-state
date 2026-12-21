@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 2338,
+    "api_calls": 1718,
     "complete": true,
     "kind": "estate",
-    "partitions": 1,
+    "partitions": 2,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -122,6 +122,7 @@
       "victron-venus/inverter-gateway",
       "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
+      "victron-venus/release-tag-strand-proof",
       "victron-venus/terraform-cloudflare-inverter-gateway",
       "victron-venus/venus-os-ci-toolkit",
       "victron-venus/venus-os-governance",
@@ -129,22 +130,22 @@
       "victron-venus/venus-os-observability",
       "victron-venus/victron-venus.github.io"
     ],
-    "repositories_in_scope": 117,
-    "runs_read": 2176,
+    "repositories_in_scope": 118,
+    "runs_read": 1558,
     "runs_skipped": 0,
     "stopped": null,
     "unread": [],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-19T22:23:48Z",
-      "until": "2026-12-20T22:43:17Z"
+      "since": "2026-12-20T02:03:42Z",
+      "until": "2026-12-21T02:18:01Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-20T22:43:17Z",
+  "generated_at": "2026-12-21T02:18:01Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -156,13 +157,17 @@
     },
     {
       "day": "2026-12-20",
-      "runs": 7261
+      "runs": 7482
+    },
+    {
+      "day": "2026-12-21",
+      "runs": 1337
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-19T22:23:48Z",
-    "until": "2026-12-20T22:43:17Z"
+    "since": "2026-12-20T02:03:42Z",
+    "until": "2026-12-21T02:18:01Z"
   }
 }

@@ -452,6 +452,10 @@
         "private": false
       },
       {
+        "full_name": "victron-venus/release-tag-strand-proof",
+        "private": false
+      },
+      {
         "full_name": "victron-venus/terraform-cloudflare-inverter-gateway",
         "private": false
       },
@@ -477,6 +481,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-20T22:43:17Z",
+  "generated_at": "2026-12-21T02:18:01Z",
   "schema": 1
 }
