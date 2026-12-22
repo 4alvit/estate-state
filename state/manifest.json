@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 2845,
-    "complete": true,
+    "api_calls": 3001,
+    "complete": false,
     "kind": "estate",
-    "partitions": 1,
+    "partitions": 2,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -31,6 +31,43 @@
       "4alvit/h3-openwrt-backup",
       "4alvit/home-assistant-k3s",
       "4alvit/house-fiber-atlas",
+      "ha-homelab/.github",
+      "ha-homelab/assist-scenario-lab",
+      "ha-homelab/asterisk-telephony",
+      "ha-homelab/autel-ev-ocpp-proxy",
+      "ha-homelab/automations",
+      "ha-homelab/ha-access-session",
+      "ha-homelab/ha-desloc",
+      "ha-homelab/ha-desloc-card",
+      "ha-homelab/ha-echo-dot",
+      "ha-homelab/ha-echo-show-5",
+      "open-ott-play/.github",
+      "open-ott-play/ottplay-android",
+      "open-ott-play/ottplay-control-server",
+      "open-ott-play/ottplay-core",
+      "open-ott-play/ottplay-foss",
+      "open-ott-play/ottplay-lg",
+      "victron-venus/.github",
+      "victron-venus/SetupHelper",
+      "victron-venus/dbus-emporia-vue",
+      "victron-venus/dbus-esphome-grid-sensor",
+      "victron-venus/dbus-ev",
+      "victron-venus/dbus-evcharger",
+      "victron-venus/dbus-event-log",
+      "victron-venus/dbus-mqtt-battery",
+      "victron-venus/dbus-pump",
+      "victron-venus/dbus-tasmota-pv",
+      "victron-venus/dbus-virtual-battery",
+      "victron-venus/docs-portal",
+      "victron-venus/esphome-emporia-vue2-ethernet",
+      "victron-venus/esphome-jbd-bms-mqtt",
+      "victron-venus/integration-tests"
+    ],
+    "repositories_in_scope": 118,
+    "runs_read": 2919,
+    "runs_skipped": 0,
+    "stopped": "api budget",
+    "unread": [
       "4alvit/iot-project-builder-profile",
       "4alvit/k3s",
       "4alvit/k3s-self-healing",
@@ -53,16 +90,6 @@
       "4alvit/terraform-portainer-synology",
       "4alvit/terraform-synology-alvit",
       "4alvit/travel-documents-ios",
-      "ha-homelab/.github",
-      "ha-homelab/assist-scenario-lab",
-      "ha-homelab/asterisk-telephony",
-      "ha-homelab/autel-ev-ocpp-proxy",
-      "ha-homelab/automations",
-      "ha-homelab/ha-access-session",
-      "ha-homelab/ha-desloc",
-      "ha-homelab/ha-desloc-card",
-      "ha-homelab/ha-echo-dot",
-      "ha-homelab/ha-echo-show-5",
       "ha-homelab/ha-echomuse",
       "ha-homelab/ha-entity-migrations",
       "ha-homelab/ha-jbd-bms-card",
@@ -88,31 +115,10 @@
       "ha-homelab/terraform-cloudflare-home-assistant",
       "ha-homelab/zac93-esp32",
       "ha-homelab/zigbee-direct-button",
-      "open-ott-play/.github",
-      "open-ott-play/ottplay-android",
-      "open-ott-play/ottplay-control-server",
-      "open-ott-play/ottplay-core",
-      "open-ott-play/ottplay-foss",
-      "open-ott-play/ottplay-lg",
       "open-ott-play/ottplay-roku",
       "open-ott-play/ottplay-swop",
       "open-ott-play/ottplay-web-vitrine",
       "open-ott-play/outpace-acestream",
-      "victron-venus/.github",
-      "victron-venus/SetupHelper",
-      "victron-venus/dbus-emporia-vue",
-      "victron-venus/dbus-esphome-grid-sensor",
-      "victron-venus/dbus-ev",
-      "victron-venus/dbus-evcharger",
-      "victron-venus/dbus-event-log",
-      "victron-venus/dbus-mqtt-battery",
-      "victron-venus/dbus-pump",
-      "victron-venus/dbus-tasmota-pv",
-      "victron-venus/dbus-virtual-battery",
-      "victron-venus/docs-portal",
-      "victron-venus/esphome-emporia-vue2-ethernet",
-      "victron-venus/esphome-jbd-bms-mqtt",
-      "victron-venus/integration-tests",
       "victron-venus/inverter-climate",
       "victron-venus/inverter-control",
       "victron-venus/inverter-dashboard",
@@ -130,22 +136,17 @@
       "victron-venus/venus-os-observability",
       "victron-venus/victron-venus.github.io"
     ],
-    "repositories_in_scope": 118,
-    "runs_read": 2685,
-    "runs_skipped": 1,
-    "stopped": null,
-    "unread": [],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-20T09:08:33Z",
-      "until": "2026-12-21T19:20:34Z"
+      "since": "2026-12-21T01:25:23Z",
+      "until": "2026-12-22T01:50:22Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-21T19:20:34Z",
+  "generated_at": "2026-12-22T01:50:22Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -161,13 +162,17 @@
     },
     {
       "day": "2026-12-21",
-      "runs": 4748
+      "runs": 7541
+    },
+    {
+      "day": "2026-12-22",
+      "runs": 126
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-20T09:08:33Z",
-    "until": "2026-12-21T19:20:34Z"
+    "since": "2026-12-21T01:25:23Z",
+    "until": "2026-12-22T01:50:22Z"
   }
 }
