@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3001,
+    "api_calls": 3002,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -36,6 +36,18 @@
       "4alvit/k3s-self-healing",
       "4alvit/localthings",
       "4alvit/mcp-venus-os",
+      "4alvit/mqtt-observability-opentelemetry",
+      "4alvit/robinhood",
+      "4alvit/room-inventory-ios",
+      "4alvit/ruview-home-sensing",
+      "4alvit/solar-forecast-langgraph",
+      "4alvit/speeddial",
+      "4alvit/speeddial-private",
+      "4alvit/terraform-cloudflare-alvit",
+      "4alvit/terraform-github-4alvit",
+      "4alvit/terraform-github-ha-homelab",
+      "4alvit/terraform-github-open-ott-play",
+      "4alvit/terraform-github-victron",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
@@ -47,6 +59,10 @@
       "ha-homelab/ha-echo-dot",
       "ha-homelab/ha-echo-show-5",
       "ha-homelab/ha-echomuse",
+      "ha-homelab/ha-entity-migrations",
+      "ha-homelab/ha-jbd-bms-card",
+      "ha-homelab/ha-lg-tv-capture",
+      "ha-homelab/ha-meter-contracts",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -56,6 +72,7 @@
       "open-ott-play/ottplay-roku",
       "open-ott-play/ottplay-swop",
       "open-ott-play/ottplay-web-vitrine",
+      "open-ott-play/outpace-acestream",
       "victron-venus/.github",
       "victron-venus/SetupHelper",
       "victron-venus/dbus-emporia-vue",
@@ -71,34 +88,23 @@
       "victron-venus/esphome-emporia-vue2-ethernet",
       "victron-venus/esphome-jbd-bms-mqtt",
       "victron-venus/integration-tests",
-      "victron-venus/inverter-climate"
+      "victron-venus/inverter-climate",
+      "victron-venus/inverter-control",
+      "victron-venus/inverter-dashboard",
+      "victron-venus/inverter-dashboard-go",
+      "victron-venus/inverter-dashboard-vue",
+      "victron-venus/inverter-desktop"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 2905,
-    "runs_skipped": 0,
+    "runs_read": 2871,
+    "runs_skipped": 1,
     "stopped": "api budget",
     "unread": [
-      "4alvit/mqtt-observability-opentelemetry",
-      "4alvit/robinhood",
-      "4alvit/room-inventory-ios",
-      "4alvit/ruview-home-sensing",
-      "4alvit/solar-forecast-langgraph",
-      "4alvit/speeddial",
-      "4alvit/speeddial-private",
-      "4alvit/terraform-cloudflare-alvit",
-      "4alvit/terraform-github-4alvit",
-      "4alvit/terraform-github-ha-homelab",
-      "4alvit/terraform-github-open-ott-play",
-      "4alvit/terraform-github-victron",
       "4alvit/terraform-oracle-oci",
       "4alvit/terraform-oracle-oci-alvit",
       "4alvit/terraform-portainer-synology",
       "4alvit/terraform-synology-alvit",
       "4alvit/travel-documents-ios",
-      "ha-homelab/ha-entity-migrations",
-      "ha-homelab/ha-jbd-bms-card",
-      "ha-homelab/ha-lg-tv-capture",
-      "ha-homelab/ha-meter-contracts",
       "ha-homelab/ha-onvif-room-direction",
       "ha-homelab/ha-ottplay",
       "ha-homelab/ha-radio-hub",
@@ -119,12 +125,6 @@
       "ha-homelab/terraform-cloudflare-home-assistant",
       "ha-homelab/zac93-esp32",
       "ha-homelab/zigbee-direct-button",
-      "open-ott-play/outpace-acestream",
-      "victron-venus/inverter-control",
-      "victron-venus/inverter-dashboard",
-      "victron-venus/inverter-dashboard-go",
-      "victron-venus/inverter-dashboard-vue",
-      "victron-venus/inverter-desktop",
       "victron-venus/inverter-gateway",
       "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
@@ -138,15 +138,15 @@
     ],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-21T08:53:31Z",
-      "until": "2026-12-22T09:18:31Z"
+      "since": "2026-12-21T10:20:46Z",
+      "until": "2026-12-22T17:10:30Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-22T09:18:31Z",
+  "generated_at": "2026-12-22T17:10:30Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -162,17 +162,17 @@
     },
     {
       "day": "2026-12-21",
-      "runs": 7969
+      "runs": 9487
     },
     {
       "day": "2026-12-22",
-      "runs": 2603
+      "runs": 3956
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-21T08:53:31Z",
-    "until": "2026-12-22T09:18:31Z"
+    "since": "2026-12-21T10:20:46Z",
+    "until": "2026-12-22T17:10:30Z"
   }
 }
