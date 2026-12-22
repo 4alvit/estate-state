@@ -1,69 +1,99 @@
 {
-  "generated_at": "2026-12-22T17:10:30Z",
+  "generated_at": "2026-12-22T22:22:46Z",
   "levers": [
     {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/alvit-meet",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/4alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "scope": "4alvit/cisco-home-telephony",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/document-sanitizer-ios",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/estate-state",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/google-home-voice-stats",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/iot-project-builder-profile",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/mcp-venus-os",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/ruview-home-sensing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/ruview-home-sensing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/ruview-home-sensing",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-cloudflare-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/terraform-cloudflare-alvit",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/terraform-cloudflare-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "4alvit/alvit-meet",
+      "scope": "4alvit/terraform-cloudflare-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/claude-harness",
+      "scope": "4alvit/terraform-github-victron",
       "value": "exhausted"
     },
     {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/energy-data-rag-pipeline",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/fastapi-mqtt-gateway",
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-synology-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/h3-openwrt-backup",
+      "scope": "4alvit/terraform-synology-alvit",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/h3-openwrt-backup",
+      "scope": "4alvit/terraform-synology-alvit",
       "value": "exhausted"
     },
     {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/k3s",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/mqtt-observability-opentelemetry",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/solar-forecast-langgraph",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/terraform-github-4alvit",
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/terraform-synology-alvit",
       "value": "exhausted"
     },
     {
@@ -103,27 +133,32 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "scope": "victron-venus/.github",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-mqtt-battery",
+      "scope": "victron-venus/dbus-ev",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/docs-portal",
+      "scope": "victron-venus/dbus-pump",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-climate",
+      "scope": "victron-venus/esphome-emporia-vue2-ethernet",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-vue",
+      "scope": "victron-venus/inverter-control",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-desktop",
       "value": "exhausted"
     }
   ],

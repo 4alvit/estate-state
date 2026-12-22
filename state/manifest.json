@@ -6,7 +6,7 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3002,
+    "api_calls": 3001,
     "complete": false,
     "kind": "estate",
     "partitions": 2,
@@ -48,6 +48,11 @@
       "4alvit/terraform-github-ha-homelab",
       "4alvit/terraform-github-open-ott-play",
       "4alvit/terraform-github-victron",
+      "4alvit/terraform-oracle-oci",
+      "4alvit/terraform-oracle-oci-alvit",
+      "4alvit/terraform-portainer-synology",
+      "4alvit/terraform-synology-alvit",
+      "4alvit/travel-documents-ios",
       "ha-homelab/.github",
       "ha-homelab/assist-scenario-lab",
       "ha-homelab/asterisk-telephony",
@@ -63,6 +68,8 @@
       "ha-homelab/ha-jbd-bms-card",
       "ha-homelab/ha-lg-tv-capture",
       "ha-homelab/ha-meter-contracts",
+      "ha-homelab/ha-onvif-room-direction",
+      "ha-homelab/ha-ottplay",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -96,17 +103,10 @@
       "victron-venus/inverter-desktop"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 2871,
-    "runs_skipped": 1,
+    "runs_read": 2872,
+    "runs_skipped": 0,
     "stopped": "api budget",
     "unread": [
-      "4alvit/terraform-oracle-oci",
-      "4alvit/terraform-oracle-oci-alvit",
-      "4alvit/terraform-portainer-synology",
-      "4alvit/terraform-synology-alvit",
-      "4alvit/travel-documents-ios",
-      "ha-homelab/ha-onvif-room-direction",
-      "ha-homelab/ha-ottplay",
       "ha-homelab/ha-radio-hub",
       "ha-homelab/ha-scenario-tests",
       "ha-homelab/ha-techo5-dot",
@@ -138,15 +138,15 @@
     ],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-21T10:20:46Z",
-      "until": "2026-12-22T17:10:30Z"
+      "since": "2026-12-21T13:50:29Z",
+      "until": "2026-12-22T22:22:46Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-22T17:10:30Z",
+  "generated_at": "2026-12-22T22:22:46Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -162,17 +162,17 @@
     },
     {
       "day": "2026-12-21",
-      "runs": 9487
+      "runs": 9730
     },
     {
       "day": "2026-12-22",
-      "runs": 3956
+      "runs": 6585
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-21T10:20:46Z",
-    "until": "2026-12-22T17:10:30Z"
+    "since": "2026-12-21T13:50:29Z",
+    "until": "2026-12-22T22:22:46Z"
   }
 }
