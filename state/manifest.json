@@ -6,8 +6,8 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3000,
-    "complete": false,
+    "api_calls": 2981,
+    "complete": true,
     "kind": "estate",
     "partitions": 3,
     "repositories": [
@@ -78,6 +78,16 @@
       "ha-homelab/home-assistant-private",
       "ha-homelab/home-floorplan-3d",
       "ha-homelab/home-studio",
+      "ha-homelab/k3s-self-healing",
+      "ha-homelab/rf-airbridge",
+      "ha-homelab/ruview-home-assistant",
+      "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -121,32 +131,21 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 2837,
+    "runs_read": 2799,
     "runs_skipped": 1,
-    "stopped": "api budget",
-    "unread": [
-      "ha-homelab/k3s-self-healing",
-      "ha-homelab/rf-airbridge",
-      "ha-homelab/ruview-home-assistant",
-      "ha-homelab/ruview-home-sensing",
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button"
-    ],
+    "stopped": null,
+    "unread": [],
     "unreadable": 0,
     "window": {
       "since": "2026-12-21T01:18:08Z",
-      "until": "2026-12-23T17:42:06Z"
+      "until": "2026-12-23T22:23:43Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-23T17:42:06Z",
+  "generated_at": "2026-12-23T22:23:43Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -162,21 +161,21 @@
     },
     {
       "day": "2026-12-21",
-      "runs": 11048
+      "runs": 11561
     },
     {
       "day": "2026-12-22",
-      "runs": 8999
+      "runs": 9812
     },
     {
       "day": "2026-12-23",
-      "runs": 4832
+      "runs": 6305
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
     "since": "2026-12-21T01:18:08Z",
-    "until": "2026-12-23T17:42:06Z"
+    "until": "2026-12-23T22:23:43Z"
   }
 }

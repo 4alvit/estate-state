@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:42:06Z",
+  "generated_at": "2026-12-23T22:23:43Z",
   "levers": [
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
@@ -112,6 +112,26 @@
       "value": "exhausted"
     },
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/scripts",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/scripts",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/scripts",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/scripts",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "open-ott-play",
       "value": "exhausted"
@@ -188,7 +208,7 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/venus-os-governance",
+      "scope": "victron-venus/venus-os-integration-patterns",
       "value": "exhausted"
     }
   ],
