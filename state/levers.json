@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:09:33Z",
+  "generated_at": "2026-12-24T23:05:11Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
@@ -138,37 +138,42 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/.github",
+      "scope": "victron-venus/SetupHelper",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-ev",
+      "scope": "victron-venus/dbus-evcharger",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-pump",
+      "scope": "victron-venus/dbus-tasmota-pv",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/esphome-emporia-vue2-ethernet",
+      "scope": "victron-venus/esphome-jbd-bms-mqtt",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-control",
+      "scope": "victron-venus/inverter-dashboard",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-desktop",
+      "scope": "victron-venus/inverter-gateway",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/venus-os-integration-patterns",
+      "scope": "victron-venus/terraform-cloudflare-inverter-gateway",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-observability",
       "value": "exhausted"
     }
   ],

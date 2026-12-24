@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3001,
-    "complete": false,
+    "api_calls": 1211,
+    "complete": true,
     "kind": "estate",
-    "partitions": 4,
+    "partitions": 2,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -82,6 +82,12 @@
       "ha-homelab/rf-airbridge",
       "ha-homelab/ruview-home-assistant",
       "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -125,28 +131,21 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 2838,
-    "runs_skipped": 1,
-    "stopped": "api budget",
-    "unread": [
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button"
-    ],
+    "runs_read": 1052,
+    "runs_skipped": 0,
+    "stopped": null,
+    "unread": [],
     "unreadable": 0,
     "window": {
       "since": "2026-12-21T01:18:08Z",
-      "until": "2026-12-24T18:09:33Z"
+      "until": "2026-12-24T23:05:11Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-24T18:09:33Z",
+  "generated_at": "2026-12-24T23:05:11Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -170,17 +169,17 @@
     },
     {
       "day": "2026-12-23",
-      "runs": 8843
+      "runs": 9037
     },
     {
       "day": "2026-12-24",
-      "runs": 5931
+      "runs": 6789
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
     "since": "2026-12-21T01:18:08Z",
-    "until": "2026-12-24T18:09:33Z"
+    "until": "2026-12-24T23:05:11Z"
   }
 }
