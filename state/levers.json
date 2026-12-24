@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:47:35Z",
+  "generated_at": "2026-12-24T18:09:33Z",
   "levers": [
     {
       "name": "CI_HOSTED_BUDGET",
@@ -102,6 +102,16 @@
       "value": "exhausted"
     },
     {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-assistant-private",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/home-assistant-private",
+      "value": "exhausted"
+    },
+    {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "open-ott-play",
       "value": "exhausted"
@@ -128,32 +138,37 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/SetupHelper",
+      "scope": "victron-venus/.github",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-evcharger",
+      "scope": "victron-venus/dbus-ev",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-tasmota-pv",
+      "scope": "victron-venus/dbus-pump",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/esphome-jbd-bms-mqtt",
+      "scope": "victron-venus/esphome-emporia-vue2-ethernet",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard",
+      "scope": "victron-venus/inverter-control",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-gateway",
+      "scope": "victron-venus/inverter-desktop",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-integration-patterns",
       "value": "exhausted"
     }
   ],
