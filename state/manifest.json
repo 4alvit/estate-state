@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3001,
-    "complete": false,
+    "api_calls": 2670,
+    "complete": true,
     "kind": "estate",
-    "partitions": 1,
+    "partitions": 2,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -69,6 +69,25 @@
       "ha-homelab/ha-lg-tv-capture",
       "ha-homelab/ha-meter-contracts",
       "ha-homelab/ha-onvif-room-direction",
+      "ha-homelab/ha-ottplay",
+      "ha-homelab/ha-radio-hub",
+      "ha-homelab/ha-scenario-tests",
+      "ha-homelab/ha-techo5-dot",
+      "ha-homelab/ha-tuya-esphome",
+      "ha-homelab/home-assistant",
+      "ha-homelab/home-assistant-private",
+      "ha-homelab/home-floorplan-3d",
+      "ha-homelab/home-studio",
+      "ha-homelab/k3s-self-healing",
+      "ha-homelab/rf-airbridge",
+      "ha-homelab/ruview-home-assistant",
+      "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -101,32 +120,7 @@
       "victron-venus/inverter-dashboard-vue",
       "victron-venus/inverter-desktop",
       "victron-venus/inverter-gateway",
-      "victron-venus/inverter-monitoring"
-    ],
-    "repositories_in_scope": 118,
-    "runs_read": 2872,
-    "runs_skipped": 0,
-    "stopped": "api budget",
-    "unread": [
-      "ha-homelab/ha-ottplay",
-      "ha-homelab/ha-radio-hub",
-      "ha-homelab/ha-scenario-tests",
-      "ha-homelab/ha-techo5-dot",
-      "ha-homelab/ha-tuya-esphome",
-      "ha-homelab/home-assistant",
-      "ha-homelab/home-assistant-private",
-      "ha-homelab/home-floorplan-3d",
-      "ha-homelab/home-studio",
-      "ha-homelab/k3s-self-healing",
-      "ha-homelab/rf-airbridge",
-      "ha-homelab/ruview-home-assistant",
-      "ha-homelab/ruview-home-sensing",
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button",
+      "victron-venus/inverter-monitoring",
       "victron-venus/inverter-web-vitrine",
       "victron-venus/release-tag-strand-proof",
       "victron-venus/terraform-cloudflare-inverter-gateway",
@@ -136,17 +130,22 @@
       "victron-venus/venus-os-observability",
       "victron-venus/victron-venus.github.io"
     ],
+    "repositories_in_scope": 118,
+    "runs_read": 2503,
+    "runs_skipped": 1,
+    "stopped": null,
+    "unread": [],
     "unreadable": 0,
     "window": {
-      "since": "2026-12-24T11:39:44Z",
-      "until": "2026-12-25T23:20:38Z"
+      "since": "2026-12-21T01:18:08Z",
+      "until": "2026-12-26T03:22:04Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-25T23:20:38Z",
+  "generated_at": "2026-12-26T03:22:04Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -178,13 +177,17 @@
     },
     {
       "day": "2026-12-25",
-      "runs": 6227
+      "runs": 8511
+    },
+    {
+      "day": "2026-12-26",
+      "runs": 219
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
-    "since": "2026-12-24T11:39:44Z",
-    "until": "2026-12-25T23:20:38Z"
+    "since": "2026-12-21T01:18:08Z",
+    "until": "2026-12-26T03:22:04Z"
   }
 }
