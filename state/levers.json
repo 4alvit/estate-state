@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:50:41Z",
+  "generated_at": "2026-12-27T07:39:56Z",
   "levers": [
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
@@ -88,57 +88,12 @@
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/terraform-github-open-ott-play",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "ha-homelab",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "ha-homelab",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_HOSTED_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_CLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_SENGI_BUDGET",
-      "scope": "ha-homelab/automations",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "ha-homelab/automations",
       "value": "exhausted"
     },
     {
@@ -168,37 +123,22 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "scope": "victron-venus/dbus-emporia-vue",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-mqtt-battery",
+      "scope": "victron-venus/dbus-event-log",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/docs-portal",
+      "scope": "victron-venus/dbus-virtual-battery",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-climate",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-dashboard-vue",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/inverter-web-vitrine",
-      "value": "exhausted"
-    },
-    {
-      "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/venus-os-governance",
+      "scope": "victron-venus/integration-tests",
       "value": "exhausted"
     }
   ],
