@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:39:56Z",
+  "generated_at": "2026-12-27T14:58:22Z",
   "levers": [
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
@@ -88,12 +88,47 @@
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "ha-homelab",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "ha-homelab",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-assistant-private",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/home-assistant-private",
       "value": "exhausted"
     },
     {
@@ -123,22 +158,42 @@
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-emporia-vue",
+      "scope": "victron-venus/SetupHelper",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-event-log",
+      "scope": "victron-venus/dbus-evcharger",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/dbus-virtual-battery",
+      "scope": "victron-venus/dbus-tasmota-pv",
       "value": "exhausted"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
-      "scope": "victron-venus/integration-tests",
+      "scope": "victron-venus/esphome-jbd-bms-mqtt",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-dashboard",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/inverter-gateway",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/terraform-cloudflare-inverter-gateway",
+      "value": "exhausted"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-observability",
       "value": "exhausted"
     }
   ],
