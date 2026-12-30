@@ -1,445 +1,445 @@
 {
-  "generated_at": "2026-12-30T06:26:55Z",
+  "generated_at": "2026-12-30T15:15:34Z",
   "repos": {
     "4alvit/4alvit": {
-      "after": "2026-12-29T15:50:52Z",
-      "id": 52556810520
+      "after": "2026-12-30T12:13:54Z",
+      "id": 52747665545
     },
     "4alvit/alvit-meet": {
-      "after": "2026-12-29T23:17:55Z",
-      "id": 52635321822
+      "after": "2026-12-30T12:35:01Z",
+      "id": 52751072822
     },
     "4alvit/amazon-echo-home-voice": {
-      "after": "2026-12-30T02:09:17Z",
-      "id": 52660408464
+      "after": "2026-12-30T09:54:40Z",
+      "id": 52725504174
     },
     "4alvit/cisco-home-telephony": {
-      "after": "2026-12-30T02:15:10Z",
-      "id": 52661229484
+      "after": "2026-12-30T09:53:46Z",
+      "id": 52725362049
     },
     "4alvit/claude-harness": {
-      "after": "2026-12-29T16:24:00Z",
-      "id": 52563082008
+      "after": "2026-12-30T11:46:59Z",
+      "id": 52743431737
     },
     "4alvit/dbus-service-template": {
-      "after": "2026-12-29T15:52:03Z",
-      "id": 52557028312
+      "after": "2026-12-30T13:09:43Z",
+      "id": 52756714661
     },
     "4alvit/document-sanitizer-ios": {
-      "after": "2026-12-30T02:09:34Z",
-      "id": 52660447566
+      "after": "2026-12-30T09:48:54Z",
+      "id": 52724587366
     },
     "4alvit/energy-data-rag-pipeline": {
-      "after": "2026-12-29T17:30:28Z",
-      "id": 52575385554
+      "after": "2026-12-30T12:59:50Z",
+      "id": 52755053041
     },
     "4alvit/epg-voice-gateway": {
-      "after": "2026-12-30T02:10:31Z",
-      "id": 52660581374
+      "after": "2026-12-30T09:49:14Z",
+      "id": 52724639596
     },
     "4alvit/esphome-ble-sensor-patterns": {
-      "after": "2026-12-29T15:51:50Z",
-      "id": 52556986893
+      "after": "2026-12-30T12:20:31Z",
+      "id": 52748734186
     },
     "4alvit/estate-state": {
-      "after": "2026-12-30T06:24:51Z",
-      "id": 52694410538
+      "after": "2026-12-30T15:09:07Z",
+      "id": 52777376045
     },
     "4alvit/fastapi-mqtt-gateway": {
-      "after": "2026-12-29T17:33:27Z",
-      "id": 52575945134
+      "after": "2026-12-30T10:42:40Z",
+      "id": 52733219767
     },
     "4alvit/gh-traffic-archive": {
-      "after": "2026-12-29T10:58:43Z",
-      "id": 52505981219
+      "after": "2026-12-30T10:46:01Z",
+      "id": 52733760369
     },
     "4alvit/github-deploy-webhook": {
-      "after": "2026-12-29T13:08:46Z",
-      "id": 52527392953
+      "after": "2026-12-30T12:20:47Z",
+      "id": 52748779493
     },
     "4alvit/google-home-voice-stats": {
-      "after": "2026-12-30T02:14:15Z",
-      "id": 52661102504
+      "after": "2026-12-30T11:57:08Z",
+      "id": 52744999116
     },
     "4alvit/home-assistant-k3s": {
-      "after": "2026-12-30T01:55:05Z",
-      "id": 52658451456
+      "after": "2026-12-30T12:53:35Z",
+      "id": 52754077755
     },
     "4alvit/house-fiber-atlas": {
-      "after": "2026-12-29T13:41:53Z",
-      "id": 52533118577
+      "after": "2026-12-30T12:56:57Z",
+      "id": 52754609708
     },
     "4alvit/iot-project-builder-profile": {
-      "after": "2026-12-29T17:36:50Z",
-      "id": 52576573345
+      "after": "2026-12-30T11:02:43Z",
+      "id": 52736395992
     },
     "4alvit/k3s-self-healing": {
-      "after": "2026-12-30T06:20:52Z",
-      "id": 52693866275
+      "after": "2026-12-30T15:06:28Z",
+      "id": 52776899805
     },
     "4alvit/mcp-venus-os": {
-      "after": "2026-12-29T15:49:13Z",
-      "id": 52556496821
+      "after": "2026-12-30T12:20:39Z",
+      "id": 52748757738
     },
     "4alvit/mqtt-observability-opentelemetry": {
-      "after": "2026-12-29T17:36:41Z",
-      "id": 52576545787
+      "after": "2026-12-30T12:18:56Z",
+      "id": 52748476079
     },
     "4alvit/robinhood": {
-      "after": "2026-12-29T12:56:59Z",
-      "id": 52525377126
+      "after": "2026-12-30T12:09:19Z",
+      "id": 52746938283
     },
     "4alvit/room-inventory-ios": {
-      "after": "2026-12-30T02:15:03Z",
-      "id": 52661211836
+      "after": "2026-12-30T11:59:44Z",
+      "id": 52745385347
     },
     "4alvit/ruview-home-sensing": {
-      "after": "2026-12-29T13:10:11Z",
-      "id": 52527636631
+      "after": "2026-12-30T12:20:59Z",
+      "id": 52748813967
     },
     "4alvit/solar-forecast-langgraph": {
-      "after": "2026-12-29T15:51:28Z",
-      "id": 52556919832
+      "after": "2026-12-30T12:10:16Z",
+      "id": 52747087447
     },
     "4alvit/speeddial": {
-      "after": "2026-12-30T02:53:43Z",
-      "id": 52666479413
+      "after": "2026-12-30T10:16:08Z",
+      "id": 52728984820
     },
     "4alvit/speeddial-private": {
-      "after": "2026-12-29T23:20:39Z",
-      "id": 52635746591
+      "after": "2026-12-30T15:12:20Z",
+      "id": 52777964901
     },
     "4alvit/terraform-cloudflare-alvit": {
-      "after": "2026-12-29T13:42:06Z",
-      "id": 52533157601
+      "after": "2026-12-30T12:56:44Z",
+      "id": 52754576280
     },
     "4alvit/terraform-github-4alvit": {
-      "after": "2026-12-29T15:49:10Z",
-      "id": 52556489993
+      "after": "2026-12-30T13:03:55Z",
+      "id": 52755743630
     },
     "4alvit/terraform-github-ha-homelab": {
-      "after": "2026-12-30T03:45:40Z",
-      "id": 52673543516
+      "after": "2026-12-30T11:20:57Z",
+      "id": 52739355944
     },
     "4alvit/terraform-github-open-ott-play": {
-      "after": "2026-12-29T15:49:49Z",
-      "id": 52556609482
+      "after": "2026-12-30T10:35:28Z",
+      "id": 52732080883
     },
     "4alvit/terraform-github-victron": {
-      "after": "2026-12-29T15:48:44Z",
-      "id": 52556407542
+      "after": "2026-12-30T12:13:33Z",
+      "id": 52747608451
     },
     "4alvit/terraform-oracle-oci": {
-      "after": "2026-12-29T13:53:13Z",
-      "id": 52535088209
+      "after": "2026-12-30T13:05:28Z",
+      "id": 52756011403
     },
     "4alvit/terraform-oracle-oci-alvit": {
-      "after": "2026-12-29T13:59:25Z",
-      "id": 52536156795
+      "after": "2026-12-30T13:11:40Z",
+      "id": 52757052618
     },
     "4alvit/terraform-portainer-synology": {
-      "after": "2026-12-29T13:50:41Z",
-      "id": 52534648768
+      "after": "2026-12-30T13:02:52Z",
+      "id": 52755571435
     },
     "4alvit/terraform-synology-alvit": {
-      "after": "2026-12-29T13:50:20Z",
-      "id": 52534587174
+      "after": "2026-12-30T13:02:33Z",
+      "id": 52755517338
     },
     "4alvit/travel-documents-ios": {
-      "after": "2026-12-30T02:13:51Z",
-      "id": 52661046712
+      "after": "2026-12-30T14:27:30Z",
+      "id": 52769954609
     },
     "ha-homelab/.github": {
-      "after": "2026-12-30T02:11:10Z",
-      "id": 52660674495
+      "after": "2026-12-30T09:50:11Z",
+      "id": 52724792125
     },
     "ha-homelab/assist-scenario-lab": {
-      "after": "2026-12-30T02:11:10Z",
-      "id": 52660674992
+      "after": "2026-12-30T09:50:11Z",
+      "id": 52724793196
     },
     "ha-homelab/asterisk-telephony": {
-      "after": "2026-12-30T02:12:13Z",
-      "id": 52660820484
+      "after": "2026-12-30T09:50:40Z",
+      "id": 52724870397
     },
     "ha-homelab/automations": {
-      "after": "2026-12-29T13:28:11Z",
-      "id": 52530745962
+      "after": "2026-12-30T12:46:53Z",
+      "id": 52753000331
     },
     "ha-homelab/ha-access-session": {
-      "after": "2026-12-30T02:11:00Z",
-      "id": 52660649636
+      "after": "2026-12-30T09:50:03Z",
+      "id": 52724769197
     },
     "ha-homelab/ha-desloc": {
-      "after": "2026-12-30T06:22:45Z",
-      "id": 52694123884
+      "after": "2026-12-30T15:07:36Z",
+      "id": 52777104486
     },
     "ha-homelab/ha-desloc-card": {
-      "after": "2026-12-30T02:10:31Z",
-      "id": 52660581659
+      "after": "2026-12-30T11:12:41Z",
+      "id": 52738031256
     },
     "ha-homelab/ha-echo-dot": {
-      "after": "2026-12-30T02:13:36Z",
-      "id": 52661010317
+      "after": "2026-12-30T13:12:24Z",
+      "id": 52757173030
     },
     "ha-homelab/ha-echo-show-5": {
-      "after": "2026-12-30T02:15:05Z",
-      "id": 52661216999
+      "after": "2026-12-30T11:59:29Z",
+      "id": 52745348504
     },
     "ha-homelab/ha-echomuse": {
       "after": "2026-12-28T23:34:09Z",
       "id": 52409364313
     },
     "ha-homelab/ha-entity-migrations": {
-      "after": "2026-12-30T02:14:14Z",
-      "id": 52661100371
+      "after": "2026-12-30T09:53:25Z",
+      "id": 52725305716
     },
     "ha-homelab/ha-jbd-bms-card": {
-      "after": "2026-12-30T02:12:46Z",
-      "id": 52660895778
+      "after": "2026-12-30T09:51:49Z",
+      "id": 52725052600
     },
     "ha-homelab/ha-lg-tv-capture": {
-      "after": "2026-12-30T02:09:24Z",
-      "id": 52660425794
+      "after": "2026-12-30T09:48:57Z",
+      "id": 52724594644
     },
     "ha-homelab/ha-meter-contracts": {
-      "after": "2026-12-30T02:09:43Z",
-      "id": 52660465704
+      "after": "2026-12-30T09:49:20Z",
+      "id": 52724657030
     },
     "ha-homelab/ha-onvif-room-direction": {
-      "after": "2026-12-30T02:10:51Z",
-      "id": 52660628600
+      "after": "2026-12-30T11:11:05Z",
+      "id": 52737772257
     },
     "ha-homelab/ha-ottplay": {
-      "after": "2026-12-29T10:05:57Z",
-      "id": 52497415358
+      "after": "2026-12-30T09:58:33Z",
+      "id": 52726106157
     },
     "ha-homelab/ha-radio-hub": {
-      "after": "2026-12-30T02:14:08Z",
-      "id": 52661086813
+      "after": "2026-12-30T09:53:03Z",
+      "id": 52725248633
     },
     "ha-homelab/ha-scenario-tests": {
-      "after": "2026-12-30T02:13:44Z",
-      "id": 52661029551
+      "after": "2026-12-30T09:52:19Z",
+      "id": 52725131849
     },
     "ha-homelab/ha-techo5-dot": {
       "after": "2026-12-28T23:37:20Z",
       "id": 52409841771
     },
     "ha-homelab/ha-tuya-esphome": {
-      "after": "2026-12-30T02:15:01Z",
-      "id": 52661206557
+      "after": "2026-12-30T09:53:36Z",
+      "id": 52725334650
     },
     "ha-homelab/home-assistant": {
-      "after": "2026-12-29T22:26:45Z",
-      "id": 52627306162
+      "after": "2026-12-30T12:03:48Z",
+      "id": 52746050898
     },
     "ha-homelab/home-assistant-private": {
-      "after": "2026-12-29T12:34:05Z",
-      "id": 52521583662
+      "after": "2026-12-30T11:53:35Z",
+      "id": 52744456132
     },
     "ha-homelab/home-floorplan-3d": {
-      "after": "2026-12-29T13:03:11Z",
-      "id": 52526430777
+      "after": "2026-12-30T12:15:56Z",
+      "id": 52747996686
     },
     "ha-homelab/home-studio": {
-      "after": "2026-12-30T02:13:48Z",
-      "id": 52661040016
+      "after": "2026-12-30T13:54:06Z",
+      "id": 52764168469
     },
     "ha-homelab/k3s-self-healing": {
-      "after": "2026-12-30T03:04:47Z",
-      "id": 52667969519
+      "after": "2026-12-30T12:20:47Z",
+      "id": 52748779641
     },
     "ha-homelab/rf-airbridge": {
-      "after": "2026-12-30T02:12:33Z",
-      "id": 52660868200
+      "after": "2026-12-30T09:51:37Z",
+      "id": 52725021467
     },
     "ha-homelab/ruview-home-assistant": {
-      "after": "2026-12-30T02:40:09Z",
-      "id": 52664679641
+      "after": "2026-12-30T13:11:28Z",
+      "id": 52757015984
     },
     "ha-homelab/ruview-home-sensing": {
-      "after": "2026-12-30T02:45:56Z",
-      "id": 52665463729
+      "after": "2026-12-30T09:56:55Z",
+      "id": 52725855555
     },
     "ha-homelab/scripts": {
-      "after": "2026-12-29T13:43:47Z",
-      "id": 52533448658
+      "after": "2026-12-30T12:57:43Z",
+      "id": 52754729040
     },
     "ha-homelab/sensing-evidence-kit": {
-      "after": "2026-12-30T02:11:10Z",
-      "id": 52660674722
+      "after": "2026-12-30T13:06:02Z",
+      "id": 52756109654
     },
     "ha-homelab/slzb-06-recovery": {
-      "after": "2026-12-30T02:12:35Z",
-      "id": 52660872685
+      "after": "2026-12-30T09:53:24Z",
+      "id": 52725302948
     },
     "ha-homelab/terraform-cloudflare-home-assistant": {
-      "after": "2026-12-30T02:14:16Z",
-      "id": 52661104576
+      "after": "2026-12-30T09:53:11Z",
+      "id": 52725268486
     },
     "ha-homelab/zac93-esp32": {
-      "after": "2026-12-30T02:10:44Z",
-      "id": 52660613435
+      "after": "2026-12-30T09:49:45Z",
+      "id": 52724721651
     },
     "ha-homelab/zigbee-direct-button": {
       "after": "2026-12-29T15:50:00Z",
       "id": 52556642225
     },
     "open-ott-play/.github": {
-      "after": "2026-12-30T02:10:52Z",
-      "id": 52660632065
+      "after": "2026-12-30T09:54:38Z",
+      "id": 52725496504
     },
     "open-ott-play/ottplay-android": {
-      "after": "2026-12-30T02:13:47Z",
-      "id": 52661036214
+      "after": "2026-12-30T13:57:31Z",
+      "id": 52764732803
     },
     "open-ott-play/ottplay-control-server": {
-      "after": "2026-12-30T02:10:34Z",
-      "id": 52660589347
+      "after": "2026-12-30T13:33:49Z",
+      "id": 52760772464
     },
     "open-ott-play/ottplay-core": {
-      "after": "2026-12-30T02:12:04Z",
-      "id": 52660798591
+      "after": "2026-12-30T14:04:17Z",
+      "id": 52765881736
     },
     "open-ott-play/ottplay-foss": {
-      "after": "2026-12-29T18:46:24Z",
-      "id": 52589163972
+      "after": "2026-12-30T14:44:23Z",
+      "id": 52772946266
     },
     "open-ott-play/ottplay-lg": {
-      "after": "2026-12-29T11:30:54Z",
-      "id": 52511287363
+      "after": "2026-12-30T14:32:59Z",
+      "id": 52770928940
     },
     "open-ott-play/ottplay-roku": {
-      "after": "2026-12-30T02:10:52Z",
-      "id": 52660632425
+      "after": "2026-12-30T12:01:19Z",
+      "id": 52745660586
     },
     "open-ott-play/ottplay-swop": {
-      "after": "2026-12-29T15:47:25Z",
-      "id": 52556165548
+      "after": "2026-12-30T12:04:02Z",
+      "id": 52746087311
     },
     "open-ott-play/ottplay-web-vitrine": {
-      "after": "2026-12-29T15:51:37Z",
-      "id": 52556945980
+      "after": "2026-12-30T13:26:07Z",
+      "id": 52759484841
     },
     "open-ott-play/outpace-acestream": {
-      "after": "2026-12-30T02:09:44Z",
-      "id": 52660469499
+      "after": "2026-12-30T09:49:23Z",
+      "id": 52724663047
     },
     "victron-venus/.github": {
-      "after": "2026-12-29T15:50:28Z",
-      "id": 52556733911
+      "after": "2026-12-30T12:16:55Z",
+      "id": 52748154948
     },
     "victron-venus/SetupHelper": {
-      "after": "2026-12-30T02:09:14Z",
-      "id": 52660403043
+      "after": "2026-12-30T09:48:21Z",
+      "id": 52724500243
     },
     "victron-venus/dbus-emporia-vue": {
-      "after": "2026-12-29T15:48:38Z",
-      "id": 52556390191
+      "after": "2026-12-30T09:37:05Z",
+      "id": 52722709002
     },
     "victron-venus/dbus-esphome-grid-sensor": {
-      "after": "2026-12-29T15:47:10Z",
-      "id": 52556119091
+      "after": "2026-12-30T10:53:51Z",
+      "id": 52734989590
     },
     "victron-venus/dbus-ev": {
-      "after": "2026-12-30T02:13:32Z",
-      "id": 52660999838
+      "after": "2026-12-30T13:09:09Z",
+      "id": 52756625645
     },
     "victron-venus/dbus-event-log": {
-      "after": "2026-12-29T15:51:30Z",
-      "id": 52556926990
+      "after": "2026-12-30T12:55:10Z",
+      "id": 52754326065
     },
     "victron-venus/dbus-mqtt-battery": {
-      "after": "2026-12-29T15:55:16Z",
-      "id": 52557634025
+      "after": "2026-12-30T09:13:03Z",
+      "id": 52718838633
     },
     "victron-venus/dbus-pump": {
-      "after": "2026-12-30T02:13:58Z",
-      "id": 52661061082
+      "after": "2026-12-30T12:17:56Z",
+      "id": 52748319428
     },
     "victron-venus/dbus-tasmota-pv": {
-      "after": "2026-12-29T15:55:19Z",
-      "id": 52557645559
+      "after": "2026-12-30T10:25:42Z",
+      "id": 52730514072
     },
     "victron-venus/dbus-virtual-battery": {
-      "after": "2026-12-29T15:55:37Z",
-      "id": 52557701281
+      "after": "2026-12-30T09:55:17Z",
+      "id": 52725602961
     },
     "victron-venus/docs-portal": {
-      "after": "2026-12-29T12:38:03Z",
-      "id": 52522239999
+      "after": "2026-12-30T11:55:35Z",
+      "id": 52744766605
     },
     "victron-venus/esphome-emporia-vue2-ethernet": {
-      "after": "2026-12-30T02:13:38Z",
-      "id": 52661014095
+      "after": "2026-12-30T09:52:41Z",
+      "id": 52725189507
     },
     "victron-venus/esphome-jbd-bms-mqtt": {
-      "after": "2026-12-29T15:51:26Z",
-      "id": 52556913022
+      "after": "2026-12-30T11:00:18Z",
+      "id": 52735991369
     },
     "victron-venus/integration-tests": {
-      "after": "2026-12-29T15:48:18Z",
-      "id": 52556329901
+      "after": "2026-12-30T13:06:47Z",
+      "id": 52756234159
     },
     "victron-venus/inverter-climate": {
-      "after": "2026-12-30T02:10:27Z",
-      "id": 52660572742
+      "after": "2026-12-30T11:06:52Z",
+      "id": 52737080405
     },
     "victron-venus/inverter-control": {
-      "after": "2026-12-29T15:55:55Z",
-      "id": 52557753605
+      "after": "2026-12-30T09:16:44Z",
+      "id": 52719440731
     },
     "victron-venus/inverter-dashboard": {
-      "after": "2026-12-29T15:50:19Z",
-      "id": 52556704898
+      "after": "2026-12-30T11:47:51Z",
+      "id": 52743565799
     },
     "victron-venus/inverter-dashboard-go": {
-      "after": "2026-12-29T15:51:48Z",
-      "id": 52556982912
+      "after": "2026-12-30T13:05:37Z",
+      "id": 52756036652
     },
     "victron-venus/inverter-dashboard-vue": {
-      "after": "2026-12-29T18:02:28Z",
-      "id": 52581172986
+      "after": "2026-12-30T13:08:23Z",
+      "id": 52756498668
     },
     "victron-venus/inverter-desktop": {
-      "after": "2026-12-29T20:51:24Z",
-      "id": 52611226661
+      "after": "2026-12-30T09:43:41Z",
+      "id": 52723752671
     },
     "victron-venus/inverter-gateway": {
-      "after": "2026-12-30T02:13:51Z",
-      "id": 52661046990
+      "after": "2026-12-30T11:50:03Z",
+      "id": 52743902544
     },
     "victron-venus/inverter-monitoring": {
-      "after": "2026-12-29T15:55:50Z",
-      "id": 52557739476
+      "after": "2026-12-30T09:50:06Z",
+      "id": 52724779464
     },
     "victron-venus/inverter-web-vitrine": {
-      "after": "2026-12-30T02:15:15Z",
-      "id": 52661244248
+      "after": "2026-12-30T10:33:18Z",
+      "id": 52731731527
     },
     "victron-venus/release-tag-strand-proof": {
       "after": "2026-12-21T01:33:08Z",
       "id": 50708224465
     },
     "victron-venus/terraform-cloudflare-inverter-gateway": {
-      "after": "2026-12-29T15:50:56Z",
-      "id": 52556821682
+      "after": "2026-12-30T09:45:11Z",
+      "id": 52723992418
     },
     "victron-venus/venus-os-ci-toolkit": {
-      "after": "2026-12-30T03:07:07Z",
-      "id": 52668299099
+      "after": "2026-12-30T14:31:40Z",
+      "id": 52770691791
     },
     "victron-venus/venus-os-integration-patterns": {
-      "after": "2026-12-29T15:50:45Z",
-      "id": 52556787420
+      "after": "2026-12-30T09:34:31Z",
+      "id": 52722291804
     },
     "victron-venus/venus-os-observability": {
-      "after": "2026-12-29T17:49:28Z",
-      "id": 52578846690
+      "after": "2026-12-30T13:07:29Z",
+      "id": 52756350062
     },
     "victron-venus/victron-venus.github.io": {
-      "after": "2026-12-30T02:09:55Z",
-      "id": 52660493117
+      "after": "2026-12-30T14:31:07Z",
+      "id": 52770593895
     }
   },
   "schema": 1
