@@ -6,8 +6,8 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 707,
-    "complete": true,
+    "api_calls": 3001,
+    "complete": false,
     "kind": "estate",
     "partitions": 1,
     "repositories": [
@@ -74,20 +74,6 @@
       "ha-homelab/ha-scenario-tests",
       "ha-homelab/ha-techo5-dot",
       "ha-homelab/ha-tuya-esphome",
-      "ha-homelab/home-assistant",
-      "ha-homelab/home-assistant-private",
-      "ha-homelab/home-floorplan-3d",
-      "ha-homelab/home-studio",
-      "ha-homelab/k3s-self-healing",
-      "ha-homelab/rf-airbridge",
-      "ha-homelab/ruview-home-assistant",
-      "ha-homelab/ruview-home-sensing",
-      "ha-homelab/scripts",
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -131,21 +117,36 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 547,
-    "runs_skipped": 1,
-    "stopped": null,
-    "unread": [],
+    "runs_read": 2857,
+    "runs_skipped": 0,
+    "stopped": "api budget",
+    "unread": [
+      "ha-homelab/home-assistant",
+      "ha-homelab/home-assistant-private",
+      "ha-homelab/home-floorplan-3d",
+      "ha-homelab/home-studio",
+      "ha-homelab/k3s-self-healing",
+      "ha-homelab/rf-airbridge",
+      "ha-homelab/ruview-home-assistant",
+      "ha-homelab/ruview-home-sensing",
+      "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button"
+    ],
     "unreadable": 0,
     "window": {
       "since": "2026-12-21T01:18:08Z",
-      "until": "2026-12-30T15:15:34Z"
+      "until": "2026-12-30T21:48:28Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-30T15:15:34Z",
+  "generated_at": "2026-12-30T21:48:28Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -197,13 +198,13 @@
     },
     {
       "day": "2026-12-30",
-      "runs": 619
+      "runs": 3476
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
     "since": "2026-12-21T01:18:08Z",
-    "until": "2026-12-30T15:15:34Z"
+    "until": "2026-12-30T21:48:28Z"
   }
 }
