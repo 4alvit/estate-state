@@ -1,210 +1,965 @@
 {
-  "generated_at": "2027-01-01T00:38:50Z",
+  "generated_at": "2027-01-01T08:21:38Z",
   "levers": [
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/artisan-bread",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/artisan-bread",
+      "value": "available"
+    },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "4alvit/artisan-bread",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/artisan-bread",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/artisan-bread",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/artisan-bread",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/default",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/default",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/default",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/default",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/default",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/default",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/esphome-ble-sensor-patterns",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/esphome-ble-sensor-patterns",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/esphome-ble-sensor-patterns",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/esphome-ble-sensor-patterns",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/esphome-ble-sensor-patterns",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/esphome-ble-sensor-patterns",
+      "value": "available"
     },
     {
       "name": "CI_HOSTED_BUDGET",
       "scope": "4alvit/github-deploy-webhook",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/github-deploy-webhook",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "4alvit/github-deploy-webhook",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/github-deploy-webhook",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/github-deploy-webhook",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "4alvit/github-deploy-webhook",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_HOSTED_BUDGET",
       "scope": "4alvit/house-fiber-atlas",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/house-fiber-atlas",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "4alvit/house-fiber-atlas",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/house-fiber-atlas",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/house-fiber-atlas",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "4alvit/house-fiber-atlas",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/localthings",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/localthings",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/localthings",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/localthings",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/localthings",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/localthings",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/room-inventory-ios",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/room-inventory-ios",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/room-inventory-ios",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/room-inventory-ios",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/room-inventory-ios",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/room-inventory-ios",
+      "value": "available"
     },
     {
       "name": "CI_HOSTED_BUDGET",
       "scope": "4alvit/speeddial-private",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/speeddial-private",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "4alvit/speeddial-private",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/speeddial-private",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/speeddial-private",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/speeddial-private",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/terraform-github-open-ott-play",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "4alvit/terraform-github-open-ott-play",
+      "value": "available"
     },
     {
       "name": "CI_HOSTED_BUDGET",
       "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "4alvit/terraform-portainer-synology",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "4alvit/terraform-portainer-synology",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "ha-homelab",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "ha-homelab",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/.github",
+      "value": "available"
     },
     {
       "name": "CI_HOSTED_BUDGET",
       "scope": "ha-homelab/automations",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/automations",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_CLOUD_BUDGET",
       "scope": "ha-homelab/automations",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/automations",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "ha-homelab/automations",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "ha-homelab/automations",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/ha-echo-dot",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/ha-jbd-bms-card",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/ha-ottplay",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/ha-tuya-esphome",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/home-studio",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/ruview-home-sensing",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "ha-homelab/terraform-cloudflare-home-assistant",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "open-ott-play",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_BLACKSMITH_BUDGET",
       "scope": "open-ott-play",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "open-ott-play",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "open-ott-play",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "open-ott-play",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "open-ott-play",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/ottplay-android",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/ottplay-lg",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_UBICLOUD_BUDGET",
+      "scope": "open-ott-play/outpace-acestream",
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_BLACKSMITH_BUDGET",
       "scope": "victron-venus",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_SENGI_BUDGET",
       "scope": "victron-venus",
-      "value": "exhausted"
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/dbus-esphome-grid-sensor",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/dbus-esphome-grid-sensor",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/dbus-mqtt-battery",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/dbus-mqtt-battery",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/dbus-mqtt-battery",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/dbus-mqtt-battery",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/dbus-mqtt-battery",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/dbus-mqtt-battery",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/docs-portal",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/docs-portal",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/docs-portal",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/docs-portal",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/docs-portal",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/docs-portal",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-climate",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/inverter-climate",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/inverter-climate",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-climate",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/inverter-climate",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/inverter-climate",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-vue",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-vue",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-vue",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-vue",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/inverter-dashboard-vue",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/inverter-dashboard-vue",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-web-vitrine",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/inverter-web-vitrine",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/inverter-web-vitrine",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/inverter-web-vitrine",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/inverter-web-vitrine",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/inverter-web-vitrine",
-      "value": "exhausted"
+      "value": "available"
+    },
+    {
+      "name": "CI_HOSTED_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_BLACKSMITH_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_CLOUD_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_HOSTED_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
+      "value": "available"
+    },
+    {
+      "name": "CI_RUNNER_SENGI_BUDGET",
+      "scope": "victron-venus/venus-os-governance",
+      "value": "available"
     },
     {
       "name": "CI_RUNNER_UBICLOUD_BUDGET",
       "scope": "victron-venus/venus-os-governance",
-      "value": "exhausted"
+      "value": "available"
     }
   ],
   "schema": 1,
