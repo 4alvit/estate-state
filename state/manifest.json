@@ -6,10 +6,10 @@
       "open-ott-play",
       "victron-venus"
     ],
-    "api_calls": 3003,
-    "complete": false,
+    "api_calls": 487,
+    "complete": true,
     "kind": "estate",
-    "partitions": 1,
+    "partitions": 2,
     "repositories": [
       "4alvit/4alvit",
       "4alvit/alvit-meet",
@@ -83,6 +83,11 @@
       "ha-homelab/ruview-home-assistant",
       "ha-homelab/ruview-home-sensing",
       "ha-homelab/scripts",
+      "ha-homelab/sensing-evidence-kit",
+      "ha-homelab/slzb-06-recovery",
+      "ha-homelab/terraform-cloudflare-home-assistant",
+      "ha-homelab/zac93-esp32",
+      "ha-homelab/zigbee-direct-button",
       "open-ott-play/.github",
       "open-ott-play/ottplay-android",
       "open-ott-play/ottplay-control-server",
@@ -126,27 +131,21 @@
       "victron-venus/victron-venus.github.io"
     ],
     "repositories_in_scope": 118,
-    "runs_read": 2846,
-    "runs_skipped": 1,
-    "stopped": "api budget",
-    "unread": [
-      "ha-homelab/sensing-evidence-kit",
-      "ha-homelab/slzb-06-recovery",
-      "ha-homelab/terraform-cloudflare-home-assistant",
-      "ha-homelab/zac93-esp32",
-      "ha-homelab/zigbee-direct-button"
-    ],
+    "runs_read": 332,
+    "runs_skipped": 0,
+    "stopped": null,
+    "unread": [],
     "unreadable": 0,
     "window": {
       "since": "2026-12-21T01:18:08Z",
-      "until": "2026-12-31T19:10:34Z"
+      "until": "2027-01-01T00:38:50Z"
     }
   },
   "freshness": {
     "max_age_minutes": 120,
     "refuse_stale": true
   },
-  "generated_at": "2026-12-31T19:10:34Z",
+  "generated_at": "2027-01-01T00:38:50Z",
   "partitions": [
     {
       "day": "2026-12-18",
@@ -202,13 +201,17 @@
     },
     {
       "day": "2026-12-31",
-      "runs": 3455
+      "runs": 3772
+    },
+    {
+      "day": "2027-01-01",
+      "runs": 15
     }
   ],
   "pruned": [],
   "schema": 1,
   "source_window": {
     "since": "2026-12-21T01:18:08Z",
-    "until": "2026-12-31T19:10:34Z"
+    "until": "2027-01-01T00:38:50Z"
   }
 }
